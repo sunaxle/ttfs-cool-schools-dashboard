@@ -604,7 +604,7 @@
   }
 
   function filterLongFormLinks() {
-    var items = document.querySelectorAll('.longform-link-item');
+    var items = document.querySelectorAll('.longform-link-item, .nursery-card, .foundation-partner-tile');
     for (var i = 0; i < items.length; i++) {
       var item = items[i];
       if (!searchQuery) {
@@ -679,6 +679,16 @@
     if (printBtn) {
       printBtn.addEventListener('click', function () {
         window.print();
+      });
+    }
+
+    var jumpReforestationBtn = document.getElementById('jumpToReforestationBtn');
+    if (jumpReforestationBtn) {
+      jumpReforestationBtn.addEventListener('click', function () {
+        var sec = document.getElementById('reforestationNurseriesSection');
+        if (sec && sec.scrollIntoView) {
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
     }
 

@@ -732,6 +732,155 @@
    TWO LONG-FORM SCIENCE & NATURAL HISTORY EXPLORATION COMPENDIUMS
    ========================================================================== */
 
+.reforestation-spotlight-card {
+  background: linear-gradient(135deg, #F0FDF4 0%, #ECFDF5 100%);
+  border: 2.5px solid var(--rgv-forest);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 6px 16px rgba(27, 77, 62, 0.1);
+}
+
+.reforestation-badge {
+  display: inline-block;
+  background: var(--rgv-forest);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.reforestation-spotlight-card h2 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--rgv-forest-deep);
+}
+
+.habitat-loss-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.habitat-kpi-tile {
+  background: #ffffff;
+  border: 1.5px solid #86efac;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.habitat-kpi-tile .kpi-num {
+  font-size: 20px;
+  font-weight: 900;
+  color: #b91c1c;
+  display: block;
+}
+
+.habitat-kpi-tile .kpi-num.green {
+  color: var(--rgv-forest);
+}
+
+.habitat-kpi-tile .kpi-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.35;
+}
+
+.foundation-partner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.foundation-partner-tile {
+  background: #ffffff;
+  border: 2px solid var(--rgv-forest);
+  border-radius: 10px;
+  padding: 13px 15px;
+  text-decoration: none;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.foundation-partner-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(27, 77, 62, 0.16);
+}
+
+.foundation-partner-tile strong {
+  color: var(--rgv-forest);
+  font-size: 14px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.foundation-partner-tile span {
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.nurseries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.nursery-card {
+  background: var(--rgv-paper);
+  border: 1.5px solid #cbd5e1;
+  border-left: 4px solid var(--rgv-forest);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.nursery-card h4 {
+  margin: 0 0 4px 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--rgv-navy);
+}
+
+.nursery-city-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #14532d;
+  background: #dcfce7;
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-bottom: 6px;
+}
+
+.nursery-card p {
+  margin: 0 0 6px 0;
+  font-size: 12px;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.nursery-card a {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--rgv-forest);
+  text-decoration: none;
+}
+
+.nursery-card a:hover {
+  text-decoration: underline;
+}
+
 .longform-compendium-card {
   background: #ffffff;
   border: 2px solid #94a3b8;
