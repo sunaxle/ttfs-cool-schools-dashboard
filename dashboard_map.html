@@ -18,12 +18,6 @@
 </head>
 
 <body>
-  <div class="under-construction-bar" role="status" style="background:#fef3c7; color:#78350f; border-bottom:3px solid #f59e0b; padding:12px 20px; text-align:left; font-family:Georgia,serif; font-size:13.5px; line-height:1.45; width:100%; box-sizing:border-box; box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-    <div style="max-width:1280px; margin:0 auto;">
-      <div style="font-weight:800; font-size:14px; text-transform:uppercase; color:#92400e; margin-bottom:4px; letter-spacing:0.3px;">🚧 UNDER CONSTRUCTION — Dashboard Overview</div>
-      <div style="color:#451a03;"><strong>What We Need to Do to Align This Page:</strong> (1) Remove the technical GIS developer tools in the left sidebar (<em>"Data Ingestion Prototype"</em>, <em>"Draw School Area"</em> polygons, and raw GeoJSON/CSV downloads) that confuse public &amp; student users; (2) Merge the 14-campus school selector from <em>Select Campus</em> into the left panel; and (3) Keep the simple <em>Before Planting &rarr; Year 1 &rarr; Grown Trees</em> summary card on the right.</div>
-    </div>
-  </div>
   <header class="app-header">
     <div class="brand-left">
       </div>
@@ -34,22 +28,23 @@
   <nav class="app-nav" aria-label="Main Dashboard Navigation">
     <div class="nav-section deliverables-section">
       <span class="nav-header-label">⭐ CORE DISTRICT DASHBOARD</span>
-      <a class="nav-link nav-under-construction" href="campuses.html">🚧 Select Campus <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
-      <a class="nav-link active nav-under-construction" href="dashboard_map.html">🚧 Dashboard Overview <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
+      <a class="nav-link deliverable-link" href="campuses.html">Select Campus <span class="badge-tag">14 SCHOOLS</span></a>
+      <a class="nav-link deliverable-link active" href="dashboard_map.html">Dashboard Overview <span class="badge-tag">GIS</span></a>
       <a class="nav-link deliverable-link" href="canopy.html">Canopy Over Time <span class="badge-tag">PRE/POST</span></a>
-      <a class="nav-link deliverable-link nav-under-construction" href="biodiversity.html">🚧 Biodiversity <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
+      <a class="nav-link deliverable-link" href="biodiversity.html">Biodiversity <span class="badge-tag live-tag">LIVE FEED</span></a>
       <a class="nav-link deliverable-link" href="albedo.html">Albedo &amp; Reflectance <span class="badge-tag consolidated-tag">CONSOLIDATED</span></a>
       <a class="nav-link deliverable-link" href="index.html">Impact <span class="badge-tag">PRE/POST</span></a>
       <a class="nav-link deliverable-link" href="itree_ledger.html">i-Tree Eco Ledger <span class="badge-tag">PRE/POST</span></a>
-      <a class="nav-link deliverable-link nav-under-construction" href="rivas_tree_roster.html">🚧 Tree Sponsorship Roster <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
+      <a class="nav-link deliverable-link" href="rivas_tree_roster.html">Tree Sponsorship Roster <span class="badge-tag live-tag">LIVE FEED</span></a>
     </div>
     <div class="nav-section simulations-section">
-      <span class="nav-header-label muted">📚 CURRICULUM &amp; FIELD TOOLS (AWAITING DISTRICT INPUT)</span>
+      <span class="nav-header-label muted">📚 CURRICULUM &amp; FIELD TOOLS</span>
       <a class="nav-link" href="birding_biodiversity_bulletin.html">📌 Birding &amp; Tree Bulletin Board</a>
       <a class="nav-link" href="tree_stewardship_journal.html">📓 Tree Stewardship Journal</a>
       <a class="nav-link" href="ir_surface_temp_lab.html">🌡️ IR Surface Temp Lab</a>
-      <a class="nav-link nav-under-construction" href="teks_lesson_plans.html">🚧 TEKS-Aligned Lessons <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
-      <a class="nav-link nav-under-construction" href="sponsorship_portal.html">🚧 Tree Adoption ROI Calculator <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
+      <a class="nav-link" href="teks_lesson_plans.html">🎓 TEKS-Aligned Lessons <span class="badge-tag">TEKS</span></a>
+      <a class="nav-link" href="sponsorship_portal.html">💚 Tree Adoption ROI Calculator <span class="badge-tag">i-TREE ROI</span></a>
+      <a class="nav-link" href="rgv_nature_resources.html">🧭 RGV Nature &amp; Science Explorer <span class="badge-tag live-tag">4-COUNTY</span></a>
     </div>
   </nav>
 
@@ -66,6 +61,103 @@
       <section class="card selector">
         <label for="districtSelect">Select a District</label>
         <select id="districtSelect"></select>
+      </section>
+
+      <section class="card donna-story-card" aria-labelledby="donnaStoryHeading">
+        <div class="donna-story-header">
+          <h3 id="donnaStoryHeading">🌳 Donna Green-Space Story (10 → 17 Parks)</h3>
+          <span class="donna-story-badge">+70% ACCESS</span>
+        </div>
+        <p class="donna-story-callout">
+          Donna currently has 10 municipal parks. Bringing 8 Donna ISD Cool Schools online (across 7 campus sites) creates 17 total shaded green spaces with 500-meter walkable community access rings.
+        </p>
+        <div class="donna-kpi-grid" role="list" aria-label="City of Donna Green Space Key Performance Indicators">
+          <div class="donna-kpi-pill" role="listitem">
+            <span class="kpi-label">Baseline Parks</span>
+            <strong class="kpi-val" id="donnaKpiBaseline">10</strong>
+          </div>
+          <div class="donna-kpi-pill" role="listitem">
+            <span class="kpi-label">+ Cool School Sites</span>
+            <strong class="kpi-val kpi-green" id="donnaKpiCoolSites">+7 (8 Schools)</strong>
+          </div>
+          <div class="donna-kpi-pill" role="listitem">
+            <span class="kpi-label">Total Green Spaces</span>
+            <strong class="kpi-val kpi-emerald" id="donnaKpiTotal">17 (+70%)</strong>
+          </div>
+          <div class="donna-kpi-pill" role="listitem">
+            <span class="kpi-label">500m Residential Reach</span>
+            <strong class="kpi-val kpi-highlight" id="donnaKpiReach">48.2% → 86.4%</strong>
+          </div>
+        </div>
+        <div class="donna-story-actions">
+          <button type="button" id="focusDonna17Btn" class="btn-donna-primary">
+            Focus City of Donna: 10 → 17 Green Spaces (500m Zones)
+          </button>
+          <div class="donna-view-filter-group" role="group" aria-label="Donna Green Space Map Layer Views">
+            <button type="button" id="donnaViewBaselineBtn" class="btn-donna-filter">
+              1. Baseline: 10 Parks Only
+            </button>
+            <button type="button" id="donnaViewAfterBtn" class="btn-donna-filter active" aria-pressed="true">
+              2. Cool Schools Online: 17 Green Spaces
+            </button>
+            <button type="button" id="donnaToggle500mBtn" class="btn-donna-filter active" aria-pressed="true">
+              Toggle 500m Access Rings: ON
+            </button>
+          </div>
+
+          <div class="donna-camera-presets" role="group" aria-label="Donna Regional Map Camera Views">
+            <span class="donna-subhead">🧭 Regional Camera Views (500m Rings)</span>
+            <button type="button" id="donnaCamOverviewBtn" class="btn-donna-cam active" aria-pressed="true">
+              View 1: City-Wide Donna Overview (All 17 Green Spaces)
+            </button>
+            <button type="button" id="donnaCamNorthWestBtn" class="btn-donna-cam" aria-pressed="false">
+              View 2: North &amp; West Park-Desert Closure (Garza, Singleterry, Salinas)
+            </button>
+            <button type="button" id="donnaCamCentralSouthBtn" class="btn-donna-cam" aria-pressed="false">
+              View 3: Central &amp; South Corridor (Caceres/Rivas, Ochoa, Solis, Stainke)
+            </button>
+          </div>
+
+          <div class="donna-basemap-switcher" role="group" aria-label="Map Basemap Orientation Switcher">
+            <span class="donna-subhead">🗺️ View 4: Basemap Orientation</span>
+            <div class="donna-basemap-btn-row">
+              <button type="button" id="donnaBasemapHybridBtn" class="btn-donna-basemap active" data-basemap="hybrid" aria-pressed="true">
+                Hybrid Satellite
+              </button>
+              <button type="button" id="donnaBasemapStreetsBtn" class="btn-donna-basemap" data-basemap="streets-vector" aria-pressed="false">
+                GIS Street Map
+              </button>
+              <button type="button" id="donnaBasemapTopoBtn" class="btn-donna-basemap" data-basemap="topo-vector" aria-pressed="false">
+                Topographic
+              </button>
+            </div>
+          </div>
+
+          <div class="donna-atlas-links" role="region" aria-label="Donna 10 to 17 Print and PDF Atlas Editions">
+            <span class="donna-subhead">📚 Print &amp; PDF Cartographic Atlas Editions</span>
+            <div class="donna-edition-item">
+              <span class="edition-title">Edition 1: Portrait Executive Atlas (Hybrid &amp; Street A/B Views)</span>
+              <div class="edition-actions">
+                <a href="print_media/donna_10_to_17_greenspace_atlas.html" class="btn-atlas-link">🗺️ Open Print View</a>
+                <a href="print_media/donna_10_to_17_greenspace_atlas.pdf" download class="btn-pdf-link">📄 Download PDF</a>
+              </div>
+            </div>
+            <div class="donna-edition-item">
+              <span class="edition-title">Edition 2: Landscape Dashboard Split-Screen (Full-Bleed Map A vs. Map B)</span>
+              <div class="edition-actions">
+                <a href="print_media/donna_10_to_17_dashboard_landscape_edition.html" class="btn-atlas-link">🗺️ Open Print View</a>
+                <a href="print_media/donna_10_to_17_dashboard_landscape_edition.pdf" download class="btn-pdf-link">📄 Download PDF</a>
+              </div>
+            </div>
+            <div class="donna-edition-item">
+              <span class="edition-title">Edition 3: Multi-View Sector Zoom Atlas (4 Regional Camera Views)</span>
+              <div class="edition-actions">
+                <a href="print_media/donna_10_to_17_multiview_sector_atlas.html" class="btn-atlas-link">🗺️ Open Print View</a>
+                <a href="print_media/donna_10_to_17_multiview_sector_atlas.pdf" download class="btn-pdf-link">📄 Download PDF</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="card status">
@@ -111,7 +203,7 @@
 
     <aside class="panel right">
       <section class="card district-title">
-        <h2 id="districtName">District</h2>
+        <h2 id="districtName">Donna ISD</h2>
         <div style="margin-top: 8px;">
           <label for="overviewStageSelect" style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 4px; color: var(--green-dark);">🌱 Tree Growth Stage:</label>
           <select id="overviewStageSelect" style="width: 100%; padding: 6px; border: 1.5px solid var(--green-dark); border-radius: 4px; font-weight: bold; font-size: 12px;">
@@ -119,6 +211,64 @@
             <option value="post" selected>2. Newly Planted (Yr 1)</option>
             <option value="mature">3. Grown Trees (10–15 Yr)</option>
           </select>
+        </div>
+      </section>
+
+      <section class="card donna-roster-card" aria-labelledby="donnaRosterHeading">
+        <div class="donna-roster-header">
+          <h3 id="donnaRosterHeading">📍 Donna 7 Cool School Green Spaces (8 Campuses)</h3>
+          <span class="donna-roster-sub">Click any site to pan, highlight &amp; view 500m zone metrics:</span>
+        </div>
+        <div id="donnaCoolSchoolsRoster" class="donna-roster-list" role="list">
+          <button type="button" class="donna-site-btn" data-site-id="donna_site_1_caceres_rivas">
+            <span class="site-num">1</span>
+            <span class="site-info">
+              <strong>J.W. Caceres &amp; M. Rivas Hub</strong>
+              <small>Shared 2-School Super-Campus • 13.8% → 30% Canopy • 154 Trees</small>
+            </span>
+          </button>
+          <button type="button" class="donna-site-btn" data-site-id="donna_site_2_garza">
+            <span class="site-num">2</span>
+            <span class="site-info">
+              <strong>P.S. Garza Elementary</strong>
+              <small>North-Central Alberta Rd • 6.5% → 30% Canopy • 61 Trees</small>
+            </span>
+          </button>
+          <button type="button" class="donna-site-btn" data-site-id="donna_site_3_ochoa">
+            <span class="site-num">3</span>
+            <span class="site-info">
+              <strong>A.M. Ochoa Primary</strong>
+              <small>East-Central 11th St • 10.4% → 30% Canopy • 45 Trees</small>
+            </span>
+          </button>
+          <button type="button" class="donna-site-btn" data-site-id="donna_site_4_salinas">
+            <span class="site-num">4</span>
+            <span class="site-info">
+              <strong>Capt. D. Salinas II STEAM</strong>
+              <small>West Business 83 • 1.0% → 30% Canopy • 163 Trees</small>
+            </span>
+          </button>
+          <button type="button" class="donna-site-btn" data-site-id="donna_site_5_stainke">
+            <span class="site-num">5</span>
+            <span class="site-info">
+              <strong>C. Stainke Intermediate</strong>
+              <small>Southeast South Ave • 7.0% → 30% Canopy • 58 Trees</small>
+            </span>
+          </button>
+          <button type="button" class="donna-site-btn" data-site-id="donna_site_6_singleterry">
+            <span class="site-num">6</span>
+            <span class="site-info">
+              <strong>D. Singleterry Sr. Elementary</strong>
+              <small>Northwest Val Verde Rd • 8.2% → 30% Canopy • 65 Trees</small>
+            </span>
+          </button>
+          <button type="button" class="donna-site-btn" data-site-id="donna_site_7_solis">
+            <span class="site-num">7</span>
+            <span class="site-info">
+              <strong>A.P. Solis Middle School</strong>
+              <small>South-Central South Ave • 5.7% → 30% Canopy • 84 Trees</small>
+            </span>
+          </button>
         </div>
       </section>
 
@@ -215,8 +365,10 @@
 
   <script src="config.js"></script>
   <script src="campuses.js"></script>
+  <script src="data/donna_greenspace_10_to_17_data.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <script src="https://js.arcgis.com/4.29/"></script>
   <script src="main.js"></script>
+  <script src="sw-register.js"></script>
 </body>
 </html>

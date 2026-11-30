@@ -1,0 +1,925 @@
+/* ==========================================================================
+   RGV Nature & Science Family Explorer — Human-Analog Split-Screen Styles
+   Texas Trees Foundation (TTFS) × UTRGV Project Cool Schools
+   ========================================================================== */
+
+:root {
+  --rgv-forest: #1B4D3E;
+  --rgv-forest-deep: #12352A;
+  --rgv-orange: #F05023;
+  --rgv-navy: #0C2340;
+  --rgv-saffron: #ECA100;
+  --rgv-charcoal: #2B2D42;
+  --rgv-paper: #FBFBF9;
+  --rgv-paper-warm: #F6F6F1;
+  --rgv-card-border: #CBD5E1;
+  --rgv-midvalley-gold: #FEF3C7;
+  --rgv-midvalley-border: #D97706;
+}
+
+.explorer-page-wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px 20px 56px 20px;
+}
+
+/* Top Welcome & Quick Filter Banner */
+.explorer-hero-bar {
+  background: linear-gradient(135deg, var(--rgv-forest) 0%, #265C4B 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  box-shadow: 0 4px 16px rgba(12, 35, 64, 0.1);
+  border: 2px solid #0f382a;
+}
+
+.explorer-hero-copy {
+  flex: 1 1 540px;
+}
+
+.explorer-hero-eyebrow {
+  display: inline-block;
+  background: rgba(236, 161, 0, 0.22);
+  border: 1px solid #fbbf24;
+  color: #fde68a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.explorer-hero-copy h1 {
+  margin: 0 0 6px 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.explorer-hero-copy p {
+  margin: 0;
+  font-size: 14px;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+.explorer-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-explorer-action {
+  background: #ffffff;
+  color: var(--rgv-forest);
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-explorer-action:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-explorer-action.secondary {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.btn-explorer-action.secondary:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* ==========================================================================
+   HUMAN-ANALOG 42 / 58 SPLIT-SCREEN WORKBENCH
+   Left Pane: Sticky 4-County RGV Map, Mid-Valley Spotlight & Field Passport
+   Right Pane: Scrollable Location Directory, Chachalaca Spotlight & 2 Long-Form Lists
+   ========================================================================== */
+
+.analog-split-workbench {
+  display: grid;
+  grid-template-columns: minmax(360px, 42%) minmax(460px, 58%);
+  gap: 22px;
+  align-items: start;
+}
+
+.analog-left-rail {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.analog-poster-card {
+  background: var(--rgv-paper);
+  border: 2px solid #94a3b8;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.poster-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  border-bottom: 2px dashed #cbd5e1;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.poster-header h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--rgv-navy);
+}
+
+.poster-sub {
+  font-size: 12px;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.midvalley-priority-pill {
+  background: var(--rgv-midvalley-gold);
+  color: #92400e;
+  border: 1.5px solid var(--rgv-midvalley-border);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Interactive 4-County RGV Cartographic SVG Map */
+.rgv-map-canvas-box {
+  background: #e0f2fe;
+  border: 2px solid #7dd3fc;
+  border-radius: 10px;
+  padding: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.rgv-svg-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.county-shape {
+  stroke: #334155;
+  stroke-width: 1.8;
+  transition: fill 0.2s ease, opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.county-shape:hover {
+  opacity: 0.92;
+}
+
+.county-starr {
+  fill: #fde68a;
+}
+
+.county-hidalgo {
+  fill: #bbf7d0;
+}
+
+.county-willacy {
+  fill: #fed7aa;
+}
+
+.county-cameron {
+  fill: #ddd6fe;
+}
+
+.midvalley-zone-ring {
+  fill: rgba(240, 80, 35, 0.16);
+  stroke: var(--rgv-orange);
+  stroke-width: 2.2;
+  stroke-dasharray: 5 3;
+}
+
+.map-pin-group {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.map-pin-circle {
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.map-pin-circle.priority-midvalley {
+  fill: var(--rgv-orange);
+}
+
+.map-pin-circle.regional-site {
+  fill: var(--rgv-forest);
+}
+
+.map-pin-circle.active-pin {
+  fill: #dc2626;
+  stroke: #fef08a;
+  stroke-width: 3;
+}
+
+.map-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* Selected Site Dossier Box in Left Rail */
+.selected-site-dossier {
+  background: #ffffff;
+  border: 2px solid var(--rgv-forest);
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 12px;
+}
+
+.dossier-badge-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.dossier-city-tag {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.dossier-distance-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #9a3412;
+  background: #ffedd5;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.selected-site-dossier h3 {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  color: var(--rgv-navy);
+}
+
+.selected-site-dossier p {
+  margin: 0 0 8px 0;
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.dossier-meta-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px 0;
+  font-size: 12px;
+  color: #475569;
+}
+
+.dossier-meta-list li {
+  margin-bottom: 4px;
+}
+
+.dossier-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--rgv-forest);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 6px;
+}
+
+.dossier-link-btn:hover {
+  background: var(--rgv-forest-deep);
+}
+
+/* Family Field Passport Checklist (Zero-PII LocalStorage) */
+.passport-progress-box {
+  background: var(--rgv-paper-warm);
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.passport-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.passport-top-row strong {
+  font-size: 13px;
+  color: var(--rgv-navy);
+}
+
+.passport-count-badge {
+  background: var(--rgv-forest);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.passport-bar-track {
+  width: 100%;
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.passport-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rgv-forest), var(--rgv-orange));
+  width: 0%;
+  transition: width 0.25s ease;
+}
+
+.passport-note {
+  font-size: 11px;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ==========================================================================
+   RIGHT PANE: SCROLLABLE DIRECTORY, THE CHACHALACA & LONG-FORM SCIENCE LISTS
+   ========================================================================== */
+
+.analog-right-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Filter & Search Toolbar */
+.workbench-filter-bar {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.explorer-search-input {
+  flex: 1 1 260px;
+  padding: 9px 12px;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: #1e293b;
+}
+
+.explorer-search-input:focus {
+  outline: 2px solid var(--rgv-forest);
+  border-color: var(--rgv-forest);
+}
+
+.filter-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-pill-btn {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-pill-btn:hover {
+  border-color: var(--rgv-forest);
+  color: var(--rgv-forest);
+}
+
+.filter-pill-btn.active {
+  background: var(--rgv-forest);
+  color: #ffffff;
+  border-color: var(--rgv-forest);
+}
+
+.filter-pill-btn.midvalley-btn.active {
+  background: var(--rgv-orange);
+  border-color: var(--rgv-orange);
+  color: #ffffff;
+}
+
+/* Section Headers */
+.resource-section-block {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.section-header-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.section-header-strip h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--rgv-navy);
+}
+
+.section-header-strip p {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+/* Location Cards Grid */
+.locations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 14px;
+}
+
+.location-card {
+  background: var(--rgv-paper);
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.location-card:hover,
+.location-card.selected-card {
+  border-color: var(--rgv-forest);
+  box-shadow: 0 5px 14px rgba(27, 77, 62, 0.12);
+}
+
+.location-card.midvalley-highlight {
+  background: #fffbeb;
+  border-color: #f59e0b;
+}
+
+.loc-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.loc-priority-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.03em;
+}
+
+.loc-priority-badge.tier-midvalley {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #f59e0b;
+}
+
+.loc-priority-badge.tier-county {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+}
+
+.loc-county-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.location-card h3 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--rgv-navy);
+}
+
+.loc-city-distance {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--rgv-forest);
+  margin-bottom: 8px;
+}
+
+.location-card p {
+  margin: 0 0 10px 0;
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.loc-trees-callout {
+  background: rgba(27, 77, 62, 0.07);
+  border-left: 3px solid var(--rgv-forest);
+  padding: 6px 9px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  color: #1e293b;
+  margin-bottom: 12px;
+}
+
+.loc-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed #cbd5e1;
+  flex-wrap: wrap;
+}
+
+.loc-visit-check-btn {
+  background: #ffffff;
+  border: 1.5px solid #94a3b8;
+  color: #334155;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.loc-visit-check-btn.visited {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+}
+
+.loc-external-link {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--rgv-forest);
+  text-decoration: none;
+}
+
+.loc-external-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   MAGAZINE SPOTLIGHT: "THE CHACHALACA" (RGV TEXAS MASTER NATURALIST)
+   ========================================================================== */
+
+.chachalaca-magazine-card {
+  background: linear-gradient(135deg, #FEFCE8 0%, #FFF7ED 100%);
+  border: 2.5px solid #D97706;
+  border-radius: 14px;
+  padding: 20px 22px;
+  position: relative;
+  box-shadow: 0 6px 16px rgba(217, 119, 6, 0.1);
+}
+
+.chachalaca-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.chachalaca-badge {
+  display: inline-block;
+  background: #92400e;
+  color: #fef3c7;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.chachalaca-magazine-card h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 900;
+  color: #78350f;
+}
+
+.chachalaca-kid-note {
+  background: #ffffff;
+  border: 1.5px dashed #d97706;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.chachalaca-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.chachalaca-link-tile {
+  background: #ffffff;
+  border: 2px solid #f59e0b;
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chachalaca-link-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(180, 83, 9, 0.16);
+}
+
+.chachalaca-link-tile strong {
+  color: #92400e;
+  font-size: 14px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.chachalaca-link-tile span {
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   TWO LONG-FORM SCIENCE & NATURAL HISTORY EXPLORATION COMPENDIUMS
+   ========================================================================== */
+
+.longform-compendium-card {
+  background: #ffffff;
+  border: 2px solid #94a3b8;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.compendium-number-tag {
+  display: inline-block;
+  background: var(--rgv-navy);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.discipline-category-group {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 2px dashed #e2e8f0;
+}
+
+.discipline-category-group:first-of-type {
+  margin-top: 8px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.discipline-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--rgv-forest);
+  margin: 0 0 10px 0;
+}
+
+.longform-link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.longform-link-item {
+  background: var(--rgv-paper);
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 12px 14px;
+  transition: border-color 0.15s ease;
+}
+
+.longform-link-item:hover {
+  border-color: var(--rgv-forest);
+}
+
+.lf-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.lf-item-link {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--rgv-navy);
+  text-decoration: none;
+}
+
+.lf-item-link:hover {
+  color: var(--rgv-orange);
+  text-decoration: underline;
+}
+
+.lf-topic-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+  text-transform: uppercase;
+}
+
+.lf-item-desc {
+  margin: 0;
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.lf-kid-spark {
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--rgv-forest);
+}
+
+/* ==========================================================================
+   RESPONSIVE TABLET / MOBILE (< 960px)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .analog-split-workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .analog-left-rail {
+    position: static;
+  }
+}
+
+/* ==========================================================================
+   8.5" x 11" LETTER PRINT DOSSIER LAYOUT (@media print)
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.45in;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10pt !important;
+  }
+
+  .app-nav,
+  .explorer-hero-actions,
+  .workbench-filter-bar,
+  .loc-visit-check-btn {
+    display: none !important;
+  }
+
+  .explorer-page-wrap {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .explorer-hero-bar {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    padding: 12px !important;
+    margin-bottom: 12px !important;
+    box-shadow: none !important;
+  }
+
+  .explorer-hero-copy h1,
+  .explorer-hero-copy p,
+  .explorer-hero-eyebrow {
+    color: #000000 !important;
+  }
+
+  .analog-split-workbench {
+    display: block !important;
+  }
+
+  .analog-left-rail {
+    position: static !important;
+    margin-bottom: 14px !important;
+    page-break-inside: avoid;
+  }
+
+  .locations-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+
+  .location-card,
+  .chachalaca-magazine-card,
+  .longform-compendium-card,
+  .resource-section-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #333333 !important;
+    margin-bottom: 10px !important;
+  }
+}

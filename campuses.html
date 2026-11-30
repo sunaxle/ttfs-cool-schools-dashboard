@@ -18,12 +18,6 @@
 </head>
 
 <body>
-  <div class="under-construction-bar" role="status" style="background:#fef3c7; color:#78350f; border-bottom:3px solid #f59e0b; padding:12px 20px; text-align:left; font-family:Georgia,serif; font-size:13.5px; line-height:1.45; width:100%; box-sizing:border-box; box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-    <div style="max-width:1280px; margin:0 auto;">
-      <div style="font-weight:800; font-size:14px; text-transform:uppercase; color:#92400e; margin-bottom:4px; letter-spacing:0.3px;">🚧 UNDER CONSTRUCTION — Select Campus Directory</div>
-      <div style="color:#451a03;"><strong>What We Need to Do to Align This Page:</strong> (1) Merge this 14-Campus Directory with <em>Dashboard Overview</em> so users don't have to click between two separate map pages; (2) Keep the clean Donna ISD &amp; Mercedes ISD school cards and one-click campus switcher; and (3) Update all campus card targets to reflect our realistic 10–15 year schoolyard canopy projections (~22–24% shade).</div>
-    </div>
-  </div>
     <header class="app-header">
         <div class="brand-left">
             </div>
@@ -35,35 +29,39 @@
     <nav class="app-nav" aria-label="Main Dashboard Navigation">
         <div class="nav-section deliverables-section">
             <span class="nav-header-label">⭐ CORE DISTRICT DASHBOARD</span>
-            <a class="nav-link active nav-under-construction" href="campuses.html">🚧 Select Campus <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
-            <a class="nav-link nav-under-construction" href="dashboard_map.html">🚧 Dashboard Overview <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
+            <a class="nav-link deliverable-link active" href="campuses.html">Select Campus <span class="badge-tag">14 SCHOOLS</span></a>
+            <a class="nav-link deliverable-link" href="dashboard_map.html">Dashboard Overview <span class="badge-tag">GIS</span></a>
             <a class="nav-link deliverable-link" href="canopy.html">Canopy Over Time <span class="badge-tag">PRE/POST</span></a>
-            <a class="nav-link deliverable-link nav-under-construction" href="biodiversity.html">🚧 Biodiversity <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
+            <a class="nav-link deliverable-link" href="biodiversity.html">Biodiversity <span class="badge-tag live-tag">LIVE FEED</span></a>
             <a class="nav-link deliverable-link" href="albedo.html">Albedo &amp; Reflectance <span class="badge-tag consolidated-tag">CONSOLIDATED</span></a>
             <a class="nav-link deliverable-link" href="index.html">Impact <span class="badge-tag">PRE/POST</span></a>
             <a class="nav-link deliverable-link" href="itree_ledger.html">i-Tree Eco Ledger <span class="badge-tag">PRE/POST</span></a>
-            <a class="nav-link deliverable-link nav-under-construction" href="rivas_tree_roster.html">🚧 Tree Sponsorship Roster <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
+            <a class="nav-link deliverable-link" href="rivas_tree_roster.html">Tree Sponsorship Roster <span class="badge-tag live-tag">LIVE FEED</span></a>
         </div>
         <div class="nav-section simulations-section">
-            <span class="nav-header-label muted">📚 CURRICULUM &amp; FIELD TOOLS (AWAITING DISTRICT INPUT)</span>
+            <span class="nav-header-label muted">📚 CURRICULUM &amp; FIELD TOOLS</span>
             <a class="nav-link" href="birding_biodiversity_bulletin.html">📌 Birding &amp; Tree Bulletin Board</a>
             <a class="nav-link" href="tree_stewardship_journal.html">📓 Tree Stewardship Journal</a>
             <a class="nav-link" href="ir_surface_temp_lab.html">🌡️ IR Surface Temp Lab</a>
-            <a class="nav-link nav-under-construction" href="teks_lesson_plans.html">🚧 TEKS-Aligned Lessons <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
-            <a class="nav-link nav-under-construction" href="sponsorship_portal.html">🚧 Tree Adoption ROI Calculator <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
+            <a class="nav-link" href="teks_lesson_plans.html">🎓 TEKS-Aligned Lessons <span class="badge-tag">TEKS</span></a>
+            <a class="nav-link" href="sponsorship_portal.html">💚 Tree Adoption ROI Calculator <span class="badge-tag">i-TREE ROI</span></a>
+            <a class="nav-link" href="rgv_nature_resources.html">🧭 RGV Nature &amp; Science Explorer <span class="badge-tag live-tag">4-COUNTY</span></a>
         </div>
     </nav>
 
-    <div class="global-map-container" id="overviewMap"></div>
+    <main id="mainContent">
+        <div class="global-map-container" id="overviewMap"></div>
 
-    <h2 class="section-title">Cohort 1: Microforest Sites (14 Selected)</h2>
-    <div class="campus-grid" id="campusGridContainer">
-        <!-- Cards injected via campuses.js -->
-    </div>
+        <h2 class="section-title">Cohort 1: Microforest Sites (14 Selected)</h2>
+        <div class="campus-grid" id="campusGridContainer">
+            <!-- Cards injected via campuses.js -->
+        </div>
+    </main>
 
     <!-- ArcGIS API -->
     <script src="https://js.arcgis.com/4.29/"></script>
     <script src="campuses.js"></script>
+    <script src="sw-register.js"></script>
 </body>
 
 </html>

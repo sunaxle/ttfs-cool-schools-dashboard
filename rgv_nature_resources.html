@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="apple-touch-icon" href="assets/utrgv-agroecology.png" />
+    <link rel="icon" type="image/png" href="assets/utrgv-agroecology.png" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="description" content="Rio Grande Valley 4-County & Mid-Valley Family Nature Centers, Treescapes, The Chachalaca Journal, and Long-Form Science Exploration Directory for Cool Schools Students." />
+    <meta name="author" content="UTRGV Agroecology & Texas Trees Foundation" />
+    <title>RGV Nature &amp; Science Family Explorer | Cool Schools</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="rgv_nature_resources.css" />
+</head>
+
+<body class="everyday-mode">
+    <header class="app-header">
+        <div class="brand-left"></div>
+        <div class="title">
+            RGV Nature &amp; Science Family Explorer
+            <div style="font-size: 13px; font-weight: 500; color: #4b5563; margin-top: 4px;">
+                Where Donna ISD, Mercedes ISD &amp; Mid-Valley Families Can Explore Real Rio Grande Valley Forests, Wetlands, <em>The Chachalaca</em> &amp; Living Science
+            </div>
+        </div>
+        <div class="brand-right"></div>
+    </header>
+
+    <nav class="app-nav" aria-label="Main Dashboard Navigation">
+        <div class="nav-section deliverables-section">
+            <span class="nav-header-label">⭐ CORE DISTRICT DASHBOARD</span>
+            <a class="nav-link deliverable-link" href="campuses.html">Select Campus <span class="badge-tag">14 SCHOOLS</span></a>
+            <a class="nav-link deliverable-link" href="dashboard_map.html">Dashboard Overview <span class="badge-tag">GIS</span></a>
+            <a class="nav-link deliverable-link" href="canopy.html">Canopy Over Time <span class="badge-tag">PRE/POST</span></a>
+            <a class="nav-link deliverable-link" href="biodiversity.html">Biodiversity <span class="badge-tag live-tag">LIVE FEED</span></a>
+            <a class="nav-link deliverable-link" href="albedo.html">Albedo &amp; Reflectance <span class="badge-tag consolidated-tag">CONSOLIDATED</span></a>
+            <a class="nav-link deliverable-link" href="index.html">Impact <span class="badge-tag">PRE/POST</span></a>
+            <a class="nav-link deliverable-link" href="itree_ledger.html">i-Tree Eco Ledger <span class="badge-tag">PRE/POST</span></a>
+            <a class="nav-link deliverable-link" href="rivas_tree_roster.html">Tree Sponsorship Roster <span class="badge-tag live-tag">LIVE FEED</span></a>
+        </div>
+        <div class="nav-section simulations-section">
+            <span class="nav-header-label muted">📚 CURRICULUM &amp; FIELD TOOLS</span>
+            <a class="nav-link" href="birding_biodiversity_bulletin.html">📌 Birding &amp; Tree Bulletin Board</a>
+            <a class="nav-link" href="tree_stewardship_journal.html">📓 Tree Stewardship Journal</a>
+            <a class="nav-link" href="ir_surface_temp_lab.html">🌡️ IR Surface Temp Lab</a>
+            <a class="nav-link" href="teks_lesson_plans.html">🎓 TEKS-Aligned Lessons <span class="badge-tag">TEKS</span></a>
+            <a class="nav-link" href="sponsorship_portal.html">💚 Tree Adoption ROI Calculator <span class="badge-tag">i-TREE ROI</span></a>
+            <a class="nav-link active" href="rgv_nature_resources.html">🧭 RGV Nature &amp; Science Explorer <span class="badge-tag live-tag">4-COUNTY</span></a>
+        </div>
+    </nav>
+
+    <main class="explorer-page-wrap">
+
+        <!-- TOP HERO BAR -->
+        <section class="explorer-hero-bar" aria-label="RGV Family Nature Guide Introduction">
+            <div class="explorer-hero-copy">
+                <span class="explorer-hero-eyebrow">🦉 FROM OUR SCHOOLYARD TO THE 4-COUNTY RIO GRANDE VALLEY</span>
+                <h1>Take Your Family Into the Wild Rio Grande Valley!</h1>
+                <p>
+                    Once you start spotting Green Jays, measuring Montezuma Cypress trees, and testing shade temperatures at your school in <strong>Donna ISD</strong> or <strong>Mercedes ISD</strong>, your backyard adventure is just beginning. Use this guide to take your parents, grandparents, brothers, and sisters to the best nature centers right here in the <strong>Mid-Valley (Weslaco, Mercedes &amp; Donna)</strong> and across all <strong>4 RGV counties (Hidalgo, Cameron, Willacy &amp; Starr)</strong>!
+                </p>
+            </div>
+            <div class="explorer-hero-actions">
+                <button type="button" class="btn-explorer-action" id="jumpToChachalacaBtn">
+                    📰 Read &ldquo;The Chachalaca&rdquo;
+                </button>
+                <button type="button" class="btn-explorer-action secondary" id="jumpToLongFormScienceBtn">
+                    🔬 2 Long-Form Science Directories
+                </button>
+                <button type="button" class="btn-explorer-action secondary" id="printFamilyGuideBtn">
+                    🖨️ Print 8.5&times;11 Family Fridge Guide
+                </button>
+            </div>
+        </section>
+
+        <!-- HUMAN-ANALOG 42 / 58 SPLIT-SCREEN WORKBENCH -->
+        <div class="analog-split-workbench">
+
+            <!-- ==========================================================
+                 LEFT STATIC / STICKY RAIL: 4-COUNTY MAP & SELECTED DOSSIER
+                 ========================================================== -->
+            <aside class="analog-left-rail" aria-label="Interactive 4-County RGV Map and Selected Park Dossier">
+
+                <div class="analog-poster-card">
+                    <div class="poster-header">
+                        <div>
+                            <h2>🗺️ 4-County RGV &amp; Mid-Valley Field Map</h2>
+                            <div class="poster-sub">Click any county or park pin to inspect family trip details</div>
+                        </div>
+                        <span class="midvalley-priority-pill">⭐ Mid-Valley Hub</span>
+                    </div>
+
+                    <!-- Cartographic 4-County SVG Map (Starr, Hidalgo, Willacy, Cameron + Mid-Valley Ring) -->
+                    <div class="rgv-map-canvas-box">
+                        <svg class="rgv-svg-map" viewBox="0 0 380 230" role="img" aria-label="Map of the Four Counties of the Lower Rio Grande Valley: Starr, Hidalgo, Willacy, and Cameron, highlighting Weslaco, Donna, and Mercedes in the Mid-Valley">
+                            <!-- Gulf of Mexico & Laguna Madre Water Background -->
+                            <rect x="0" y="0" width="380" height="230" fill="#e0f2fe" />
+
+                            <!-- Starr County (West) -->
+                            <polygon class="county-shape county-starr" data-county-filter="starr" points="16,58 118,58 118,164 82,158 44,138 16,120" />
+                            <text x="58" y="102" font-size="11" font-weight="800" fill="#78350f" text-anchor="middle">STARR</text>
+                            <text x="58" y="114" font-size="8.5" font-weight="600" fill="#92400e" text-anchor="middle">(Roma / Falcon)</text>
+
+                            <!-- Hidalgo County (Center / Mid-Valley Core) -->
+                            <polygon class="county-shape county-hidalgo" data-county-filter="hidalgo" points="118,36 248,36 248,176 196,178 152,172 118,164" />
+                            <text x="176" y="70" font-size="12" font-weight="800" fill="#14532d" text-anchor="middle">HIDALGO</text>
+                            <text x="176" y="82" font-size="8.5" font-weight="700" fill="#166534" text-anchor="middle">(Donna • Weslaco • Mercedes)</text>
+
+                            <!-- Willacy County (Northeast) -->
+                            <polygon class="county-shape county-willacy" data-county-filter="willacy" points="248,54 338,54 342,118 248,118" />
+                            <text x="292" y="76" font-size="11" font-weight="800" fill="#7c2d12" text-anchor="middle">WILLACY</text>
+                            <text x="292" y="88" font-size="8.5" font-weight="600" fill="#9a3412" text-anchor="middle">(Raymondville / Coast)</text>
+
+                            <!-- Cameron County (Southeast) -->
+                            <polygon class="county-shape county-cameron" data-county-filter="cameron" points="248,118 352,118 358,208 296,204 248,176" />
+                            <text x="296" y="146" font-size="11" font-weight="800" fill="#312e81" text-anchor="middle">CAMERON</text>
+                            <text x="296" y="158" font-size="8.5" font-weight="600" fill="#4338ca" text-anchor="middle">(Harlingen • Brownsville • SPI)</text>
+
+                            <!-- Rio Grande River Meander Line -->
+                            <path d="M 14,122 Q 62,146 118,164 T 212,178 T 308,204 L 358,209" fill="none" stroke="#0284c7" stroke-width="3.5" />
+                            <text x="115" y="192" font-size="9" font-weight="700" fill="#0369a1">🌊 Rio Grande / Río Bravo River Corridor</text>
+
+                            <!-- Arroyo Colorado Waterway Line -->
+                            <path d="M 196,158 Q 246,154 286,144 T 338,126" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 2" />
+
+                            <!-- Mid-Valley High-Priority Focus Halo (Donna, Weslaco, Mercedes) -->
+                            <ellipse class="midvalley-zone-ring" cx="222" cy="156" rx="34" ry="24" />
+                            <text x="222" y="126" font-size="9.5" font-weight="900" fill="#c2410c" text-anchor="middle">★ MID-VALLEY CORE</text>
+
+                            <!-- Interactive Pins Rendered by rgv_nature_resources.js -->
+                            <g id="rgvMapPinsLayer"></g>
+                        </svg>
+
+                        <div class="map-legend-row">
+                            <span><i class="legend-dot" style="background: #F05023;"></i>Mid-Valley Priority (Donna / Weslaco / Mercedes)</span>
+                            <span><i class="legend-dot" style="background: #1B4D3E;"></i>4-County RGV Sanctuary</span>
+                            <span><i class="legend-dot" style="background: #dc2626;"></i>Selected Stop</span>
+                        </div>
+                    </div>
+
+                    <!-- Active Selected Location Field Card -->
+                    <div class="selected-site-dossier" id="selectedSiteDossierBox" aria-live="polite">
+                        <div class="dossier-badge-row">
+                            <span class="dossier-city-tag" id="dossierCityTag">Weslaco, TX • Hidalgo County</span>
+                            <span class="dossier-distance-tag" id="dossierDistanceTag">5–10 mins from Donna &amp; Mercedes</span>
+                        </div>
+                        <h3 id="dossierSiteTitle">Estero Llano Grande State Park (World Birding Center)</h3>
+                        <p id="dossierKidHighlight">
+                            Walk across wooden boardwalks over Ibis Pond and Alligator Lake, spot Green Jays &amp; Plain Chachalacas, and borrow family birding binoculars!
+                        </p>
+                        <ul class="dossier-meta-list">
+                            <li><strong>🌳 Treescapes &amp; Habitat:</strong> <span id="dossierTreesHabitat">Montezuma Bald Cypress groves, Texas Ebony, Anacua, Tropical Wetlands &amp; Resacas</span></li>
+                            <li><strong>📍 Address:</strong> <span id="dossierAddress">3301 S. International Blvd (FM 1015), Weslaco, TX 78596</span></li>
+                            <li><strong>👨‍👩‍👧‍👦 Family Tips:</strong> <span id="dossierFamilyInfo">Wheelchair/stroller-friendly boardwalks, visitor deck, tram tours, and shaded picnic areas.</span></li>
+                        </ul>
+                        <a class="dossier-link-btn" id="dossierExternalLink" href="https://tpwd.texas.gov/state-parks/estero-llano-grande" target="_blank" rel="noopener noreferrer">
+                            🌐 Open Official Park Guide &amp; Hours ↗
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Family Field Passport Progress Tracker (Zero-PII Device LocalStorage) -->
+                <div class="analog-poster-card">
+                    <div class="passport-progress-box">
+                        <div class="passport-top-row">
+                            <strong>🎒 My Family RGV Nature Passport</strong>
+                            <span class="passport-count-badge" id="passportCountBadge">0 / 19 Visited</span>
+                        </div>
+                        <div class="passport-bar-track" aria-hidden="true">
+                            <div class="passport-bar-fill" id="passportBarFill" style="width: 0%;"></div>
+                        </div>
+                        <p class="passport-note">
+                            🔒 <strong>100% Private (Zero-PII):</strong> Check off parks as your family visits them! Your stamps save privately on this tablet/browser with no student names or logins required.
+                        </p>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- ==========================================================
+                 RIGHT SCROLLABLE WORKBENCH:
+                 1. Location Directory (Mid-Valley Priority + 4-County)
+                 2. "The Chachalaca" Magazine & Master Naturalist Spotlight
+                 3. Long-Form Directory #1: Living Organisms (Entomology, Botany, Ornithology)
+                 4. Long-Form Directory #2: Earth Systems & Education (Climate, Water Cycles, Science Ed)
+                 ========================================================== -->
+            <div class="analog-right-workbench">
+
+                <!-- SEARCH & REGION FILTER TOOLBAR -->
+                <section class="workbench-filter-bar" aria-label="Filter RGV Nature Centers and Science Links">
+                    <div class="search-row">
+                        <input
+                            type="search"
+                            id="explorerSearchInput"
+                            class="explorer-search-input"
+                            placeholder="🔎 Search by town (Weslaco, Mercedes, Donna), bird, tree (Montezuma Cypress, Sabal Palm), bug, or water cycle..."
+                            aria-label="Search RGV nature parks and science links"
+                        />
+                        <button type="button" class="filter-pill-btn" id="clearExplorerSearchBtn">Reset Filters</button>
+                    </div>
+                    <div class="filter-pills-row" role="tablist" aria-label="Filter parks by RGV region or county">
+                        <button type="button" class="filter-pill-btn active" data-filter="all">All 4 Counties (19)</button>
+                        <button type="button" class="filter-pill-btn midvalley-btn" data-filter="midvalley">⭐ Mid-Valley Priority: Weslaco • Mercedes • Donna (5)</button>
+                        <button type="button" class="filter-pill-btn" data-filter="hidalgo">Hidalgo County (11)</button>
+                        <button type="button" class="filter-pill-btn" data-filter="cameron">Cameron County (5)</button>
+                        <button type="button" class="filter-pill-btn" data-filter="willacy">Willacy County (2)</button>
+                        <button type="button" class="filter-pill-btn" data-filter="starr">Starr County (1)</button>
+                    </div>
+                </section>
+
+                <!-- ======================================================
+                     PART 1: FAMILY NATURE CENTERS, PARKS & TREESCAPES
+                     ====================================================== -->
+                <section class="resource-section-block" id="familyNatureParksSection" aria-label="Family Nature Centers, Parks, and Treescapes">
+                    <div class="section-header-strip">
+                        <div>
+                            <h2>🌳 Part 1: Family Nature Centers, Parks &amp; Native Treescapes</h2>
+                            <p>Ranked with <strong>Mid-Valley Priority (Weslaco, Mercedes &amp; Donna)</strong> first, followed by remarkable sanctuaries across <strong>Hidalgo, Cameron, Willacy, and Starr Counties</strong>.</p>
+                        </div>
+                        <span class="midvalley-priority-pill" id="locationsShowingCount">Showing 19 of 19 RGV Nature Destinations</span>
+                    </div>
+
+                    <div class="locations-grid" id="locationsGridContainer">
+                        <!-- Populated dynamically by rgv_nature_resources.js -->
+                    </div>
+                </section>
+
+                <!-- ======================================================
+                     PART 2: "THE CHACHALACA" MAGAZINE & MASTER NATURALIST HUB
+                     ====================================================== -->
+                <section class="chachalaca-magazine-card" id="chachalacaMagazineSection" aria-label="The Chachalaca Quarterly Magazine and RGV Master Naturalist Publication">
+                    <div class="chachalaca-header-row">
+                        <div>
+                            <span class="chachalaca-badge">📰 RGV NATURALIST MAGAZINE &amp; ARCHIVE SPOTLIGHT</span>
+                            <h2><em>The Chachalaca</em> — Official Quarterly Journal of the RGV Texas Master Naturalists</h2>
+                        </div>
+                    </div>
+                    <p style="margin: 0; font-size: 13.5px; color: #451a03; line-height: 1.5;">
+                        Named after our loud, tree-climbing <strong>Plain Chachalaca (<em>Ortalis vetula</em>)</strong>—the mascot bird of our Cool Schools Birding Lab!—<strong><em>The Chachalaca</em></strong> is a real scientific newsletter and nature magazine written by local wildlife biologists, botanists, entomologists, and Texas Master Naturalist volunteers across Hidalgo, Cameron, and Willacy counties.
+                    </p>
+                    <div class="chachalaca-kid-note">
+                        <strong>💡 Note for Curious Students, Parents &amp; Teachers:</strong> Some articles in <em>The Chachalaca</em> use big college-level biology words and Latin species names—and that is totally okay! Flip through the close-up wildlife photography with an older sibling, parent, or teacher to see deep-dive stories on rare Rio Grande Valley caterpillars, native thornscrub trees, resaca fishes, and night-sky moths.
+                    </div>
+
+                    <div class="chachalaca-links-grid">
+                        <a class="chachalaca-link-tile" href="https://rgvctmn.org/the-chachalaca/" target="_blank" rel="noopener noreferrer">
+                            <div>
+                                <strong>📖 Read &ldquo;The Chachalaca&rdquo; Digital Issues ↗</strong>
+                                <span>Browse current and past PDF magazine issues packed with RGV field stories, insect spotlights, bird counts, and native tree guides.</span>
+                            </div>
+                        </a>
+                        <a class="chachalaca-link-tile" href="https://rgvctmn.org/" target="_blank" rel="noopener noreferrer">
+                            <div>
+                                <strong>🌿 RGV Chapter — Texas Master Naturalist ↗</strong>
+                                <span>Serving Hidalgo, Cameron &amp; Willacy counties (headquartered right next door at Hugh Ramsey Park &amp; Mid-Valley partner sites).</span>
+                            </div>
+                        </a>
+                        <a class="chachalaca-link-tile" href="https://stbctmn.org/" target="_blank" rel="noopener noreferrer">
+                            <div>
+                                <strong>🌵 South Texas Border Chapter (TMN) ↗</strong>
+                                <span>Partner Master Naturalist chapter serving Upper Valley / Hidalgo &amp; Starr counties with volunteer nature walks and community science.</span>
+                            </div>
+                        </a>
+                        <a class="chachalaca-link-tile" href="https://txmn.tamu.edu/" target="_blank" rel="noopener noreferrer">
+                            <div>
+                                <strong>🎓 Texas A&amp;M AgriLife &amp; TPWD Master Naturalist ↗</strong>
+                                <span>Statewide natural resource education program inspiring students and families to become lifelong stewards of Texas ecosystems.</span>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- ======================================================
+                     PART 3: LONG-FORM COMPENDIUM #1 — LIVING BIODIVERSITY
+                     (ENTOMOLOGY, BOTANY & TREESCAPES, ORNITHOLOGY & BIRDING)
+                     ====================================================== -->
+                <section class="longform-compendium-card" id="compendiumOneSection" aria-label="Long-Form Science Compendium 1: Entomology, Botany, and Ornithology">
+                    <span class="compendium-number-tag">📚 LONG-FORM EXPLORATION DIRECTORY #1 OF 2</span>
+                    <div class="section-header-strip" style="margin-bottom: 10px;">
+                        <div>
+                            <h2>🦋 Living Biodiversity: Entomology, Botany, Native Treescapes &amp; Ornithology</h2>
+                            <p>Deep-dive field guides, sound libraries, and citizen-science portals for students who want to identify every insect, leaf, flower, and bird in the Rio Grande Valley.</p>
+                        </div>
+                    </div>
+
+                    <!-- Group 1A: Entomology (Insects, Butterflies, Pollinators & Arthropods) -->
+                    <div class="discipline-category-group">
+                        <h3 class="discipline-group-title">🐛 1A. Entomology — Insects, Butterflies, Pollinators &amp; Bugs of the RGV</h3>
+                        <ul class="longform-link-list">
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.nationalbutterflycenter.org/about-butterflies/butterfly-gardening" target="_blank" rel="noopener noreferrer">
+                                        1. National Butterfly Center — RGV Native Host &amp; Nectar Plant Entomology Guide ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Entomology • Pollinators</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Learn how over 300 species of butterflies in the Lower Rio Grande Valley depend on specific South Texas host plants (like Guayacán, Pipevine, and Turk’s Cap) to lay their eggs and feed caterpillars.
+                                </p>
+                                <div class="lf-kid-spark">🔬 Try This: Find out which caterpillar eats the leaves of your schoolyard’s native trees!</div>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.butterfliesandmoths.org/" target="_blank" rel="noopener noreferrer">
+                                        2. Butterflies and Moths of North America (BAMONA) — Hidalgo &amp; Cameron County Checklists ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Entomology • Lepidoptera</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Search county-by-county photo checklists for Hidalgo, Cameron, Willacy, and Starr counties to identify tropical stray butterflies, giant silk moths, and sphinx moths spotted in the Mid-Valley.
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://bugguide.net/" target="_blank" rel="noopener noreferrer">
+                                        3. BugGuide.Net (Iowa State University Entomology) — Visual Arthropod Taxonomy ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Entomology • Beetles &amp; Mantises</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    An encyclopedic visual database run by professional and amateur entomologists covering beetles, cicadas, walkingsticks, green lynx spiders, carpenter bees, and ants found on Texas mesquite and oak bark.
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://citybugs.tamu.edu/" target="_blank" rel="noopener noreferrer">
+                                        4. Texas A&amp;M AgriLife Entomology — Insects in the City &amp; Youth Bug Hunter Guides ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Entomology • Texas A&amp;M</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Texas-specific insect identification keys, beneficial predator guides (ladybugs, lacewings, assassin bugs, and praying mantises), and youth entomology collection tutorials.
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.odonatacentral.org/" target="_blank" rel="noopener noreferrer">
+                                        5. OdonataCentral — Dragonflies &amp; Damselflies of South Texas Resacas ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Entomology • Aquatic Insects</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Explore the distribution maps and photos of over 80 species of dragonflies and damselflies that patrol Estero Llano Grande, Edinburg Wetlands, and the Arroyo Colorado.
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.xerces.org/pollinator-resource-center/south-central" target="_blank" rel="noopener noreferrer">
+                                        6. The Xerces Society for Invertebrate Conservation — South-Central Pollinator Hub ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Entomology • Conservation</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Guides on Monarch butterfly migration along the Texas funnel, native solitary ground-nesting bees, and pesticide-free schoolyard pollinator habitat protection.
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 1B: Botany, Native Treescapes & Tamaulipan Thornscrub -->
+                    <div class="discipline-category-group">
+                        <h3 class="discipline-group-title">🌿 1B. Botany &amp; Treescapes — Native Plants, Thornscrub &amp; Urban Forestry</h3>
+                        <ul class="longform-link-list">
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.npsot.org/chapters/rio-grande-valley/" target="_blank" rel="noopener noreferrer">
+                                        7. Native Plant Society of Texas (NPSOT) — Rio Grande Valley Chapter ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Botany • RGV Native Plants</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Dedicated to conserving and gardening with hyper-local Tamaulipan thornscrub plants across the 4-county Valley. Features plant lists for schoolyards, pocket prairies, and backyard habitats.
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://texastreeid.tamu.edu/" target="_blank" rel="noopener noreferrer">
+                                        8. Texas A&amp;M Forest Service — &ldquo;Trees of Texas&rdquo; Interactive Leaf &amp; Bark Key ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Botany • Dendrology</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Step-by-step leaf shape, seed pod, and bark detective tool covering our Cool Schools campus heroes: Montezuma Bald Cypress, Texas Ebony, Anacua (Sandpaper Tree), Honey Mesquite, Cedar Elm, and Live Oak.
+                                </p>
+                                <div class="lf-kid-spark">🌳 Try This: Feel an Anacua leaf—why do botanists call it the Sandpaper Tree?</div>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.wildflower.org/collections/" target="_blank" rel="noopener noreferrer">
+                                        9. Lady Bird Johnson Wildflower Center — South Texas Native Plant Database ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Botany • Ethnobotany</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Look up bloom seasons, drought resistance, water needs, and wildlife benefits for hundreds of native Texas wildflowers, shrubs, and canopy trees.
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.texastrees.org/" target="_blank" rel="noopener noreferrer">
+                                        10. Texas Trees Foundation — Cool Schools &amp; Urban Forestry Research Library ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Botany • Urban Forestry</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Learn how Texas Trees Foundation works with school districts to design shaded outdoor classrooms, reduce urban heat islands, and build greener communities.
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.itreetools.org/" target="_blank" rel="noopener noreferrer">
+                                        11. USDA Forest Service i-Tree Tools (MyTree &amp; i-Tree Design for Students) ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Botany • Ecosystem Services</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    The exact peer-reviewed forestry science engine behind our Cool Schools Dashboard! Calculate how much stormwater, carbon dioxide, and air pollution a single tree intercepts over 10 years.
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 1C: Ornithology & Birding (Flyways, Bioacoustics & RGV Specialties) -->
+                    <div class="discipline-category-group">
+                        <h3 class="discipline-group-title">🦜 1C. Ornithology &amp; Birding — RGV Flyways, Bird Calls &amp; Field ID</h3>
+                        <ul class="longform-link-list">
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.theworldbirdingcenter.com/" target="_blank" rel="noopener noreferrer">
+                                        12. The World Birding Center (WBC) — 9-Site Rio Grande Valley Trail Network ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Ornithology • RGV Network</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Official portal connecting all 9 World Birding Center sanctuaries from Roma Bluffs through McAllen, Edinburg, and Weslaco (Estero Llano Grande) to Harlingen, Brownsville, and South Padre Island.
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://merlin.allaboutbirds.org/" target="_blank" rel="noopener noreferrer">
+                                        13. Cornell Lab of Ornithology — Merlin Bird ID &amp; Live Sound Recognition ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Ornithology • Bioacoustics</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Free bird identification tool used in our Cool Schools Birding Bulletin Board lesson. Hold a phone or tablet up in your yard to see real-time sound spectrograms identify Great Kiskadees, Green Jays, and Golden-fronted Woodpeckers!
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://ebird.org/region/US-TX-215" target="_blank" rel="noopener noreferrer">
+                                        14. eBird Live Hotspot Explorer — Hidalgo County (US-TX-215) &amp; Cameron County (US-TX-061) ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Ornithology • Live Data</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    See live daily bird sightings reported this morning by ornithologists and families at Estero Llano Grande, Frontera Audubon, Santa Ana NWR, and Sabal Palm Sanctuary.
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.allaboutbirds.org/news/" target="_blank" rel="noopener noreferrer">
+                                        15. All About Birds &amp; Bird Academy (Cornell Lab) — Feather Atlas &amp; Bird Anatomy ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Ornithology • Anatomy</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Interactive games like <em>BeastBox</em>, <em>Flap to the Future</em> (how dinosaurs evolved into birds!), feather structure guides, and life-history profiles of every North American bird.
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.rgvbf.org/" target="_blank" rel="noopener noreferrer">
+                                        16. Rio Grande Valley Birding Festival (Harlingen / Mid-Valley Annual Gathering) ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Ornithology • Community Event</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Every November, birders from around the globe visit the Valley for family raptor shows, youth birding field trips, and conservation talks celebrating our 500+ regional bird species.
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- ======================================================
+                     PART 4: LONG-FORM COMPENDIUM #2 — EARTH SYSTEMS & SCIENCE ED
+                     (CLIMATE & MICROCLIMATES, WATER CYCLES & RESACAS, SCIENCE EDUCATION)
+                     ====================================================== -->
+                <section class="longform-compendium-card" id="compendiumTwoSection" aria-label="Long-Form Science Compendium 2: Climate, Water Cycles, and Science Education">
+                    <span class="compendium-number-tag">🌍 LONG-FORM EXPLORATION DIRECTORY #2 OF 2</span>
+                    <div class="section-header-strip" style="margin-bottom: 10px;">
+                        <div>
+                            <h2>💧 Earth Systems &amp; Young Scientist Labs: Climate, Water Cycles &amp; Science Education</h2>
+                            <p>Explore how sunshine, shade, tree transpiration, Rio Grande resacas, and the Arroyo Colorado watershed shape life in Donna, Mercedes, Weslaco, and the 4-county region.</p>
+                        </div>
+                    </div>
+
+                    <!-- Group 2A: Climate, Albedo, Microclimates & Heat Science -->
+                    <div class="discipline-category-group">
+                        <h3 class="discipline-group-title">☀️ 2A. Climate, Surface Albedo, Tree Shade &amp; RGV Weather Science</h3>
+                        <ul class="longform-link-list">
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.weather.gov/bro/" target="_blank" rel="noopener noreferrer">
+                                        1. NOAA National Weather Service (NWS) — Brownsville / Rio Grande Valley Forecast Office ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Climate • RGV Meteorology</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Real-time temperature, Heat Index, Wet-Bulb Globe Temperature (WBGT), rainfall radar, and South Texas seasonal climate summaries from our local Valley meteorologists.
+                                </p>
+                                <div class="lf-kid-spark">🌡️ Connect to Cool Schools: Compare today’s NWS air temperature with your schoolyard’s shaded soil temperature!</div>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://climatekids.nasa.gov/" target="_blank" rel="noopener noreferrer">
+                                        2. NASA Climate Kids — Urban Heat Islands, Albedo &amp; The Carbon Cycle ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Climate • NASA Earth Science</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Kid-friendly explanations of why dark asphalt has low <strong>albedo</strong> (absorbing solar heat up to 135°F+) while leafy green tree canopies reflect and cool the air through evapotranspiration.
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.cocorahs.org/" target="_blank" rel="noopener noreferrer">
+                                        3. CoCoRaHS — Community Collaborative Rain, Hail &amp; Snow Network (South Texas) ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Climate • Citizen Weather</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    See daily backyard and schoolyard rain gauge measurements across Hidalgo, Cameron, Willacy, and Starr counties—or learn how your family can become official volunteer rainfall observers!
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://droughtmonitor.unl.edu/CurrentMap/StateDroughtMonitor.aspx?TX" target="_blank" rel="noopener noreferrer">
+                                        4. U.S. Drought Monitor — Texas &amp; Lower Rio Grande Valley Soil Moisture Tracker ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Climate • Drought &amp; Soil</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Track weekly drought levels across our 4-county region and see why deep mulch rings and drought-hardy native trees are critical during hot South Texas summers.
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 2B: Water Cycles, Resacas, Arroyo Colorado & Laguna Madre Watershed -->
+                    <div class="discipline-category-group">
+                        <h3 class="discipline-group-title">🌊 2B. Water Cycles — Rio Grande Delta, Resacas, Arroyo Colorado &amp; Laguna Madre</h3>
+                        <ul class="longform-link-list">
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://arroyocolorado.org/" target="_blank" rel="noopener noreferrer">
+                                        5. Arroyo Colorado Watershed Partnership (TWRI &amp; Mid-Valley Water Stewardship) ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Water Cycles • Mid-Valley Watershed</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Follow the 90-mile journey of the <strong>Arroyo Colorado</strong> right past Donna, Weslaco, Mercedes, and Harlingen into the Laguna Madre! Learn how tree roots filter stormwater runoff before it enters our waterways.
+                                </p>
+                                <div class="lf-kid-spark">💧 Did You Know? Mature trees on our 14 campuses act like giant living sponges that soak up thousands of gallons of rain!</div>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.usgs.gov/special-topics/water-science-school/science/water-cycle-kids" target="_blank" rel="noopener noreferrer">
+                                        6. USGS Water Science School — Interactive Water Cycle &amp; Tree Transpiration Diagram ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Water Cycles • Hydrological Cycle</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Available in English and Spanish! Zoom into every stage of the water cycle: precipitation, soil infiltration, groundwater storage, root uptake, and leaf <strong>transpiration</strong>.
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://texasaquaticscience.org/" target="_blank" rel="noopener noreferrer">
+                                        7. Texas Aquatic Science (TPWD) — Wetlands, Estuaries, Oxbow Resacas &amp; Bays ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Water Cycles • Texas Wetlands</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Illustrated chapters and short videos explaining how ancient river bends formed our RGV <em>resacas</em> (oxbow lakes) and how freshwater mixes with seawater in the Laguna Madre estuary.
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.twdb.texas.gov/education/kids/index.asp" target="_blank" rel="noopener noreferrer">
+                                        8. Texas Water Development Board (TWDB) — Kids Water Conservation &amp; Watershed Lab ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Water Cycles • Conservation</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Texas-built games and science lessons on aquifers, reservoirs (like Falcon Lake), rainwater harvesting, and smart irrigation.
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 2C: Science Education, Agroecology & Citizen Science -->
+                    <div class="discipline-category-group">
+                        <h3 class="discipline-group-title">🔬 2C. Science Education — UTRGV Agroecology, TEKS Labs &amp; Citizen Science</h3>
+                        <ul class="longform-link-list">
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.utrgv.edu/agroecology/" target="_blank" rel="noopener noreferrer">
+                                        9. UTRGV Agroecology &amp; Resilient Food Systems Program + Hub of Prosperity Farm ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Science Ed • UTRGV Research</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Meet the university scientists, graduate researchers, and student interns who partner with Texas Trees Foundation to study soil biology, urban forestry, and sustainable agriculture in the Rio Grande Valley.
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.inaturalist.org/" target="_blank" rel="noopener noreferrer">
+                                        10. iNaturalist &amp; Seek by iNaturalist (Kid-Safe Camera Biodiversity Scanner) ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Science Ed • Citizen Science</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    <strong>Seek by iNaturalist</strong> requires zero account registration and collects zero student data—just point a family tablet camera at any RGV bug, flower, lizard, or tree leaf to earn nature badges!
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://www.globe.gov/" target="_blank" rel="noopener noreferrer">
+                                        11. The GLOBE Program (NASA &amp; NSF) — Student Cloud, Tree Height &amp; Surface Temp Protocols ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Science Ed • Global Protocols</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Learn how students around the world measure tree height, infrared land surface temperature, and cloud cover using the same scientific methods we practice in Cool Schools.
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="https://tpwd.texas.gov/education/bioblitz" target="_blank" rel="noopener noreferrer">
+                                        12. Texas Nature Trackers &amp; TPWD Youth BioBlitz Field Guides ↗
+                                    </a>
+                                    <span class="lf-topic-pill">Science Ed • Texas BioBlitz</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Statewide community science challenges where Texas families help wildlife biologists track horned lizards, monarchs, bees, amphibians, and native plants.
+                                </p>
+                            </li>
+                            <li class="longform-link-item">
+                                <div class="lf-item-header">
+                                    <a class="lf-item-link" href="birding_biodiversity_bulletin.html">
+                                        13. Cool Schools On-Dashboard Labs: Birding Bulletin Board, Tree Journal &amp; IR Temp Lab →
+                                    </a>
+                                    <span class="lf-topic-pill">Cool Schools • TEKS 3.9A–5.9A</span>
+                                </div>
+                                <p class="lf-item-desc">
+                                    Jump straight back to our interactive schoolyard tools: <a href="birding_biodiversity_bulletin.html">📌 Birding &amp; Tree Bulletin Board</a>, <a href="tree_stewardship_journal.html">📓 Quinceañera Tree Stewardship Journal</a>, <a href="ir_surface_temp_lab.html">🌡️ IR Surface Temp Lab</a>, and <a href="teks_lesson_plans.html">🎓 TEKS-Aligned Lessons</a>.
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+    </main>
+
+    <script src="rgv_nature_resources.js"></script>
+    <script src="sw-register.js"></script>
+</body>
+
+</html>

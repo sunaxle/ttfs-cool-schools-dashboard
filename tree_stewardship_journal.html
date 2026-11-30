@@ -3,44 +3,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tree Stewardship - Naturalist's Field Journal</title>
+    <title>Tree Health Tracking & Quinceañera Field Journal | TTFS × UTRGV Cool Schools</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="tree_stewardship_journal.css">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Patrick+Hand&family=Georgia&display=swap" rel="stylesheet">
     <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="apple-touch-icon" href="assets/utrgv-agroecology.png">
 </head>
 <body>
     <nav class="global-nav">
         <a href="index.html">⬅ Main Dashboard</a>
-        <a href="birding_biodiversity_bulletin.html">📌 Bulletin Board</a>
+        <a href="birding_biodiversity_bulletin.html">📌 Birding &amp; Tree Bulletin Board</a>
         <a href="ir_surface_temp_lab.html">🌡️ IR Temp Lab</a>
-        <a href="campuses.html">Select Campus</a>
+        <a href="teks_lesson_plans.html">📘 TEKS Curriculum Lab</a>
+        <a href="rgv_nature_resources.html">🧭 RGV Nature &amp; Science Explorer</a>
+        <a href="campuses.html">🏫 Select Campus</a>
     </nav>
 
     <div class="view-toggle">
-        <button id="btn-official">Official TTFS Document View</button>
-        <button id="btn-interactive" class="active">Naturalist's Field Journal</button>
+        <button type="button" id="btn-interactive" class="active">📓 Naturalist's Field Journal</button>
+        <button type="button" id="btn-official">📄 Official TTFS Lesson &amp; K–12 TEKS (9 Pages)</button>
+        <a href="docs/curriculum_inputs/1_RGV_Tracking_Tree_Health.pdf" target="_blank" rel="noopener" class="pdf-download-pill">📥 Download Official TTFS PDF</a>
     </div>
 
-    <!-- Official TTFS Document View -->
+    <!-- Official TTFS Document View (100% Verbatim to Adam's 9-Page Final PDF) -->
     <div id="official-view" class="hidden document-view">
-        <h1>Tree Stewardship Lesson</h1>
-        <p><strong>Connected lessons:</strong> Tree Journaling, Tree Measurement, Nature Journaling, Tree Detectives, Trees and Parasitism</p>
-        <p><strong>Connected videos:</strong> Tree Height, Tree Measurement (Tree Age), Nature Journaling, Tree Care, Mindfulness in Nature, How Leaves help us Identify Plant Species, Plant ID with iNat</p>
-        <p><strong>Objective:</strong> Students learn to observe, monitor, and report on the health of trees over time, developing ongoing stewardship skills and ecological awareness.</p>
-        <p><strong>Overview:</strong> Studying a tree over time will allow students to observe seasonal changes and growth patterns from a specific tree species. In this activity, students/classes choose a tree (or a few trees) and spend the year recording observations and researching information. Students/classes will record weekly observations to build a record that can be compared back to the baseline data. The tracking sheet will be sent to UTRGV to help organize the data.</p>
-        <p><strong>Materials:</strong> Measuring tape (for DBH), Class observation log/journal, Pencil/clipboard, Optional: soil measuring probe</p>
-        <p><strong>Method Step 1 - Observations (within first two weeks of school):</strong> Note: record trees weekly (or at least biweekly)</p>
-        <ul>
-            <li>Identification: classes will use the school tree planting plan or research the type of tree using iNaturalist. Optional: classes can choose their own nickname for their tree (be creative!)</li>
-            <li>Tree Measurements: Diameter (DBH) - Optional: have students hug the tree or use the string technique. Height (watch the Tree Height Video for technique)</li>
-            <li>Tree Health: Checkpoint: how happy and healthy does your tree seem (sad, medium, happy). Do the leaves appear bright green, dark green or brown? Do all the branches have leaves?</li>
-            <li>Soil moisture check: Test moisture beneath the canopy and within the critical root zone (drip line), using fingers or a moisture probe. leaves/mulch covering the soil around the trunk of the tree?</li>
-            <li>Growth & wildlife activity: Note any flowers, fruits, seeds, or new green leaves. If the tree appears unhealthy at any point, students report it to the teacher immediately.</li>
-        </ul>
-        <p><strong>Method Step 2 - Reporting:</strong> After recording your observations - add them to the school bulletin board and the UTRGV dashboard. Note: can upload a picture or directly into the dashboard</p>
-        <p><strong>Tracking Table columns:</strong> Date, Tree (Nickname), Classroom, Species, Health Check (Good/Medium/Bad), DBH (inches), Height (feet), Moisture Check</p>
+        <div class="doc-banner-header">
+            <div>
+                <span class="doc-kicker">TEXAS TREES FOUNDATION • COOL SCHOOLS PROGRAM • GRADES K–12</span>
+                <h1>TREE HEALTH TRACKING (Stewardship: Grades K–12)</h1>
+            </div>
+            <a href="docs/curriculum_inputs/1_RGV_Tracking_Tree_Health.pdf" target="_blank" rel="noopener" class="btn-doc-pdf">📥 Open Full 9-Page PDF</a>
+        </div>
+
+        <div class="doc-two-col-top">
+            <div>
+                <h3>🎯 Objective</h3>
+                <p>Students learn to observe, monitor, and report on the health of trees over time, developing ongoing stewardship skills and ecological awareness. <strong>Students serve as padrinos and madrinas to a young tree, monitoring it through its first two years until it reaches its quinceañera.</strong></p>
+
+                <h3>📖 Overview</h3>
+                <p>Studying a tree over time will allow students to observe seasonal changes and growth patterns from a specific tree species. In this activity, students/classes choose a tree (or a few trees) and spend the year recording observations and researching information.</p>
+                <p>Students/classes will record weekly observations to build a record that can be compared back to the baseline data. The tracking sheet will be sent to UTRGV to help organize the data.</p>
+
+                <h3>🔬 Method</h3>
+                <p><strong>Step 1: Observations and Measurements</strong> <em>(note: aim to record trees at least monthly or weekly during hotter months)</em></p>
+                <ul>
+                    <li><strong>Identification:</strong> classes will use the school tree planting plan or research the type of tree using iNaturalist. <em>Optional: classes can choose their own nickname for their tree (be creative!)</em></li>
+                    <li><strong>Measure diameter (DBH):</strong> Optional: have students hug the tree or use the string technique at 4.5 feet above the ground (Diameter = Circumference ÷ π).</li>
+                    <li><strong>Estimate tree height:</strong> Use a tape measure, the 6-step pencil technique, or a clinometer.</li>
+                    <li><strong>Health Check:</strong> How healthy do the trees generally seem? (😊 Good / 😐 Medium / ☹️ Needs Improvement)</li>
+                    <li><strong>Soil Moisture Check:</strong> Test moisture beneath the canopy and within the critical root zone (drip line) using fingers or a moisture probe. Soil should be slightly damp but not too wet. Leaves or mulch should be covering the soil around the trunk of the tree (allowing space for the root ball to breathe).</li>
+                </ul>
+                <p><strong>Step 2: Reporting:</strong> After recording your observations, add them to the school bulletin board and the UTRGV dashboard <em>(note: you can upload a picture onto the dashboard.)</em></p>
+            </div>
+
+            <aside class="at-a-glance-box">
+                <h4>At a Glance</h4>
+                <p><strong>Skills:</strong><br>Critical Thinking • Discussion • Urban Forestry • Journaling</p>
+                <p><strong>Lesson Delivery:</strong><br><strong>• Whole group</strong><br><strong>• Small group</strong><br><strong>• Independent work</strong></p>
+                <p><strong>Location:</strong><br><strong>• Outdoor</strong><br>• Indoors</p>
+                <p><strong>Materials (Necessary):</strong><br>• Class observation log and journal<br>• UTRGV Dashboard<br>• Measuring Tape (for DBH)<br>• Pencil &amp; Clipboard</p>
+                <p><strong>Optional:</strong><br>• Soil measuring probe</p>
+            </aside>
+        </div>
+
+        <hr class="doc-divider">
+
+        <!-- Page 2: Tree Health Key & Tree Moisture Check -->
+        <h3>😊😐☹️ Tree Health Key &amp; Tree Moisture Check Rubric (Page 2)</h3>
+        <div class="rubric-grid-two">
+            <table class="doc-rubric-table">
+                <thead>
+                    <tr><th colspan="3">Tree Health Key</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="face-cell">😊</td><td><strong>Good</strong></td><td>The tree has lots of healthy leaves, strong branches, and looks like it is growing well.</td></tr>
+                    <tr><td class="face-cell">😐</td><td><strong>Medium</strong></td><td>The tree has some leaves or branches that look slightly unhealthy, but it mostly looks like it’s doing well.</td></tr>
+                    <tr><td class="face-cell">☹️</td><td><strong>Needs Improvement</strong></td><td>The tree has many dead leaves or branches and shows other signs that it may be unhealthy.</td></tr>
+                </tbody>
+            </table>
+
+            <table class="doc-rubric-table">
+                <thead>
+                    <tr><th colspan="3">Tree Moisture Check</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="face-cell">😊</td><td><strong>Good</strong></td><td>The soil feels slightly damp, showing the tree has the water it needs.</td></tr>
+                    <tr><td class="face-cell">😐</td><td><strong>Medium</strong></td><td>The soil feels a little dry or a little too wet, but the tree is still doing okay.</td></tr>
+                    <tr><td class="face-cell">☹️</td><td><strong>Needs Improvement</strong></td><td>The soil is very dry or very soggy, which can make it hard for the tree to stay healthy.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <hr class="doc-divider">
+
+        <!-- Pages 3 & 4: Measuring Height (Pencil Method) & Measuring DBH -->
+        <div class="rubric-grid-two">
+            <div class="method-detail-card">
+                <h3>✏️ Measuring Height: The 6-Step Pencil Method (Page 3)</h3>
+                <p>To measure the height of the tree, find the distance from the very top of the crown down to the root flare. If the crown is too high to reach, use the <strong>"pencil" method</strong> (or a clinometer for older students):</p>
+                <ol>
+                    <li>Divide students into pairs.</li>
+                    <li>Have <strong>Student 1</strong> stand far enough back so that they can see the top of the tree.</li>
+                    <li>Have <strong>Student 2</strong> stand next to the base of the tree.</li>
+                    <li>Have Student 1 hold a pencil at arm's length aligned with Student 2, placing a thumb mark on the pencil at Student 2's height.</li>
+                    <li>Measure how many lengths of the marked pencil it takes to reach the top of the tree.</li>
+                    <li><strong>Multiply</strong> the number of pencil lengths by Student 2's height to determine the approximate height of the tree!</li>
+                </ol>
+            </div>
+
+            <div class="method-detail-card">
+                <h3>📏 Measuring DBH: Diameter at Breast Height (Page 4)</h3>
+                <p>In the US, DBH is measured at <strong>4.5 feet (1.4 meters)</strong> above the ground:</p>
+                <ol>
+                    <li><strong>Measure Circumference:</strong> Wrap a measuring tape or string around the trunk at 4.5 feet. <em>(Students can also link arms around the tree—a person's "wingspan" is approximately equal to their height!)</em></li>
+                    <li><strong>Calculate Diameter:</strong> Follow the formula:
+                        <br><strong>Diameter (DBH) = Circumference ÷ π</strong> <em>(input in inches, using π ≈ 3.14)</em>.
+                    </li>
+                    <li><strong>Example:</strong> If your tree's circumference is 10 inches, divide 10 ÷ 3.14 = 3.18 (or 3.2 inches DBH).</li>
+                </ol>
+            </div>
+        </div>
+
+        <hr class="doc-divider">
+
+        <!-- Pages 5 & 6: Quinceañera of a Tree -->
+        <div class="quince-doc-callout">
+            <h3>🎉 Quinceañera of a Tree &amp; Padrino Milestone Checks (Pages 5–6)</h3>
+            <p>In many families across the Rio Grande Valley, a <em>quinceañera</em> celebrates a young person's journey into adulthood, surrounded by family, <em>padrinos</em>, and community who have helped them grow. A newly planted tree has its own quinceañera moment! For its first two years, a young tree depends on students and teachers acting as its <strong>padrinos and madrinas</strong> for water, mulch, and care. When the tree reaches its second birthday, it celebrates its <strong>quinceañera</strong>: strong enough to stand more on its own and provide shade, habitat, and beauty to the community that raised it.</p>
+            <ul>
+                <li><strong>🎂 Birthday (Planting Date):</strong> Record baseline measurements and a photo. If planted before the school year started, use the first observation date as its birthday.</li>
+                <li><strong>🌱 1 Month:</strong> Look for transplant stress (wilting, curling, or dropping leaves). Is the mulch in a <strong>donut shape</strong> pulled away from the trunk? If staked, are ties loose enough not to rub bark?</li>
+                <li><strong>🛡️ 6 Months:</strong> Check trunk for damage from mowers, string trimmers, or foot traffic. Does the mulch need to be topped off?</li>
+                <li><strong>📬 1 Year (First Birthday &amp; Padrino Hand-Off):</strong> Measure diameter and height and compare to baseline. Report any dead/broken branches for an adult to prune (students observe and report; they don't prune). <strong>Hand-off:</strong> the class writes a short note to the next class of padrinos, sharing the tree's nickname, its story, and what to watch for.</li>
+                <li><strong>☀️ 18 Months:</strong> Check for heat and drought stress after summer (scorched or brown leaf edges, or early leaf drop).</li>
+                <li><strong>🥂 2 Years (The Tree's Quinceañera!):</strong> Compare baseline data with two-year growth, tell or draw the tree's story, hold a <strong>Brindis (water toast)</strong> where each student pours a little water at the base and shares one wish for the tree's future, and create a certificate or sign for the tree!</li>
+            </ul>
+        </div>
+
+        <hr class="doc-divider">
+
+        <!-- Page 8: K-12 Modifications & Extensions -->
+        <h3>🎓 K–12 Modifications &amp; Extensions Matrix (Page 8)</h3>
+        <table class="doc-rubric-table k12-matrix-table">
+            <thead>
+                <tr>
+                    <th>Tier</th>
+                    <th>K–2 Primary</th>
+                    <th>3–5 Elementary</th>
+                    <th>6–8 Middle School</th>
+                    <th>9–12 High School</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Modification</strong></td>
+                    <td><strong>Tree Feelings Check:</strong> Students observe the tree and vote on health by holding up a sad, medium, or happy face card. Class completes: <em>"Our tree is ___ because ___."</em></td>
+                    <td><strong>Quick Tree Vitals:</strong> Students fill in a 2-item checkbox card (tree health &amp; soil moisture). A rotating weekly team of "tree reporters" averages responses for the class chart.</td>
+                    <td><strong>Tree Health Assessment:</strong> Students write notes on environmental factors driving health rankings (e.g., under-watering, lawnmower damage, intense sun, or over-irrigation).</td>
+                    <td><strong>Tree Health Snapshot:</strong> Students compose an analytical reflection identifying the primary limiting abiotic factor (water, soil compaction, or radiant heat).</td>
+                </tr>
+                <tr>
+                    <td><strong>Extension</strong></td>
+                    <td><strong>Our Tree Through the Seasons:</strong> Once a month, students draw the tree from the same spot and label roots, trunk, and leaves to build an evolving class book.</td>
+                    <td><strong>Tree Data Detectives:</strong> Students gather weekly rainfall and temperature data, identify patterns (dry soil after hot rainless weeks), and write an evidence-based Tree Health Report.</td>
+                    <td><strong>Tree Stress Investigation:</strong> Students compare two campus trees in different conditions (mulched vs. bare soil or shade vs. pavement), measuring DBH, probe moisture, and canopy temperature to propose a campus fix.</td>
+                    <td><strong>Tree Plotting &amp; Canopy Analysis:</strong> Students measure DBH for adopted and nearby trees and run the <strong>USDA Forest Service i-Tree</strong> tool (and Tree Plotter) to estimate carbon storage, stormwater uptake, and energy savings.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr class="doc-divider">
+
+        <!-- Page 9: Science & ELAR TEKS Alignment -->
+        <h3>📘 Official Science &amp; ELAR TEKS Alignment (Page 9)</h3>
+        <div class="rubric-grid-two">
+            <div class="teks-box-card">
+                <h4>🌿 Science TEKS Alignment (K–12)</h4>
+                <p><strong>Kindergarten:</strong> K.1A, K.1E, K.10B, K.12A, K.13A<br>
+                <strong>Grade 1:</strong> 1.1E, 1.1F, 1.9A, 1.10A, 1.12C<br>
+                <strong>Grade 2:</strong> 2.1E, 2.1F, 2.12A, 2.12C, 2.13A<br>
+                <strong>Grade 3:</strong> 3.1D, 3.1E, 3.1F, 3.2B, 3.12A, 3.12B<br>
+                <strong>Grade 4:</strong> 4.1D, 4.1E, 4.2B, 4.9A, 4.12B, 4.13A<br>
+                <strong>Grade 5:</strong> 5.1D, 5.1E, 5.2B, 5.12A, 5.12C, 5.13A<br>
+                <strong>Grade 6:</strong> 6.1E, 6.1F, 6.2B, 6.12A, 6.12B<br>
+                <strong>Grade 7:</strong> 7.1E, 7.1F, 7.2B, 7.12A, 7.12B<br>
+                <strong>Grade 8:</strong> 8.1E, 8.2B, 8.11B, 8.12A, 8.12C<br>
+                <strong>Biology:</strong> BIO.1E, BIO.2B, BIO.12B, BIO.13A, BIO.13D<br>
+                <strong>Environmental Systems:</strong> ENV.1E, ENV.1F, ENV.5A, ENV.5C, ENV.11B</p>
+            </div>
+            <div class="teks-box-card">
+                <h4>📚 ELAR TEKS Alignment (K–12)</h4>
+                <p><strong>Kindergarten:</strong> K.1A, K.6E, K.11B, K.12A, K.12C<br>
+                <strong>Grade 1:</strong> 1.1A, 1.7E, 1.12B, 1.13A, 1.13C<br>
+                <strong>Grade 2:</strong> 2.1A, 2.7E, 2.12B, 2.13A, 2.13C<br>
+                <strong>Grade 3:</strong> 3.1A, 3.7E, 3.12B, 3.13A, 3.13H<br>
+                <strong>Grade 4:</strong> 4.1A, 4.7E, 4.12B, 4.13C, 4.13H<br>
+                <strong>Grade 5:</strong> 5.1A, 5.7E, 5.12B, 5.13C, 5.13H<br>
+                <strong>Grade 6:</strong> 6.1A, 6.6E, 6.11B, 6.12D, 6.12J<br>
+                <strong>Grade 7:</strong> 7.1A, 7.6E, 7.11B, 7.12D, 7.12J<br>
+                <strong>Grade 8:</strong> 8.1A, 8.6E, 8.11B, 8.12D, 8.12J<br>
+                <strong>English I–IV:</strong> E1.1A–E1.11I, E2.1A–E2.11I, E3.1A–E3.11I, E4.1A–E4.11I</p>
+            </div>
+        </div>
     </div>
 
     <!-- Interactive Journal View -->
@@ -48,114 +213,225 @@
         <div class="desk-background">
             <div class="journal-wrapper">
                 <div class="journal-tabs">
-                    <button id="tab-read" class="active">📄 Read Lesson</button>
-                    <button id="tab-log">🌟 Log Observation</button>
+                    <button type="button" id="tab-read" class="active">📄 Read Lesson</button>
+                    <button type="button" id="tab-log">🌟 Log Tree Vitals</button>
+                    <button type="button" id="tab-quince">🎉 Quinceañera &amp; Padrinos</button>
                 </div>
-                <button id="print-btn" class="paperclip-btn" title="Print Field Sheet">📎 Print</button>
+                <button type="button" id="print-btn" class="paperclip-btn" title="Print 8.5x11 Field Sheet">📎 Print Sheet</button>
                 
                 <div class="journal-book">
                     <div class="leather-cover"></div>
                     <div class="spine-stitching"></div>
                     
                     <div class="page-spread">
-                        <!-- Left Page: Lesson -->
+                        <!-- Left Page 1: Lesson Summary -->
                         <div class="page left-page" id="page-lesson">
                             <div class="coffee-stain"></div>
-                            <h1 class="handwriting">Tree Stewardship Lesson</h1>
-                            <div class="date-entry handwriting">Entry Date: <span class="current-date"></span></div>
+                            <h1 class="handwriting">Tree Health Tracking</h1>
+                            <div class="date-entry handwriting">Entry Date: <span class="current-date"></span> • Grades K–12</div>
                             
                             <div class="entry-section">
-                                <p class="pencil-annotation">Connected lessons: Tree Journaling, Tree Measurement, Nature Journaling, Tree Detectives, Trees and Parasitism</p>
-                                <p class="pencil-annotation">Connected videos: Tree Height, Tree Measurement (Tree Age), Nature Journaling, Tree Care, Mindfulness in Nature, How Leaves help us Identify Plant Species, Plant ID with iNat</p>
+                                <p class="pencil-annotation"><strong>Cultural Stewardship Role:</strong> Students serve as <em>padrinos</em> and <em>madrinas</em> to a young campus tree through its first 2 years until its <em>Quinceañera</em>!</p>
                             </div>
 
                             <div class="entry-section">
-                                <h3>Objective</h3>
-                                <p>Students learn to observe, monitor, and report on the health of trees over time, developing ongoing stewardship skills and ecological awareness.</p>
-                            </div>
-
-                            <div class="entry-section">
-                                <h3>Overview</h3>
-                                <p>Studying a tree over time will allow students to observe seasonal changes and growth patterns from a specific tree species. In this activity, students/classes choose a tree (or a few trees) and spend the year recording observations and researching information. Students/classes will record weekly observations to build a record that can be compared back to the baseline data. The tracking sheet will be sent to UTRGV to help organize the data.</p>
+                                <h3>🎯 Objective &amp; Overview</h3>
+                                <p>Observe, monitor, and report on the health of adopted campus trees over time (monthly, or weekly during hot RGV months). Compare weekly records against baseline planting data on the school bulletin board and UTRGV dashboard.</p>
                             </div>
 
                             <div class="entry-section materials-list">
-                                <h3>Materials</h3>
+                                <h3>📦 Field Materials</h3>
                                 <ul>
-                                    <li><span class="checkbox-doodle"></span> Measuring tape (for DBH)</li>
-                                    <li><span class="checkbox-doodle"></span> Class observation log/journal</li>
-                                    <li><span class="checkbox-doodle"></span> Pencil/clipboard</li>
-                                    <li><span class="checkbox-doodle"></span> Optional: soil measuring probe</li>
+                                    <li><span class="checkbox-doodle"></span> Class observation log, pencil &amp; clipboard</li>
+                                    <li><span class="checkbox-doodle"></span> Measuring tape or string (for DBH at 4.5 ft)</li>
+                                    <li><span class="checkbox-doodle"></span> UTRGV Cool Schools Dashboard</li>
+                                    <li><span class="checkbox-doodle"></span> Optional: Soil moisture probe &amp; clinometer</li>
                                 </ul>
                             </div>
 
                             <div class="entry-section method-steps">
-                                <h3>Method Step 1 - Observations</h3>
-                                <p class="pencil-annotation">Note: record trees weekly (or at least biweekly)</p>
+                                <h3>🔬 Field Protocol &amp; Formulas</h3>
                                 <ul>
-                                    <li><strong>Identification:</strong> classes will use the school tree planting plan or research the type of tree using iNaturalist. Optional: classes can choose their own nickname for their tree (be creative!)</li>
-                                    <li>
-                                        <strong>Tree Measurements:</strong> Diameter (DBH) - Optional: have students hug the tree or use the string technique. Height (watch the Tree Height Video for technique)
-                                        <div class="ink-sketch tree-sketch"></div>
+                                    <li><strong>1. Identification &amp; Nickname:</strong> Use the campus planting plan or <em>iNaturalist</em> to identify species and give your tree a creative nickname (e.g., <em>"Live Oak (Bud)"</em>).</li>
+                                    <li><strong>2. Measuring DBH (4.5 ft / 1.4 m):</strong> Measure trunk circumference with tape/string (or arm wingspan) and divide by π:
+                                        <br><span class="formula-highlight">DBH (in) = Circumference ÷ 3.14</span>
                                     </li>
-                                    <li><strong>Tree Health:</strong> Checkpoint: how happy and healthy does your tree seem (sad, medium, happy). Do the leaves appear bright green, dark green or brown? Do all the branches have leaves?</li>
-                                    <li><strong>Soil moisture check:</strong> Test moisture beneath the canopy and within the critical root zone (drip line), using fingers or a moisture probe. leaves/mulch covering the soil around the trunk of the tree?</li>
-                                    <li><strong>Growth & wildlife activity:</strong> Note any flowers, fruits, seeds, or new green leaves. If the tree appears unhealthy at any point, students report it to the teacher immediately.</li>
+                                    <li><strong>3. Measuring Height (6-Step Pencil Method):</strong> Partner 1 sights Partner 2 standing at the trunk base with a pencil, counts pencil lengths to the top of the crown, and multiplies:
+                                        <br><span class="formula-highlight">Height (ft) = Partner Height × Pencil Lengths</span>
+                                    </li>
+                                    <li><strong>4. Dual 😊 / 😐 / ☹️ Check:</strong> Rate both <strong>Tree Health</strong> and <strong>Drip-Line Soil Moisture</strong> as <em>Good (😊)</em>, <em>Medium (😐)</em>, or <em>Needs Improvement (☹️)</em>. Verify mulch is in a <strong>donut ring</strong> pulled away from the bark.</li>
                                 </ul>
-
-                                <h3>Method Step 2 - Reporting</h3>
-                                <p>After recording your observations - add them to the school bulletin board and the UTRGV dashboard. Note: can upload a picture or directly into the dashboard</p>
                             </div>
                         </div>
                         
-                        <!-- Left Page: Log Form -->
+                        <!-- Left Page 2: Log Form (Matches Adam's 7-Column Schema + Calculators) -->
                         <div class="page left-page hidden" id="page-form">
-                            <h2 class="handwriting">New Observation</h2>
+                            <h2 class="handwriting">Log Tree Health Check</h2>
+
+                            <!-- Built-in Student Calculators (Pages 3 & 4 of PDF) -->
+                            <details class="calc-helper-drawer">
+                                <summary>🧮 Open Student DBH (÷ 3.14) &amp; Pencil-Height Calculators</summary>
+                                <div class="calc-helper-grid">
+                                    <div class="calc-mini-box">
+                                        <strong>DBH Calculator (Page 4)</strong>
+                                        <label>Circumference at 4.5 ft (in):
+                                            <input type="number" id="calc-circ-input" step="0.1" placeholder="e.g. 10">
+                                        </label>
+                                        <button type="button" id="btn-apply-dbh" class="calc-apply-btn">÷ 3.14 → Fill DBH</button>
+                                    </div>
+                                    <div class="calc-mini-box">
+                                        <strong>Pencil Height Method (Page 3)</strong>
+                                        <label>Partner Ht (ft) × Pencil Lengths:
+                                            <span class="inline-pair">
+                                                <input type="number" id="calc-partner-ht" step="0.1" placeholder="4.5" value="4.5"> ×
+                                                <input type="number" id="calc-pencil-count" step="0.25" placeholder="2" value="2">
+                                            </span>
+                                        </label>
+                                        <button type="button" id="btn-apply-height" class="calc-apply-btn">Multiply → Fill Height</button>
+                                    </div>
+                                </div>
+                            </details>
+
                             <form id="observation-form" class="pencil-form">
-                                <label>Date: <input type="date" id="obs-date" required></label>
-                                <label>Tree (Nickname): <input type="text" id="obs-nickname" required></label>
-                                <label>Classroom: <input type="text" id="obs-classroom" required></label>
-                                <label>Species: <input type="text" id="obs-species" required></label>
-                                <label>Health Check: 
+                                <div class="form-two-col">
+                                    <label>Tree Species + Name:
+                                        <input type="text" id="obs-nickname" placeholder="e.g. Live Oak (Bud)" required>
+                                    </label>
+                                    <label>Date:
+                                        <input type="date" id="obs-date" required>
+                                    </label>
+                                </div>
+
+                                <div class="form-two-col">
+                                    <label>Classroom / Padrino Team:
+                                        <input type="text" id="obs-classroom" placeholder="e.g. Rm 102 Padrinos" required>
+                                    </label>
+                                    <label>Quinceañera Milestone:
+                                        <select id="obs-milestone">
+                                            <option value="Weekly / Monthly Check">📅 Weekly / Monthly Check</option>
+                                            <option value="🎂 Birthday (Baseline)">🎂 Birthday (Baseline Planting)</option>
+                                            <option value="🌱 1 Month Check">🌱 1 Month (Stress &amp; Mulch Donut)</option>
+                                            <option value="🛡️ 6 Months Check">🛡️ 6 Months (Trunk &amp; Mulch Top-Off)</option>
+                                            <option value="📬 1 Year (First Birthday)">📬 1 Year (1st Birthday &amp; Hand-Off)</option>
+                                            <option value="☀️ 18 Months Check">☀️ 18 Months (Post-Summer Drought)</option>
+                                            <option value="🥂 2 Years (Quinceañera!)">🥂 2 Years (Tree's Quinceañera!)</option>
+                                        </select>
+                                    </label>
+                                </div>
+
+                                <label>Tree Health Key (circle one):
                                     <select id="obs-health">
-                                        <option value="happy">Happy 😊</option>
-                                        <option value="medium">Medium 😐</option>
-                                        <option value="sad">Sad ☹️</option>
+                                        <option value="Good">😊 Good — Healthy leaves, strong branches, growing well</option>
+                                        <option value="Medium">😐 Medium — Some leaves/branches slightly unhealthy, mostly okay</option>
+                                        <option value="Needs Improvement">☹️ Needs Improvement — Many dead leaves/branches or stress signs</option>
                                     </select>
                                 </label>
-                                <label>DBH (inches): <input type="number" id="obs-dbh" step="0.1"></label>
-                                <label>Height (feet): <input type="number" id="obs-height" step="0.1"></label>
-                                <label>Moisture Check: <input type="text" id="obs-moisture"></label>
-                                <button type="submit" class="handwriting-btn">Record Entry</button>
+
+                                <div class="form-two-col">
+                                    <label>DBH at 4.5 ft (inches):
+                                        <input type="number" id="obs-dbh" step="0.1" placeholder="e.g. 1.5" required>
+                                    </label>
+                                    <label>Height (feet):
+                                        <input type="number" id="obs-height" step="0.1" placeholder="e.g. 4.0" required>
+                                    </label>
+                                </div>
+
+                                <label>Tree Moisture Check at Drip-Line (circle one):
+                                    <select id="obs-moisture">
+                                        <option value="Good">😊 Good — Soil feels slightly damp; tree has water it needs</option>
+                                        <option value="Medium">😐 Medium — Soil feels a little dry or a little too wet, still okay</option>
+                                        <option value="Needs Improvement">☹️ Needs Improvement — Soil is very dry or very soggy</option>
+                                    </select>
+                                </label>
+
+                                <label>Field Notes (Leaves, Mulch Donut, Wildlife, Abiotic Factors):
+                                    <input type="text" id="obs-notes" placeholder="e.g. Missing leaves on one branch; mulch donut topped off">
+                                </label>
+
+                                <label>Optional Tree Photo (Zero-PII — Tree/Bark/Leaves Only, No Student Faces):
+                                    <input type="file" id="obs-photo" accept="image/*">
+                                </label>
+
+                                <button type="submit" class="handwriting-btn">✍️ Record to Tracking Sheet</button>
                             </form>
                         </div>
 
-                        <!-- Right Page -->
+                        <!-- Left Page 3: Quinceañera of a Tree & Padrino Hand-Off (Pages 5 & 6) -->
+                        <div class="page left-page hidden" id="page-quince">
+                            <h2 class="handwriting">Quinceañera of a Tree</h2>
+                            <p class="pencil-annotation">"During a tree's first two years, students and teachers act as its <strong>padrinos and madrinas</strong> until it celebrates its two-year <strong>quinceañera</strong>!"</p>
+
+                            <div class="quince-timeline-list" id="quinceMilestoneList">
+                                <label class="quince-check-item">
+                                    <input type="checkbox" data-milestone="birthday" checked>
+                                    <span><strong>🎂 Birthday (Planting Date):</strong> Baseline DBH, height &amp; photo recorded.</span>
+                                </label>
+                                <label class="quince-check-item">
+                                    <input type="checkbox" data-milestone="1mo" checked>
+                                    <span><strong>🌱 1 Month Check:</strong> Checked for wilting/curling, mulch donut shape &amp; loose stake ties.</span>
+                                </label>
+                                <label class="quince-check-item">
+                                    <input type="checkbox" data-milestone="6mo">
+                                    <span><strong>🛡️ 6 Months Check:</strong> Inspected trunk for mower/trimmer damage &amp; topped off mulch.</span>
+                                </label>
+                                <label class="quince-check-item">
+                                    <input type="checkbox" data-milestone="1yr">
+                                    <span><strong>📬 1 Year (First Birthday):</strong> Compared growth vs. baseline, reported dead branches for adult pruning &amp; wrote Padrino Hand-Off Note.</span>
+                                </label>
+                                <label class="quince-check-item">
+                                    <input type="checkbox" data-milestone="18mo">
+                                    <span><strong>☀️ 18 Months Check:</strong> Post-summer heat &amp; drought scorch inspection.</span>
+                                </label>
+                                <label class="quince-check-item">
+                                    <input type="checkbox" data-milestone="2yr">
+                                    <span><strong>🥂 2 Years (Quinceañera!):</strong> 2-year growth comparison, tree story &amp; <em>Brindis</em> water toast celebration!</span>
+                                </label>
+                            </div>
+
+                            <form id="padrino-handoff-form" class="pencil-form quince-handoff-box">
+                                <h3>💌 Padrino Hand-Off Note &amp; Brindis (Water Toast) Wish</h3>
+                                <div class="form-two-col">
+                                    <label>Adopted Tree Nickname:
+                                        <input type="text" id="handoff-tree" placeholder="e.g. Live Oak (Bud)" required>
+                                    </label>
+                                    <label>From Padrino Class → Next Class:
+                                        <input type="text" id="handoff-classes" placeholder="e.g. Rm 102 → Next Year's 4th Grade" required>
+                                    </label>
+                                </div>
+                                <label>Tree's Story, What to Watch For &amp; Brindis Toast Wish:
+                                    <input type="text" id="handoff-message" placeholder="e.g. Bud grew 1.5 ft this spring! Keep his mulch donut 3 inches off the bark. ¡Salud!" required>
+                                </label>
+                                <button type="submit" class="handwriting-btn">🥂 Save Padrino Hand-Off &amp; Brindis</button>
+                            </form>
+
+                            <div id="padrino-notes-feed" class="padrino-feed"></div>
+                        </div>
+
+                        <!-- Right Page: Official 7-Column Tracking Table (Matches Pages 2 & 7 of PDF) -->
                         <div class="page right-page graph-paper" id="page-tracking">
-                            <h2 class="handwriting center-align">Tracking Log</h2>
+                            <h2 class="handwriting center-align">Tree Health Tracking Sheet</h2>
+                            <p class="pencil-annotation" style="margin-top:-12px; margin-bottom:10px;">Click any 😊 / 😐 / ☹️ sticky note to cycle between <strong>Good</strong>, <strong>Medium</strong>, and <strong>Needs Improvement</strong>.</p>
                             <table class="hand-drawn-table" id="tracking-table">
                                 <thead>
                                     <tr>
+                                        <th>Tree Species + Name</th>
                                         <th>Date</th>
-                                        <th>Tree</th>
-                                        <th>Classroom</th>
-                                        <th>Species</th>
                                         <th>Health</th>
-                                        <th>DBH (in)</th>
-                                        <th>Ht (ft)</th>
-                                        <th>Moisture</th>
+                                        <th>DBH</th>
+                                        <th>Height</th>
+                                        <th>Moisture Check</th>
+                                        <th>Notes / Milestone</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr class="pencil-row">
-                                        <td>10/12/23</td>
-                                        <td>Oakie</td>
-                                        <td>Rm 102</td>
-                                        <td>Live Oak</td>
-                                        <td><div class="sticky-note happy" onclick="toggleHealth(this)">😊</div></td>
-                                        <td>12.5</td>
-                                        <td>25</td>
-                                        <td>Moist</td>
+                                        <td><strong>Live Oak (Bud)</strong><br><small>Rm 102 Padrinos</small></td>
+                                        <td>11/10/2026</td>
+                                        <td><div class="sticky-note happy" onclick="toggleHealth(this)" title="Good">😊</div></td>
+                                        <td>1.5 in</td>
+                                        <td>4.0 ft</td>
+                                        <td><div class="sticky-note happy" onclick="toggleHealth(this)" title="Good">😊</div></td>
+                                        <td>Missing leaves on one branch (🎂 Baseline)</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -168,5 +444,6 @@
         </div>
     </div>
     <script src="tree_stewardship_journal.js"></script>
+    <script src="sw-register.js"></script>
 </body>
 </html>

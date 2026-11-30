@@ -8,21 +8,52 @@
 
 'use strict';
 
-const CACHE_VERSION = 'ttfs-cool-schools-v3.0.0-20261029';
+const CACHE_VERSION = 'ttfs-cool-schools-v3.2.0-20261129';
 const RUNTIME_CACHE = `ttfs-runtime-${CACHE_VERSION}`;
+
+const PRECACHED_ASSETS = [
+  'index.html',
+  'dashboard_map.html',
+  'campuses.html',
+  'canopy.html',
+  'albedo.html',
+  'itree_ledger.html',
+  'biodiversity.html',
+  'rivas_tree_roster.html',
+  'cool_schools_clean.html',
+  'living_tree_twin.html',
+  'living_tree_twin.css',
+  'living_tree_twin.js',
+  'rgv_nature_resources.html',
+  'rgv_nature_resources.css',
+  'rgv_nature_resources.js',
+  'style.css',
+  'config.js',
+  'main.js',
+  'data/donna_greenspace_10_to_17_data.js',
+  'data/donna_greenspace_10_to_17.geojson',
+  'data/living_tree_twins_data.js',
+  'print_media/donna_10_to_17_greenspace_atlas.html',
+  'print_media/donna_10_to_17_greenspace_atlas.js'
+];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.map((key) => {
-          if (key !== RUNTIME_CACHE) {
-            return caches.delete(key);
-          }
-        })
+    Promise.all([
+      caches.open(RUNTIME_CACHE).then((cache) =>
+        cache.addAll(PRECACHED_ASSETS).catch(() => {})
+      ),
+      caches.keys().then((keys) =>
+        Promise.all(
+          keys.map((key) => {
+            if (key !== RUNTIME_CACHE) {
+              return caches.delete(key);
+            }
+          })
+        )
       )
-    )
+    ])
   );
 });
 

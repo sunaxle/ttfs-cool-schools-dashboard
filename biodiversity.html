@@ -18,12 +18,6 @@
 </head>
 
 <body>
-  <div class="under-construction-bar" role="status" style="background:#fef3c7; color:#78350f; border-bottom:3px solid #f59e0b; padding:12px 20px; text-align:left; font-family:Georgia,serif; font-size:13.5px; line-height:1.45; width:100%; box-sizing:border-box; box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-    <div style="max-width:1280px; margin:0 auto;">
-      <div style="font-weight:800; font-size:14px; text-transform:uppercase; color:#92400e; margin-bottom:4px; letter-spacing:0.3px;">🚧 UNDER CONSTRUCTION — Campus Biodiversity (Live District Feed)</div>
-      <div style="color:#451a03;"><strong>What We Need to Do to Align This Page:</strong> (1) Connect this District Biodiversity summary directly with our student-friendly <em>📌 Birding &amp; Tree Bulletin Board</em> so classroom BioBlitz tallies automatically feed this live chart; (2) Add a simple Donna ISD / Mercedes ISD campus filter; and (3) Keep live district CSV/iNaturalist upload support as requested by TTFS.</div>
-    </div>
-  </div>
     <header class="app-header">
         <div class="brand-left">
             </div>
@@ -35,60 +29,100 @@
     <nav class="app-nav" aria-label="Main Dashboard Navigation">
         <div class="nav-section deliverables-section">
             <span class="nav-header-label">⭐ CORE DISTRICT DASHBOARD</span>
-            <a class="nav-link nav-under-construction" href="campuses.html">🚧 Select Campus <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
-            <a class="nav-link nav-under-construction" href="dashboard_map.html">🚧 Dashboard Overview <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
+            <a class="nav-link deliverable-link" href="campuses.html">Select Campus <span class="badge-tag">14 SCHOOLS</span></a>
+            <a class="nav-link deliverable-link" href="dashboard_map.html">Dashboard Overview <span class="badge-tag">GIS</span></a>
             <a class="nav-link deliverable-link" href="canopy.html">Canopy Over Time <span class="badge-tag">PRE/POST</span></a>
-            <a class="nav-link deliverable-link active nav-under-construction" href="biodiversity.html">🚧 Biodiversity <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
+            <a class="nav-link deliverable-link active" href="biodiversity.html">Biodiversity <span class="badge-tag live-tag">LIVE FEED</span></a>
             <a class="nav-link deliverable-link" href="albedo.html">Albedo &amp; Reflectance <span class="badge-tag consolidated-tag">CONSOLIDATED</span></a>
             <a class="nav-link deliverable-link" href="index.html">Impact <span class="badge-tag">PRE/POST</span></a>
             <a class="nav-link deliverable-link" href="itree_ledger.html">i-Tree Eco Ledger <span class="badge-tag">PRE/POST</span></a>
-            <a class="nav-link deliverable-link nav-under-construction" href="rivas_tree_roster.html">🚧 Tree Sponsorship Roster <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
+            <a class="nav-link deliverable-link" href="rivas_tree_roster.html">Tree Sponsorship Roster <span class="badge-tag live-tag">LIVE FEED</span></a>
         </div>
         <div class="nav-section simulations-section">
-            <span class="nav-header-label muted">📚 CURRICULUM &amp; FIELD TOOLS (AWAITING DISTRICT INPUT)</span>
+            <span class="nav-header-label muted">📚 CURRICULUM &amp; FIELD TOOLS</span>
             <a class="nav-link" href="birding_biodiversity_bulletin.html">📌 Birding &amp; Tree Bulletin Board</a>
             <a class="nav-link" href="tree_stewardship_journal.html">📓 Tree Stewardship Journal</a>
             <a class="nav-link" href="ir_surface_temp_lab.html">🌡️ IR Surface Temp Lab</a>
-            <a class="nav-link nav-under-construction" href="teks_lesson_plans.html">🚧 TEKS-Aligned Lessons <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
-            <a class="nav-link nav-under-construction" href="sponsorship_portal.html">🚧 Tree Adoption ROI Calculator <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
+            <a class="nav-link" href="teks_lesson_plans.html">🎓 TEKS-Aligned Lessons <span class="badge-tag">TEKS</span></a>
+            <a class="nav-link" href="sponsorship_portal.html">💚 Tree Adoption ROI Calculator <span class="badge-tag">i-TREE ROI</span></a>
+            <a class="nav-link" href="rgv_nature_resources.html">🧭 RGV Nature &amp; Science Explorer <span class="badge-tag live-tag">4-COUNTY</span></a>
         </div>
     </nav>
 
-    <div class="live-district-banner" style="margin: 14px 20px 0 20px;">
+    <div class="live-district-banner" style="margin: 14px 20px 0 20px; flex-wrap: wrap; gap: 10px;">
         <div>
             <span class="live-pulse-dot"></span>
-            <strong>Live District Biodiversity Stream:</strong> Displays real-time flora, pollinator, and bird observations as records are uploaded by Donna ISD and Mercedes ISD campuses.
+            <strong>Zero-Backend iNaturalist &amp; Seek Stream:</strong> Reads public verified wildlife across Donna ISD, Mercedes ISD &amp; UTRGV campuses (Pre-K–8 students use zero-login <strong>Seek</strong>; 1 Adult Campus Steward logs wild species).
         </div>
-        <a href="birding_biodiversity_bulletin.html" style="color: var(--green-dark); font-weight: bold; text-decoration: underline;">Open Campus Birding Bulletin &rarr;</a>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
+            <a href="utrgv_campus.html" style="color: var(--green-dark); font-weight: bold; text-decoration: underline;">UTRGV Live Exemplar &rarr;</a>
+            <a href="print_media/iNaturalist_Campus_Activation_One_Pager.html" style="color: var(--green-dark); font-weight: bold; text-decoration: underline;">5-Min Activation One-Pager &rarr;</a>
+            <a href="birding_biodiversity_bulletin.html" style="color: var(--green-dark); font-weight: bold; text-decoration: underline;">Campus Birding Bulletin &rarr;</a>
+        </div>
     </div>
 
     <main class="bio-layout">
         <aside class="panel left">
             <section class="card">
                 <h2>Campus Setup</h2>
-                <label>Target School</label>
-                <select disabled>
-                    <option>J.W. Caceres & M. Rivas Academy</option>
+                <label for="bioCampusSelect">Target School or Live Exemplar</label>
+                <select id="bioCampusSelect">
+                    <optgroup label="UTRGV Zero-Backend Exemplars (Live Data)">
+                        <option value="utrgv_edinburg">UTRGV — Edinburg Main Quad &amp; Hub of Prosperity</option>
+                        <option value="utrgv_brownsville">UTRGV — Brownsville Resaca Campus</option>
+                    </optgroup>
+                    <optgroup label="Donna ISD (8 Exhibit E Campuses)">
+                        <option value="donna_jw_caceres" selected>Donna ISD — J.W. Caceres Discovery Intermediate</option>
+                        <option value="donna_rivas">Donna ISD — M. Rivas Primary Discovery Academy</option>
+                        <option value="donna_garza">Donna ISD — P.S. Garza Elementary</option>
+                        <option value="donna_ochoa">Donna ISD — A.M. Ochoa Primary Academy</option>
+                        <option value="donna_salinas">Donna ISD — Capt. D. Salinas II STEAM Academy</option>
+                        <option value="donna_stainke">Donna ISD — C. Stainke Intermediate Academy</option>
+                        <option value="donna_singleterry">Donna ISD — Daniel Singleterry Sr. Elementary</option>
+                        <option value="donna_solis">Donna ISD — A.P. Solis Middle School</option>
+                    </optgroup>
+                    <optgroup label="Mercedes ISD (6 Exhibit E Campuses)">
+                        <option value="mercedes_hinojosa">Mercedes ISD — Ruben Hinojosa Elementary</option>
+                        <option value="mercedes_travis">Mercedes ISD — W.B. Travis Elementary</option>
+                        <option value="mercedes_chacon">Mercedes ISD — Sgt. Manuel Chacon Middle</option>
+                        <option value="mercedes_harrell">Mercedes ISD — Sgt. William G. Harrell Elementary</option>
+                        <option value="mercedes_high">Mercedes ISD — Mercedes High School</option>
+                        <option value="mercedes_academy">Mercedes ISD — Mercedes Academic Academy</option>
+                    </optgroup>
                 </select>
-                <p class="hint">Location: Donna, TX</p>
+                <p class="hint" id="bioCampusHint">503 S Hutto Rd, Donna, TX 78537</p>
+
+                <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);">
+                    <span style="display: block; font-size: 12px; font-weight: 700; color: var(--green-dark); margin-bottom: 6px;">Query Radius Scope (Cold-Start Bypass):</span>
+                    <div id="bioRadiusToggle" role="tablist" aria-label="iNaturalist search radius" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                        <button type="button" class="radius-scope-btn" data-radius="0.4" role="tab" aria-selected="false" style="padding: 6px 8px; font-size: 11.5px; font-weight: 600; border: 1px solid var(--green-dark); border-radius: 5px; background: #ffffff; color: var(--green-dark); cursor: pointer;">Campus Core (0.4 km)</button>
+                        <button type="button" class="radius-scope-btn active" data-radius="1.5" role="tab" aria-selected="true" style="padding: 6px 8px; font-size: 11.5px; font-weight: 600; border: 1px solid var(--green-dark); border-radius: 5px; background: var(--green-dark); color: #ffffff; cursor: pointer;">Eco Corridor (1.5 km)</button>
+                    </div>
+                </div>
             </section>
 
             <section class="card">
-                <h3>iNaturalist Sync</h3>
-                <p style="font-size: 13px; color: #555;">Data synced from local community bounding boxes in South Texas.</p>
-                <div style="margin-top: 24px; text-align: center;">
+                <h3>iNaturalist &amp; District Feed</h3>
+                <p style="font-size: 13px; color: #555;">Zero-backend public API sync (<code>api.inaturalist.org/v1</code>) with 30-min NAT cache and Zero-PII observer stripping.</p>
+                <div style="margin-top: 12px; text-align: center;">
                     <button type="button" id="syncBiodiversityBtn" class="sync-btn">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
                         </svg>
-                        Sync iNaturalist Data
+                        Sync Live iNaturalist
                     </button>
+                </div>
+                <small id="inatSyncStatusText" style="display: block; margin-top: 8px; font-size: 11.5px; color: var(--green-dark); font-weight: 600;">Connecting to public iNaturalist v1 feed...</small>
+                <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); text-align: left;">
+                    <label for="bioFeedUploadInput" style="display: block; font-size: 12px; font-weight: 700; color: var(--green-dark); margin-bottom: 6px;">Upload District CSV / GeoJSON:</label>
+                    <input type="file" id="bioFeedUploadInput" accept=".csv,.geojson,.json" style="width: 100%; font-size: 12px;" />
+                    <small id="bioFeedUploadStatus" style="display: block; margin-top: 6px; font-size: 11.5px; color: #555;">COPPA/FERPA safe: campus-level species counts only.</small>
                 </div>
             </section>
 
             <section class="card">
                 <h3>Total Species Logged</h3>
-                <div style="font-size: 28px; font-weight: bold; color: var(--green);">70</div>
+                <div id="totalSpeciesCount" style="font-size: 28px; font-weight: bold; color: var(--green);">70</div>
                 <p style="font-size: 13px; color: #777; margin-top: 4px;">Unique flora and fauna identified.</p>
             </section>
         </aside>
@@ -136,5 +170,6 @@
     <script src="data/mock_observations_data.js"></script>
     <script src="https://js.arcgis.com/4.29/"></script>
     <script src="biodiversity.js"></script>
+    <script src="sw-register.js"></script>
 </body>
 </html>

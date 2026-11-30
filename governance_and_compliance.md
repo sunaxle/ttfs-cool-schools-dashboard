@@ -129,7 +129,154 @@ This document tracks all privacy, compliance, and governance audits to ensure st
     *   *UTRGV Agroecology Soil Remediation*: Models `1.28 g/cm³` bulk density, `4.2%` organic matter, deep pneumatic radial trenching (`36 in` sub-soiling fracturing the construction pan), mycorrhizal biochar amendment, 0.5-year lag, `98%` survival, and a `0.93×` growth multiplier (exceeding the `30.0%` Cool Schools shade target by 2040).
 *   **Client Portability**: 100% deterministic client-side math in `ITreeEngine` (`itree_engine.js`) and `config.js` with zero external API dependencies.
 
+---
+
+#### [2026-11-08] Gamification Intro Bubbles, Ecological Services Digestibility & Progressive Disclosure (`eco_guide_bubbles.js`, `eco_guide_bubbles.css`, `itree_ledger.html/js`, `index.html/js`)
+*   **Auditor**: Antigravity AI Agent + Human Review
+*   **Scope**: `eco_guide_bubbles.js`, `eco_guide_bubbles.css`, `itree_ledger.html`, `itree_ledger.js`, `index.html`, `index.js`, `canopy.html`, `albedo.html`
+*   **Status**: **APPROVED — FULLY COMPLIANT**
+
+##### 1. Gamification Intro Bubbles & Spotlight Guided Tour (`eco_guide_bubbles.js`, `eco_guide_bubbles.css`)
+*   **Ecological Services Onboarding ("Ranger Rio's Field Guide")**: Introduces an interactive speech-bubble hero section and 4 clickable "Tree Superpower Bubbles" (*1. Giant Green Umbrella*, *2. Thirsty Root Sponge*, *3. Living Air Filter*, *4. School Power Saver / Wildlife Hotel*) that explain what ecological services are in plain, student- and community-friendly language.
+*   **Superpower Discovery Quest & Spotlight Coach-Mark Tour**: Tracks which superpower bubbles have been explored (`ttfs_eco_bubbles_explored_v1` in `localStorage`) and includes a 4-step interactive Spotlight Bubble Tour (`🎯 Take 30-Second Bubble Tour`) that highlights page controls and cards step-by-step.
+*   **COPPA/FERPA Compliance**: Stores only a boolean array of 4 explored bubble IDs in local browser storage; zero student PII or tracking identifiers are collected or transmitted.
+
+##### 2. Real-Life Equivalency Bubbles & Progressive Disclosure (`itree_ledger.html/js`, `index.html/js`)
+*   **Tangible Real-Life Comparisons**: Translates abstract scientific metrics (`gallons`, `lbs CO₂`, `kWh`, `sq ft`, `°F`) into relatable schoolyard equivalents inside yellow Real-Life Picture bubbles: full bathtubs of rainwater soaked up, party balloons of CO₂ captured, cups of dust filtered near bus lanes, classroom A/C units powered, and basketball courts of shade.
+*   **Cards-First Hierarchy & Everyday vs. Scientist Mode**: Reorders `itree_ledger.html` and `index.html` so visual superpower/impact cards appear above dense comparison spreadsheets, adds a `🎒 Everyday View` vs. `🔬 Scientist View` toggle, and collapses `🚧 UNDER CONSTRUCTION` navigation pills behind a clean `+In-Progress Pages` toggle button.
+
+##### 3. Standalone Clean Kiosk Conversion (`cool_schools_clean.html`, `cool_schools_clean.css`, `cool_schools_clean.js`)
+*   **Single-Focus Left-Sidebar Architecture**: Provides a separate, self-contained conversion of the Cool Schools dashboard modeled after minimalist agricultural telemetry kiosks (left vertical icon sidebar, campus dropdown switcher, slim solid top bar with 3-stage lifecycle pills, and a single spacious data table or map viewport per tab).
+*   **Embedded Gamification & Kid-Friendly Equivalents**: Pairs telemetry-style status badges (`SAFE & COOL`, `SPONGE ACTIVE`, `PUDDLE WARNING`) with a purple-tinted right-hand column translating every metric into kid-friendly pictures (`🛁 Bathtubs`, `🏀 Basketball Courts`, `🎈 Party Balloons`, `❄️ Classroom A/Cs`, `🍪 Cracker vs. Sponge`), clickable `ⓘ` column explainers, interactive Care Quests, and a bottom-right floating Ecological Services bubble guide.
 
 
 
 
+
+
+
+---
+
+#### [2026-11-12] Chief of Staff (COS) Mission Control, Multi-Agent Skill Roster & Functional/QA Prompt Studio
+*   **Auditor**: Antigravity AI Agent (`cos-chief-of-staff` + `privacy-compliance-auditor`) + Human Oversight
+*   **Scope**: `cos_mission_control.html`, `cos_mission_control.css`, `cos_mission_control.js`, `00-system/cos_cli.py`, `data/cos_seed_data.js`, `data/cos_audit_report.js`, `docs/COS_OPERATING_MANUAL.md`, `.agents/skills/*/SKILL.md`
+*   **Status**: **APPROVED — FULLY COMPLIANT**
+
+##### 1. Human-Analog Loop-Closure & Handoff Command Center (`cos_mission_control.html`, `.css`, `.js`)
+*   **4-Gate Loop-Closure Enforcement**: Prevents premature sign-off on tasks and Exhibit D contract deliverables by locking task closure until all four verification gates (*1. Functional & Wired*, *2. Usable & Tested*, *3. Zero-PII & Governance Logged*, *4. TTFS Handoff Ready*) are checked.
+*   **TTFS Product Transfer Checklist**: Tracks 16 concrete handoff milestones across 5 operational tracks (*Codebase Portability*, *Hosting & Domain Cutover to `dashboard.texastrees.org`*, *District Live Data SOPs*, *COPPA/FERPA & IP Sign-Off*, and *Educator Training & 10-Year Sustainability*).
+*   **Context-Engineered Prompt Studio**: Generates copy-ready execution prompts (supporting `/plan`, `/goal`, `/teamwork`, and `/boost`) to make modules functional, usable, and tested, auto-injecting live findings from `00-system/cos_cli.py`.
+*   **Dual-Platform & Human-Analog Design**: Implements a calm 41/59 split-screen dossier layout, strict IIFE external JavaScript isolation, zero inline `<script>` tags, explicit `type="button"` attributes, `sw-register.js` offline PWA support, and an 8.5" × 11" Letter `@media print` executive brief layout.
+
+##### 2. COPPA/FERPA Privacy & Client Portability
+*   **Zero PII**: Stores only anonymous task/checklist boolean states and prompt playbooks in local browser `localStorage` (`ttfs_cos_mission_control_v1`) with optional client-side JSON export/import. Zero student, teacher, or donor PII is requested, processed, or transmitted.
+*   **Zero Vendor Lock-In**: 100% static HTML5/CSS3/ES6 JavaScript and standard Python 3 standard-library CLI (`00-system/cos_cli.py`), fully portable for Texas Trees Foundation IT handoff.
+
+---
+
+#### [2026-11-12] Dashboard v2 100% Site Graduation, Universal Offline/Print Hardening & Month 6 ($7,500.00) Deliverable Suite
+*   **Auditor**: Multi-Agent COS Swarm (`cos-chief-of-staff`, `qa-usability-tester`, `cto-handoff-architect`, `print-dossier-publisher`, `grants-billing-controller`, `privacy-compliance-auditor`) + Human Oversight
+*   **Scope**: `style.css`, `schoolyard_planner.css`, `campuses.css`, `sw-register.js`, `campuses.html/js`, `dashboard_map.html`, `main.js`, `biodiversity.html/js`, `rivas_tree_roster.html/js`, `teks_lesson_plans.html/js`, `sponsorship_portal.html/js`, 14 root campus HTML profiles, `docs/Master_Figure_Index_2026.md`, `docs/Model_Consolidation_and_Visual_Alignment_v2.md`, `docs/Training_Materials_v1.0_Session_1_Final_and_Logistics.md`, `docs/Month_6_Progress_Report.md`, `invoices/Invoice_006_November_2026_TTFS_UTRGV.html/md`, and October/November One-Pagers
+*   **Status**: **APPROVED — 100.0% SITE READINESS CERTIFIED**
+
+##### 1. Functional Graduation & Zero-PII District Upload Validation (`FIND-01` & `FIND-05`)
+*   **Graduated Modules**: Completed end-to-end DOM null-safety checks, fixed a JavaScript variable syntax defect in `sponsorship_portal.js` (`tenYrBenefits`), added semantic `<main>` landmarks, enforced explicit `type="button"` across all non-submit buttons, and graduated all 6 `UNDER CONSTRUCTION` modules (`campuses.html`, `dashboard_map.html`, `biodiversity.html`, `rivas_tree_roster.html`, `teks_lesson_plans.html`, `sponsorship_portal.html`) to live district status.
+*   **COPPA/FERPA Upload Guardrails**: Client-side CSV and GeoJSON ingestion handlers in `biodiversity.js` and `main.js` automatically screen incoming district datasets and block any file containing student ID columns, SSNs, or personal email addresses before rendering campus-aggregated records; `rivas_tree_roster.js` uses strictly anonymized classroom/community group labels.
+
+##### 2. Universal Rural Schoolyard Offline PWA & 8.5" × 11" Print Readiness (`FIND-02` & `FIND-03`)
+*   **Offline Field Resilience**: Registered `sw-register.js` across 18/18 public core and outdoor field-lab entry pages so `sw.js` v3.0.0 activates regardless of which page an educator bookmarks on a schoolyard tablet.
+*   **Dual-Platform Print Compliance**: Added `@page { size: letter; margin: 0.5in; }` and `@media print` rules across `style.css`, `schoolyard_planner.css`, and `campuses.css`, bringing all 32 audited pages (18 core/labs + 14 Donna & Mercedes ISD campus profiles) to 100% print readiness for Texas Trees Foundation grant binders and outdoor clipboards.
+
+##### 3. Month 6 (November 2026 — $7,500.00) Contract Deliverables
+*   **MSA Exhibit D Alignment**: Packaged `docs/Master_Figure_Index_2026.md` ($2,415.00 Deliv A), `docs/Training_Materials_v1.0_Session_1_Final_and_Logistics.md` ($1,695.00 Deliv B), and `docs/Model_Consolidation_and_Visual_Alignment_v2.md` ($3,390.00 Deliv C), supported by `docs/Month_6_Progress_Report.md`, `docs/Description_of_deliverables_November_2026.docx`, and `invoices/Invoice_006_November_2026_TTFS_UTRGV.html` (cumulative $104,835.00 / 66.5% of $157,625.00).
+
+
+### Phase 13: Human-Analog Anti-AI-Slop Visual Architecture Studies (`redesigns/`)
+*   **Global Rule 1 & 4 Compliance**: Created an additive `redesigns/` showcase (`redesigns/index.html`, `redesigns/redesigns.css`) with three zero-PII, 100% static ES6 IIFE prototypes replacing emoji clutter, rounded shadow bento cards, and gradient banners with cotton-paper typography, hairline `1px` rules, and 50/50 split-screen layouts:
+    1.  **Study 01 (`redesigns/impact_editorial.html` + `.js`)**: Editorial Field Monograph redesign of `index.html` with campus/horizon/register toggles, radiometric thermal comparison scale, and native RGV leaf specimen plates.
+    2.  **Study 02 (`redesigns/campuses_atlas.html` + `.js`)**: 50/50 Cartographic Site Atlas redesign of `campuses.html` indexing all 14 MSA Exhibit E campuses alongside a persistent Leaflet map and architectural title-block sheet.
+    3.  **Study 03 (`redesigns/itree_field_ledger.html` + `.js`)**: USDA i-Tree Eco v6.0 Forestry Appraisal & Benefit Schedule redesign of `itree_ledger.html` with soil bulk density calibration (`1.72`, `1.48`, `1.28 g/cm³`), 9-species native allometric schedule, CSV export, and 8.5"×11" print layout.
+*   **Portability & Handoff**: Zero build tools or proprietary dependencies; verified 140/140 clean HTML pages via `scripts/e2e_crawler.py` and 36/36 nodes via `00-system/validator_gate.py --all`.
+
+
+### Phase 14: Zero-Backend iNaturalist & Seek Campus Activation Brief & Multi-Agent Sprint Spec
+*   **COPPA / FERPA Privacy Architecture**: Established the Two-Tier K–12 Citizen Science Model across all 14 Donna ISD and Mercedes ISD campuses—Pre-K through Grade 8 students use unlinked **Seek by iNaturalist** on classroom tablets (zero login, zero email, zero PII, zero cloud tracking), while **1 Adult Campus Eco-Steward Account** per school/classroom uploads curated wild pollinator, bird, and insect observations to public iNaturalist using anonymous schoolyard handles.
+*   **Zero-Backend Portability (UTRGV Exemplar)**: Modeled directly on UTRGV Edinburg & Brownsville campuses, the static dashboard queries `https://api.inaturalist.org/v1` client-side by GPS radius/bounding-box (requiring zero backend servers, zero API keys, and bypassing iNaturalist's 50-observation custom KML Place threshold).
+*   **Deliverables Packaged**: `print_media/iNaturalist_Campus_Activation_One_Pager.html` (`+ inaturalist_one_pager.js`), `docs/iNaturalist_Campus_Activation_One_Pager.md`, `docs/iNaturalist_Campus_Activation_One_Pager.docx`, and `docs/MULTI_AGENT_INAT_SPRINT_PROMPT.md`.
+
+
+### Phase 15: Live Zero-Backend iNaturalist API v1 Wiring & District Meeting Readiness
+*   **Technical Portability & Zero-Backend Integration**: Wired headerless CORS-safe `GET https://api.inaturalist.org/v1/observations` and `/v1/observations/species_counts` across all 14 MSA Exhibit E campuses + 2 UTRGV exemplar campuses (`utrgv_edinburg`, `utrgv_brownsville`) in `biodiversity.html` / `biodiversity.js` and `utrgv_campus.html` / `utrgv_campus.js`, protected by a 30-minute `localStorage` NAT rate-limit cache, a `0.4 km` vs. `1.5 km` cold-start radius toggle, and automatic offline RGV fallback.
+*   **COPPA/FERPA Sanitization & Curriculum Alignment**: `sanitizeInatData()` strips all `obs.user` handles/names in client memory prior to DOM/ArcGIS/Leaflet rendering; cross-linked `print_media/iNaturalist_Campus_Activation_One_Pager.html`, `print_media/educator_outdoor_lab_field_guide.html`, and `birding_biodiversity_bulletin.html`, and documented district IT/COPPA FAQs in `docs/District_TTFS_iNat_Meeting_Brief.md`.
+
+---
+
+#### [2026-11-23] City of Donna Green-Space Transformation Layer & Cartographic Atlas (10 → 17 Parks / 500m Walkable Access Zones)
+*   **Auditor**: Multi-Agent Loop-Closure Audit (`qa-usability-tester`, `cto-handoff-architect`, `privacy-compliance-auditor`) + Human Oversight
+*   **Scope**: `dashboard_map.html`, `main.js`, `config.js`, `style.css`, `sw.js`, `data/donna_greenspace_10_to_17.geojson`, `data/donna_greenspace_10_to_17_data.js`, `print_media/donna_10_to_17_greenspace_atlas.html`, `print_media/donna_10_to_17_greenspace_atlas.js`, `print_media/donna_10_to_17_greenspace_atlas.pdf`, `docs/Master_Figure_Index_2026.md`
+*   **Status**: **APPROVED — 4-GATE LOOP CLOSED & FULLY COMPLIANT**
+
+##### 1. Interactive GIS Story Layer & 500m Access Zone Synthesis (`dashboard_map.html`, `main.js`, `config.js`, `data/donna_greenspace_10_to_17.*`)
+*   **Analytical Architecture**: Models how bringing **8 Donna ISD Cool Schools online across 7 physical campus sites** (*J.W. Caceres & M. Rivas Shared Super-Campus, P.S. Garza, A.M. Ochoa, Capt. D. Salinas II, C. Stainke, D. Singleterry, A.P. Solis*) transforms the City of Donna from **10 municipal parks** into **17 community-accessible green spaces (+70.0% expansion)**, adding **2,457,564–2,467,564 sq ft (~56.4–56.65 acres)** of plantable schoolyard forest green space and lifting 500-meter (`1,640 ft` / ~5-minute pediatric walk) residential green-space reach from **48.2% to 86.4% (+38.2%)**.
+*   **Interactive Map Controls**: Adds a dedicated `"🌳 Donna Green-Space Story (10 → 17 Parks)"` control card in `dashboard_map.html` with one-click camera framing (`Focus City of Donna: 10 → 17 Green Spaces`), 3-state layer filtering (*1. Baseline: 10 Parks Only*, *2. Cool Schools Online: 17 Green Spaces*, *Toggle 500m Access Rings*), and client-side GeoJSON + synchronous JS bundle rendering in `main.js`.
+
+##### 2. Dual-Platform 8.5" × 11" Cartographic Story Atlas & PDF Export (`print_media/donna_10_to_17_greenspace_atlas.html`, `.js`, `.pdf`)
+*   **Publication-Grade Layout (`FIG-A09` / `PLATE-DISD-ATLAS`)**: Provides a 2-page 8.5" × 11" US Letter (`@media print`) executive cartographic dossier pairing high-contrast side-by-side SVG vector maps (*Map A: Baseline Today — 10 Municipal Parks & 500m Deficit Zones* vs. *Map B: With Donna ISD Cool Schools — 17 Community Green Spaces & 500m Shaded Walk Zones*) on Page 1 with the 7-Site / 8-School Canopy & Thermal Impact Matrix, 10-Park Municipal Baseline Directory, and i-Tree Eco v6.0 Equity Ledger on Page 2.
+*   **Pre-Rendered PDF Companion**: Bundled with a direct-download `print_media/donna_10_to_17_greenspace_atlas.pdf` for school board packets, grant reporting binders, and municipal partnership briefings.
+
+##### 3. COPPA/FERPA Zero-PII Compliance, Offline Portability & UTRGV AI Governance
+*   **Zero-PII Certification (Global Rule 1)**: All spatial polygons, 500m buffer rings, and equity statistics represent municipal park parcels, school parcel footprints, and census block-group aggregates (`N >= 10`). Zero student names, IDs, individual student GPS locations, or non-approved emails exist across any dataset or script.
+*   **Offline Portability & Zero Vendor Lock-In (Global Rule 2)**: Paired `data/donna_greenspace_10_to_17.geojson` with synchronous `data/donna_greenspace_10_to_17_data.js` (`window.DONNA_GREENSPACE_STORY`) and registered all assets in `sw.js` (`PRECACHED_ASSETS`) so the 10→17 story layer and printable atlas function 100% offline or over `file://` and static hosting (`dashboard.texastrees.org`).
+*   **UTRGV AI Compliance (Global Rule 3)**: All spatial buffers, i-Tree Eco v6.0 allometric metrics, and MSA Exhibit E campus coordinates were cross-verified against `data/campus_summaries.csv` and `docs/Master_Figure_Index_2026.md` under human scientific oversight.
+
+
+---
+
+#### [2026-11-23] Finalized TTFS K–12 Stewardship Curriculum Integration (Tracking Tree Health / Quinceañera of a Tree & RGV Birding and Biodiversity)
+*   **Auditor**: `pedagogy-teks-trainer`, `privacy-compliance-auditor`, `frontend-analog-builder`, `qa-usability-tester` + Human Oversight
+*   **Scope**: `docs/curriculum_inputs/1_RGV_Tracking_Tree_Health.pdf`, `docs/curriculum_inputs/2_RGV_Birding_and_Biodiversity.pdf`, `tree_stewardship_journal.html`, `tree_stewardship_journal.js`, `tree_stewardship_journal.css`, `birding_biodiversity_bulletin.html`, `birding_biodiversity_bulletin.js`, `teks_lesson_plans.html`, `tree_stewardship.html`, `birding_biodiversity.html`, `subprojects/teks_forest_literacy/README.md`
+*   **Status**: **APPROVED — 100% TTFS CURRICULUM FIDELITY & ZERO-PII COMPLIANT**
+
+##### 1. Verbatim Integration of Finalized 9-Page TTFS Lesson Packets
+*   **Lesson 1 (`1_RGV_Tracking_Tree_Health.pdf` — Grades K–12)**: Integrated the RGV cultural stewardship framework (*"Quinceañera of a Tree"* and student/teacher *padrinos* and *madrinas* across the 6 milestone checks: `Birthday/Baseline`, `1 Month`, `6 Months`, `1 Year + Padrino Hand-Off Note`, `18 Months`, `2 Years Quinceañera & Brindis Water Toast`), the dual 3-face visual rubric (`😊 Good / 😐 Medium / ☹️ Needs Improvement`) for both Tree Health and Soil Moisture, built-in student calculators for DBH ($\text{Circumference} \div 3.14$ at $4.5\text{ ft}$) and 6-step Pencil Method Height, the K–12 Modifications & Extensions matrix, and full Science/ELAR K–12 TEKS alignment tables.
+*   **Lesson 2 (`2_RGV_Birding_and_Biodiversity.pdf` — Grades K–12)**: Integrated the official 10 RGV Bird Species Tally list (*Green Jay, Great-tailed Grackle, Cardinal, Plain Chachalaca, Great Kiskadee, White-winged Dove, Northern Mockingbird, Loggerhead Shrike, Buff-bellied Hummingbird, Ruby-throated Hummingbird* + *Mourning Dove*), the 8-part Bird Anatomy & *"Parts of a Cowboy"* field guide cards (`Crest, Beak, Neck & Throat, Wings, Belly, Tail, Legs, Feet`), the `Location (Tree Species)` column, and the High School `Relationship to Tree` ecological role tag (`Food, Shelter, Pollinator, Herbivore`).
+
+##### 2. COPPA/FERPA Privacy & Client Portability
+*   **Zero PII (Global Rule 1)**: All observations, *Padrino/Madrina* hand-off letters, and *Brindis* wishes are logged strictly at the classroom/team and tree-nickname level (`Rm 102 Padrinos`, `Live Oak (Bud)`) in client-side `localStorage` (`ttfs_tree_observations`, `ttfs_quinceanera_handoffs`, `ttfs_bulletin_logs_<campus>`, `ttfs_tree_stewardship_logs_<campus>`). Tree photo attachment prompts explicitly prohibit student faces.
+*   **Zero Vendor Lock-In (Global Rule 2)**: 100% static HTML5/CSS3/ES6 JavaScript and self-contained PDF assets (`docs/curriculum_inputs/`), ready for offline PWA caching and direct transfer to Texas Trees Foundation (`dashboard.texastrees.org`).
+
+
+---
+
+#### [2026-11-29] 3D Living Tree Twin — Mature RGV Specimen Gaussian Splat, Pipe-Model Branch Skeleton & Wind Rig
+*   **Auditor**: `frontend-analog-builder`, `cto-handoff-architect`, `privacy-compliance-auditor`, `qa-usability-tester` + Human Oversight
+*   **Scope**: `living_tree_twin.html`, `living_tree_twin.css`, `living_tree_twin.js`, `data/living_tree_twins_data.js`, `scripts/tree_splat_skeleton_pipeline.py`, `docs/3D_Tree_Splat_Field_Capture_Guide.md`, `3d-vision.html`, `wind.html`, `montezuma_viewer.html`, `sw.js`
+*   **Status**: **APPROVED — ZERO-PII, 100% STATIC HANDOFF-READY & OFFLINE CACHED**
+
+##### 1. Technical Architecture & 4-Stage Reconstruction Pipeline (`living_tree_twin.*`, `scripts/tree_splat_skeleton_pipeline.py`)
+*   **End-to-End Local Reconstruction & Skeletonization**: Implements a 4-stage digital arboriculture workflow (`01 · Cyan Splat Cloud`, `02 · Extracted Pipe-Model Branch Skeleton`, `03 · Static 3D Gaussian Splat`, `04 · Living RGV Wind Splat`) seeded with 4 mature Rio Grande Valley reference specimens (*Montezuma Bald Cypress* extracted directly from `assets/3d/montezuma_cypress/montezuma_cypress_old_growth.obj`, *Southern Live Oak*, *Texas Bur Oak*, and *Mexican Sycamore*, ~20,000 anisotropic splats and 98 topologically sorted Pipe-Model bones each).
+*   **60 FPS WebGL1 Compatibility & Human-Analog UI**: Uses a 104-bone quaternion forward-kinematics wind solver (well within mobile iPad WebGL1 uniform limits), zero-allocation 2-pass Radix Counting Sort back-to-front Gaussian alpha compositing, tapered 6-sided 3D skeleton tubes, progressive disclosure (`Everyday Student View` vs. `Arborist & Physics View`), and an 8.5" × 11" `@media print` specimen sheet.
+
+##### 2. COPPA/FERPA Privacy, UTRGV AI Governance & TTFS Portability
+*   **Zero-PII Architecture (Global Rule 1 & Rule 3)**: Field capture protocol (`docs/3D_Tree_Splat_Field_Capture_Guide.md`) restricts walk-around video capture to mature UTRGV/municipal park reference trees or empty grounds with zero students/faces, enforces cylindrical turf-radius cropping (`--crop-radius`) in `scripts/tree_splat_skeleton_pipeline.py` (`ffmpeg` → `COLMAP` → `OpenSplat` locally on macOS), and processes dropped `.splat`/`.json` scans 100% locally in browser RAM with zero network upload.
+*   **Turnkey Static Handoff (Global Rule 2)**: Packed into synchronous `data/living_tree_twins_data.js` (`window.LIVING_TREE_TWINS_DATA`, `1.63 MB`) and registered in `sw.js` (`PRECACHED_ASSETS`) so the entire 3D viewer operates offline on rural schoolyard tablets and transfers cleanly to Texas Trees Foundation static hosting (`dashboard.texastrees.org`).
+
+
+---
+
+#### [2026-11-30] RGV 4-County & Mid-Valley Family Nature Centers, *The Chachalaca* Journal & Long-Form Science Exploration Hub
+*   **Auditor**: `cos-chief-of-staff`, `frontend-analog-builder`, `pedagogy-teks-trainer`, `privacy-compliance-auditor`, `cto-handoff-architect`, `qa-usability-tester` + Human Oversight
+*   **Scope**: `rgv_nature_resources.html`, `rgv_nature_resources.css`, `rgv_nature_resources.js`, `sw.js`, `00-system/cos_cli.py`, and global navigation links across core dashboard and curriculum lab pages
+*   **Status**: **APPROVED — 4-GATE LOOP CLOSED & FULLY COMPLIANT**
+
+##### 1. Human-Analog Split-Screen Architecture & Hyper-Local Mid-Valley Priority (`rgv_nature_resources.*`)
+*   **42/58 Human-Analog Split-Screen Workbench (Global Rule 4)**: Pairs a sticky left cartographic 4-county Rio Grande Valley SVG map (*Starr, Hidalgo, Willacy, and Cameron Counties* with a highlighted **Mid-Valley Core Halo** around **Donna, Weslaco, and Mercedes**) and live selected-site field dossier with a scrollable right resource directory.
+*   **19 Family Nature Centers, Parks & Treescapes**: Ranks Mid-Valley priority stops first (*Estero Llano Grande State Park WBC*, *Frontera Audubon Thicket & Skaggs House*, and *Valley Nature Center* in Weslaco; *Llano Grande Lake & Arroyo Colorado Corridor* in Mercedes; *Donna Resaca Tracts & LRGV NWR Brush Corridors* in Donna; and *Santa Ana National Wildlife Refuge* 10 minutes west in Alamo), followed by sanctuaries across all 4 RGV counties (*Quinta Mazatlán, Edinburg Scenic Wetlands, Bentsen-RGV State Park, National Butterfly Center, Old Hidalgo Pumphouse, La Sal del Rey, Hugh Ramsey Nature Park / Harlingen Arroyo Colorado WBC, Resaca de la Palma State Park, Sabal Palm Sanctuary, Laguna Atascosa NWR, South Padre Island Birding & Nature Center, East Foundation / Port Mansfield Laguna Madre Nature Park,* and *Roma Bluffs WBC / Falcon State Park*).
+*   ***The Chachalaca* Magazine Spotlight**: Connects students, parents, and teachers directly to ***The Chachalaca*** (official quarterly newsletter/magazine of the Rio Grande Valley Chapter of the Texas Master Naturalist program) alongside RGVCTMN (`rgvctmn.org`), South Texas Border Chapter (`stbctmn.org`), and Texas A&M AgriLife / TPWD Master Naturalist resources, framed with an encouraging student note explaining how to explore advanced wildlife photography and articles with family members.
+*   **Two Long-Form Science & Natural History Compendiums**:
+    *   *Compendium #1 (Living Biodiversity — 16 Curated Resources)*: **Entomology** (National Butterfly Center host plants, BAMONA county checklists, BugGuide, Texas A&M AgriLife CityBugs, OdonataCentral dragonflies, Xerces Society pollinators), **Botany & Native Treescapes** (NPSOT RGV Chapter, Texas A&M Forest Service *Trees of Texas* ID key, Lady Bird Johnson Wildflower Center, Texas Trees Foundation, USDA i-Tree Tools), and **Ornithology & Birding** (World Birding Center 9-site network, Cornell Lab Merlin Bird ID, eBird Live Hidalgo/Cameron Hotspots, Bird Academy, RGV Birding Festival).
+    *   *Compendium #2 (Earth Systems & Young Scientist Labs — 13 Curated Resources)*: **Climate & Microclimates** (NOAA NWS Brownsville/RGV forecast office, NASA Climate Kids albedo/heat island labs, CoCoRaHS citizen rainfall network, U.S. Drought Monitor), **Water Cycles & Watersheds** (Arroyo Colorado Watershed Partnership, USGS Water Cycle & Transpiration diagrams in English/Spanish, TPWD Texas Aquatic Science resacas/estuaries, TWDB Kids Water Lab), and **Science Education** (UTRGV Agroecology & Hub of Prosperity Farm, Seek by iNaturalist, NASA/NSF GLOBE Program, TPWD Texas Nature Trackers BioBlitz, and direct links back to Cool Schools TEKS field labs).
+
+##### 2. COPPA/FERPA Zero-PII Compliance, Print Fidelity & TTFS Portability
+*   **Zero-PII Family Field Passport (Global Rule 1)**: The interactive *"Stamp Field Passport"* checklist stores visited park IDs strictly on the local device (`localStorage` key `ttfs_rgv_family_passport_v1`) with zero student names, logins, emails, or external telemetry.
+*   **8.5" × 11" Letter Print Dossier & Offline PWA Caching (Global Rule 2)**: Includes `@media print` 8.5" × 11" US Letter refrigerator/clipboard formatting, strict ES6 IIFE encapsulation (`rgv_nature_resources.js`), zero inline `<script>` tags, `type="button"` on all buttons, and precaching in `sw.js` for turnkey deployment to `dashboard.texastrees.org`.

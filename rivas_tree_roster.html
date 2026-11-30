@@ -10,13 +10,6 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
-  <div class="under-construction-bar" role="status" style="background:#fef3c7; color:#78350f; border-bottom:3px solid #f59e0b; padding:12px 20px; text-align:left; font-family:Georgia,serif; font-size:13.5px; line-height:1.45; width:100%; box-sizing:border-box; box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-    <div style="max-width:1280px; margin:0 auto;">
-      <div style="font-weight:800; font-size:14px; text-transform:uppercase; color:#92400e; margin-bottom:4px; letter-spacing:0.3px;">🚧 UNDER CONSTRUCTION — Tree Sponsorship Roster (Live District Feed)</div>
-      <div style="color:#451a03;"><strong>What We Need to Do to Align This Page:</strong> (1) Replace this older static table (currently hardcoded only to M. Rivas Primary) with our full interactive <em>Tree Adoption &amp; Sponsorship Portal</em> (<code>sponsorship_portal.html</code>) so there is only <strong>one</strong> unified Tree Sponsorship tab; and (2) Support live district uploads across all Donna ISD &amp; Mercedes ISD campuses.</div>
-    </div>
-  </div>
-
     <header class="app-header">
         <div class="brand-left"></div>
         <div class="title">Tree Sponsorship Roster — Community Canopy</div>
@@ -26,22 +19,23 @@
     <nav class="app-nav" aria-label="Main Dashboard Navigation">
         <div class="nav-section deliverables-section">
             <span class="nav-header-label">⭐ CORE DISTRICT DASHBOARD</span>
-            <a class="nav-link nav-under-construction" href="campuses.html">🚧 Select Campus <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
-            <a class="nav-link nav-under-construction" href="dashboard_map.html">🚧 Dashboard Overview <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
+            <a class="nav-link deliverable-link" href="campuses.html">Select Campus <span class="badge-tag">14 SCHOOLS</span></a>
+            <a class="nav-link deliverable-link" href="dashboard_map.html">Dashboard Overview <span class="badge-tag">GIS</span></a>
             <a class="nav-link deliverable-link" href="canopy.html">Canopy Over Time <span class="badge-tag">PRE/POST</span></a>
-            <a class="nav-link deliverable-link nav-under-construction" href="biodiversity.html">🚧 Biodiversity <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
+            <a class="nav-link deliverable-link" href="biodiversity.html">Biodiversity <span class="badge-tag live-tag">LIVE FEED</span></a>
             <a class="nav-link deliverable-link" href="albedo.html">Albedo &amp; Reflectance <span class="badge-tag consolidated-tag">CONSOLIDATED</span></a>
             <a class="nav-link deliverable-link" href="index.html">Impact <span class="badge-tag">PRE/POST</span></a>
             <a class="nav-link deliverable-link" href="itree_ledger.html">i-Tree Eco Ledger <span class="badge-tag">PRE/POST</span></a>
-            <a class="nav-link deliverable-link active nav-under-construction" href="rivas_tree_roster.html">🚧 Tree Sponsorship Roster <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
+            <a class="nav-link deliverable-link active" href="rivas_tree_roster.html">Tree Sponsorship Roster <span class="badge-tag live-tag">LIVE FEED</span></a>
         </div>
         <div class="nav-section simulations-section">
-            <span class="nav-header-label muted">📚 CURRICULUM &amp; FIELD TOOLS (AWAITING DISTRICT INPUT)</span>
+            <span class="nav-header-label muted">📚 CURRICULUM &amp; FIELD TOOLS</span>
             <a class="nav-link" href="birding_biodiversity_bulletin.html">📌 Birding &amp; Tree Bulletin Board</a>
             <a class="nav-link" href="tree_stewardship_journal.html">📓 Tree Stewardship Journal</a>
             <a class="nav-link" href="ir_surface_temp_lab.html">🌡️ IR Surface Temp Lab</a>
-            <a class="nav-link nav-under-construction" href="teks_lesson_plans.html">🚧 TEKS-Aligned Lessons <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
-            <a class="nav-link nav-under-construction" href="sponsorship_portal.html">🚧 Tree Adoption ROI Calculator <span class="badge-tag uc-tag">UNDER CONSTRUCTION</span></a>
+            <a class="nav-link" href="teks_lesson_plans.html">🎓 TEKS-Aligned Lessons <span class="badge-tag">TEKS</span></a>
+            <a class="nav-link" href="sponsorship_portal.html">💚 Tree Adoption ROI Calculator <span class="badge-tag">i-TREE ROI</span></a>
+            <a class="nav-link" href="rgv_nature_resources.html">🧭 RGV Nature &amp; Science Explorer <span class="badge-tag live-tag">4-COUNTY</span></a>
         </div>
     </nav>
 
@@ -53,7 +47,7 @@
         <a href="sponsorship_portal.html" style="color: var(--green-dark); font-weight: bold; text-decoration: underline;">Launch Full Tree Adoption &amp; Certificate Portal &rarr;</a>
     </div>
 
-    <div class="roster-layout">
+    <main class="roster-layout" id="mainContent">
         <!-- Left Pane: Map -->
         <div class="map-pane">
             <div class="map-overlay-header">
@@ -90,9 +84,10 @@
                 <!-- Roster cards generated by JS -->
             </div>
         </div>
-    </div>
+    </main>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="rivas_tree_roster.js"></script>
+    <script src="sw-register.js"></script>
 </body>
 </html>
