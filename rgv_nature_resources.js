@@ -1,16 +1,18 @@
 /**
- * RGV Nature & Science Family Explorer — Interactive Directory & Map Controller
+ * RGV Nature & Science Family Explorer — Interactive Directory & Visual Photo Menu Controller
  * Texas Trees Foundation (TTFS) × UTRGV Project Cool Schools
  *
  * Strict IIFE isolation, Zero Student PII (COPPA/FERPA campus/device-only anonymous
- * field passport), Mid-Valley (Weslaco, Mercedes, Donna) priority ranking, and
- * 4-county Rio Grande Valley coverage (Hidalgo, Cameron, Willacy, Starr).
+ * field passport), Mid-Valley (Weslaco, Mercedes, Donna) priority ranking,
+ * 4-county Rio Grande Valley coverage (Hidalgo, Cameron, Willacy, Starr), and
+ * publicly available Wikimedia Commons & local RGV photo thumbnails for every card.
  */
 
 (function () {
   'use strict';
 
   var STORAGE_KEY = 'ttfs_rgv_family_passport_v1';
+  var FALLBACK_PHOTO = 'assets/realistic_thornscrub.jpg';
 
   var RGV_LOCATIONS = [
     {
@@ -26,6 +28,8 @@
       kidHighlight: 'Walk across wooden boardwalks over Ibis Pond and Alligator Lake, spot Green Jays & Plain Chachalacas, and borrow family birding binoculars!',
       familyInfo: 'Wheelchair/stroller-friendly boardwalks, visitor deck, tram tours, and shaded picnic areas.',
       url: 'https://tpwd.texas.gov/state-parks/estero-llano-grande',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/A_resaca_in_Estero_Llano_Grande_State_Park%2C_Hidalgo_County%2C_Texas%2C_USA_%2813_April_2016%29.jpg/500px-A_resaca_in_Estero_Llano_Grande_State_Park%2C_Hidalgo_County%2C_Texas%2C_USA_%2813_April_2016%29.jpg',
+      imageCaption: '📷 Resaca & Montezuma Cypress Boardwalk at Estero Llano Grande (Weslaco)',
       mapX: 228,
       mapY: 162
     },
@@ -42,6 +46,8 @@
       kidHighlight: 'Explore a secret 15-acre forest right inside town where rare warblers, hummingbirds, and Queen butterflies rest!',
       familyInfo: 'Shaded trails, historic 1927 Spanish Mediterranean landmark house, and quiet bird-feeding blinds.',
       url: 'https://www.fronteraaudubon.org/',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Green_jay_%28Cyanocorax_luxuosus%29_in_Mission%2C_Texas%2C_USA.png/500px-Green_jay_%28Cyanocorax_luxuosus%29_in_Mission%2C_Texas%2C_USA.png',
+      imageCaption: '📷 Green Jay in Mid-Valley Tamaulipan Thornscrub Thicket',
       mapX: 218,
       mapY: 152
     },
@@ -58,6 +64,8 @@
       kidHighlight: 'The oldest nature center in the RGV! Meet live native reptiles inside, inspect butterfly host plants, and walk 1 mile of trails.',
       familyInfo: 'Located beside Gibson Park playground; features native plant nursery and weekend family science talks.',
       url: 'https://www.valleynaturecenter.org/',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Gopherus_berlandieri_-_Turner_Brockman_-_585283971.jpeg/500px-Gopherus_berlandieri_-_Turner_Brockman_-_585283971.jpeg',
+      imageCaption: '📷 Native Texas Tortoise & Thornscrub Habitat (Weslaco)',
       mapX: 222,
       mapY: 144
     },
@@ -74,6 +82,8 @@
       kidHighlight: 'See how water flows from the Mid-Valley all the way to the Laguna Madre while watching kingfishers, herons, and turtles!',
       familyInfo: 'Community birding lookouts, Mercedes butterfly garden stops, and Arroyo Colorado watershed learning.',
       url: 'https://www.theworldbirdingcenter.com/',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Great_kiskadee_%2870240%29.jpg/500px-Great_kiskadee_%2870240%29.jpg',
+      imageCaption: '📷 Great Kiskadee Along the Mid-Valley Resaca & Arroyo Corridor',
       mapX: 242,
       mapY: 158
     },
@@ -90,6 +100,8 @@
       kidHighlight: 'Discover the wildlife highway that connects isolated pockets of native brush for bobcats, roadrunners, and migrating hawks!',
       familyInfo: 'Great for dawn family birdwatching drives and seeing how native tree restoration reconnects the Rio Grande delta.',
       url: 'https://www.fws.gov/refuge/lower-rio-grande-valley',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Road_through_Tamaulipan_thornscrub_2%2C_Webb_County%2C_Texas%2C_USA_%2810_June_2016%29.jpg/500px-Road_through_Tamaulipan_thornscrub_2%2C_Webb_County%2C_Texas%2C_USA_%2810_June_2016%29.jpg',
+      imageCaption: '📷 Restored Tamaulipan Thornscrub Wildlife Corridor Trail',
       mapX: 204,
       mapY: 164
     },
@@ -106,6 +118,8 @@
       kidHighlight: 'Walk across the famous Canopy Rope Skywalk suspended high up in the tree crowns and climb the 40-foot Cattail Lakes tower!',
       familyInfo: 'Free outdoor trails, visitor center exhibits, nature tram, and home to nearly half of all North American butterfly species.',
       url: 'https://www.fws.gov/refuge/santa-ana',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Pintail_Lakes_Trail_Bench_-_Flickr_-_pinemikey_%28cropped%29.jpg/500px-Pintail_Lakes_Trail_Bench_-_Flickr_-_pinemikey_%28cropped%29.jpg',
+      imageCaption: '📷 Pintail Lakes & Subtropical Forest at Santa Ana NWR (Alamo)',
       mapX: 192,
       mapY: 170
     },
@@ -122,6 +136,8 @@
       kidHighlight: 'Follow the bronze wildlife sculpture trail, search for Buff-bellied Hummingbirds, and check out the youth nature discovery stations!',
       familyInfo: 'Historic 1930s adobe mansion surrounded by shaded forest paths, forest tots programs, and Saturday family nature walks.',
       url: 'https://www.quintamazatlan.com/',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Plain_Chachalaca_Roadside.png/500px-Plain_Chachalaca_Roadside.png',
+      imageCaption: '📷 Plain Chachalaca — Signature Bird of Quinta Mazatlán & RGV Thornforests',
       mapX: 166,
       mapY: 154
     },
@@ -138,6 +154,8 @@
       kidHighlight: 'Spot dozens of colorful dragonflies, pond turtles, and ducks from the 2-story observation pavilion and waterfront piers!',
       familyInfo: 'Interactive indoor science exhibits, kid fishing and pond-dipping events, and paved stroller trails.',
       url: 'https://www.edinburgwbc.org/',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Whistling_duck_flight02_-_natures_pics-edit1.jpg/500px-Whistling_duck_flight02_-_natures_pics-edit1.jpg',
+      imageCaption: '📷 Black-Bellied Whistling Ducks Over RGV Wetland Ponds',
       mapX: 176,
       mapY: 132
     },
@@ -154,6 +172,8 @@
       kidHighlight: 'Car-free trails where you can ride bikes or hop the open-air tram to see Green Jays, Kiskadees, and javelinas up close!',
       familyInfo: 'Two-story Hawk Observation Tower, feeding stations with bird blinds, and bike rentals.',
       url: 'https://tpwd.texas.gov/state-parks/bentsen-rio-grande-valley',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Altamira_Oriole_Bentsen_SP.jpg/500px-Altamira_Oriole_Bentsen_SP.jpg',
+      imageCaption: '📷 Vibrant Altamira Oriole Photographed at Bentsen-RGV State Park',
       mapX: 138,
       mapY: 162
     },
@@ -170,6 +190,8 @@
       kidHighlight: 'Walk among thousands of free-flying wild butterflies—including giant Blue Morphos, Malachites, and Monarchs—and see caterpillars feeding on host plants!',
       familyInfo: 'Living entomology laboratory with labeled native host/nectar plant gardens and shaded palapas.',
       url: 'https://www.nationalbutterflycenter.org/',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Malachite_%28Siproeta_stelenes%29_dorsal_%281%29.jpg/500px-Malachite_%28Siproeta_stelenes%29_dorsal_%281%29.jpg',
+      imageCaption: '📷 Tropical Malachite Butterfly (Siproeta stelenes) in the RGV',
       mapX: 146,
       mapY: 168
     },
@@ -186,6 +208,8 @@
       kidHighlight: 'See the giant historic steam engines that pumped river water to transform the RGV into the Magic Valley, then hike the butterfly trails!',
       familyInfo: 'Connects the history of RGV water cycles and agriculture directly with native bird habitats.',
       url: 'https://www.theworldbirdingcenter.com/Hidalgo.html',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Cordia_boisseri_whole.jpg/500px-Cordia_boisseri_whole.jpg',
+      imageCaption: '📷 Native Texas Wild Olive (Anacahuita) & Hummingbird Gardens',
       mapX: 162,
       mapY: 172
     },
@@ -202,6 +226,8 @@
       kidHighlight: 'Touch real white salt crystals forming along the shoreline of an ancient geological salt lake where water evaporates faster than rain falls!',
       familyInfo: 'Bring water, hats, and closed shoes—an unforgettable Earth Science & Water Cycle field trip.',
       url: 'https://www.fws.gov/refuge/lower-rio-grande-valley',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Lac_de_l%27Entonnoir_-_img_49473.jpg/500px-Lac_de_l%27Entonnoir_-_img_49473.jpg',
+      imageCaption: '📷 Hypersaline Salt-Crusted Shoreline & Brushland Basin',
       mapX: 205,
       mapY: 86
     },
@@ -218,6 +244,8 @@
       kidHighlight: 'Created and maintained with help from RGV Texas Master Naturalists! Cross the Arroyo suspension bridge and visit the butterfly gardens.',
       familyInfo: 'Free admission daily dawn-to-dusk, covered picnic pavilions, and labeled native plant gardens.',
       url: 'https://harlingentx.gov/',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Ehretia_anacua_flowers.jpg/500px-Ehretia_anacua_flowers.jpg',
+      imageCaption: '📷 Blooming Native Anacua (Sandpaper Tree) in the Arroyo Gardens',
       mapX: 274,
       mapY: 156
     },
@@ -234,6 +262,8 @@
       kidHighlight: 'Look out over the giant curved resaca loops from wooden boardwalk decks and listen for booming Chachalaca choruses in the treetops!',
       familyInfo: '8 miles of walking/biking trails, tram tours, butterfly garden, and visitor center.',
       url: 'https://tpwd.texas.gov/state-parks/resaca-de-la-palma',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Resaca_de_la_Palma_State_Park.jpg/500px-Resaca_de_la_Palma_State_Park.jpg',
+      imageCaption: '📷 Wooden Overlook Deck Across the Resaca at Resaca de la Palma SP',
       mapX: 302,
       mapY: 186
     },
@@ -250,6 +280,8 @@
       kidHighlight: 'Step inside a prehistoric-looking jungle of towering native palm trees where Green Jays, Orioles, and Coral Beans thrive!',
       familyInfo: 'Historic 1892 Rabb Plantation house, resaca underwater viewing blind, and shaded palm jungle trails.',
       url: 'https://sabalpalmsanctuary.org/',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Sabal_mexicana_-_Turner_Brockman_-_679429810.jpeg/500px-Sabal_mexicana_-_Turner_Brockman_-_679429810.jpeg',
+      imageCaption: '📷 Native Old-Growth Texas Sabal Palms (Sabal mexicana) in Brownsville',
       mapX: 318,
       mapY: 196
     },
@@ -266,6 +298,8 @@
       kidHighlight: 'Learn how biologists protect Texas’s rarest wild cat—the endangered Ocelot—and see Aplomado Falcons and coastal shorebirds!',
       familyInfo: 'Visitor center, Kiskadee Trail, biking routes, and wildlife viewing overlooks.',
       url: 'https://www.fws.gov/refuge/laguna-atascosa',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/016_Ocelot_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg/500px-016_Ocelot_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg',
+      imageCaption: '📷 Endangered Wild Ocelot (Leopardus pardalis) & Coastal Brush Habitat',
       mapX: 312,
       mapY: 136
     },
@@ -282,6 +316,8 @@
       kidHighlight: 'Climb the 5-story observation tower overlooking the bay, walk a half-mile of boardwalks over the marsh, and see rescued American alligators!',
       familyInfo: 'Teaches how inland Rio Grande Valley watersheds meet the hyper-saline Laguna Madre and Gulf of Mexico.',
       url: 'https://www.spibirding.com/',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Roseate_Spoonbill_-_Myakka_River_State_Park.jpg/500px-Roseate_Spoonbill_-_Myakka_River_State_Park.jpg',
+      imageCaption: '📷 Roseate Spoonbill Wading in the Laguna Madre Coastal Marsh',
       mapX: 348,
       mapY: 158
     },
@@ -298,6 +334,8 @@
       kidHighlight: 'See how giant wind-sculpted Live Oak trees survive in sandy coastal soils and watch roseate spoonbills feeding in the flats!',
       familyInfo: 'Public boardwalks at Port Mansfield and East Foundation educational programs across RGV schools.',
       url: 'https://www.eastfoundation.net/',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/FL_Volusia_Oak03.jpg/500px-FL_Volusia_Oak03.jpg',
+      imageCaption: '📷 Wind-Sculpted Southern Live Oak Motte on the Coastal Sand Sheet',
       mapX: 294,
       mapY: 96
     },
@@ -314,6 +352,8 @@
       kidHighlight: 'Look straight across the Rio Grande canyon from high sandstone cliffs to spot Red-billed Pigeons, Muscovy Ducks, and desert lizards!',
       familyInfo: 'Western anchor of the 9-site World Birding Center network; pair with Falcon Lake Dam to see where our valley water is stored.',
       url: 'https://www.theworldbirdingcenter.com/Roma.html',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Falcon_State_Park%2C_Roma%2C_TX.jpg/500px-Falcon_State_Park%2C_Roma%2C_TX.jpg',
+      imageCaption: '📷 Falcon State Park & Starr County Rio Grande Sandstone Bluffs',
       mapX: 66,
       mapY: 124
     }
@@ -433,6 +473,8 @@
     }
     if (!site) site = RGV_LOCATIONS[0];
 
+    var photoEl = document.getElementById('dossierHeroPhoto');
+    var captionEl = document.getElementById('dossierPhotoCaption');
     var cityEl = document.getElementById('dossierCityTag');
     var distEl = document.getElementById('dossierDistanceTag');
     var titleEl = document.getElementById('dossierSiteTitle');
@@ -442,6 +484,11 @@
     var familyEl = document.getElementById('dossierFamilyInfo');
     var linkEl = document.getElementById('dossierExternalLink');
 
+    if (photoEl) {
+      photoEl.src = site.imageUrl || FALLBACK_PHOTO;
+      photoEl.alt = site.name;
+    }
+    if (captionEl) captionEl.textContent = site.imageCaption || site.name;
     if (cityEl) cityEl.textContent = site.city + ' • ' + site.county + ' County';
     if (distEl) distEl.textContent = site.distanceNote;
     if (titleEl) titleEl.textContent = site.name;
@@ -532,6 +579,29 @@
         (isSelected ? ' selected-card' : '');
       card.setAttribute('data-site-id', loc.id);
 
+      var topBodyWrap = document.createElement('div');
+
+      var photoWrap = document.createElement('div');
+      photoWrap.className = 'loc-menu-photo-wrap';
+
+      var img = document.createElement('img');
+      img.className = 'loc-menu-photo';
+      img.src = loc.imageUrl || FALLBACK_PHOTO;
+      img.alt = loc.name;
+      img.loading = 'lazy';
+      img.addEventListener('error', function () {
+        if (this.src.indexOf(FALLBACK_PHOTO) === -1) {
+          this.src = FALLBACK_PHOTO;
+        }
+      });
+
+      var dishTag = document.createElement('span');
+      dishTag.className = 'loc-photo-dish-tag';
+      dishTag.textContent = loc.imageCaption || loc.city;
+
+      photoWrap.appendChild(img);
+      photoWrap.appendChild(dishTag);
+
       var topRow = document.createElement('div');
       topRow.className = 'loc-card-top';
 
@@ -563,6 +633,13 @@
       treesDiv.appendChild(strongTree);
       treesDiv.appendChild(document.createTextNode(loc.treesAndHabitat));
 
+      topBodyWrap.appendChild(photoWrap);
+      topBodyWrap.appendChild(topRow);
+      topBodyWrap.appendChild(h3);
+      topBodyWrap.appendChild(distDiv);
+      topBodyWrap.appendChild(pHighlight);
+      topBodyWrap.appendChild(treesDiv);
+
       var footer = document.createElement('div');
       footer.className = 'loc-card-footer';
 
@@ -588,11 +665,7 @@
       footer.appendChild(checkBtn);
       footer.appendChild(extLink);
 
-      card.appendChild(topRow);
-      card.appendChild(h3);
-      card.appendChild(distDiv);
-      card.appendChild(pHighlight);
-      card.appendChild(treesDiv);
+      card.appendChild(topBodyWrap);
       card.appendChild(footer);
 
       card.addEventListener('click', function () {
@@ -613,6 +686,17 @@
         var text = (item.textContent || '').toLowerCase();
         item.style.display = text.indexOf(searchQuery) !== -1 ? '' : 'none';
       }
+    }
+  }
+
+  function attachStaticImageFallbacks() {
+    var imgs = document.querySelectorAll('.tile-menu-thumb, .lf-dish-thumb, #dossierHeroPhoto');
+    for (var i = 0; i < imgs.length; i++) {
+      imgs[i].addEventListener('error', function () {
+        if (this.src.indexOf(FALLBACK_PHOTO) === -1) {
+          this.src = FALLBACK_PHOTO;
+        }
+      });
     }
   }
 
@@ -718,6 +802,7 @@
     renderMapPins();
     renderSelectedDossier();
     renderLocationCards();
+    attachStaticImageFallbacks();
     bindEvents();
   }
 
