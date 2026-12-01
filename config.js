@@ -7,21 +7,21 @@
 window.APP_CONFIG = {
   map: {
     basemap: "hybrid", // Using hybrid to see street labels over satellite
-    center: [-98.0706, 26.1675], // Exact location of J.W. Caceres & M. Rivas Academy
-    zoom: 17,
-    minZoom: 16,
+    center: [-98.062, 26.178], // City of Donna overview (10 Parks -> 17 Green Spaces + 500m Access Zones)
+    zoom: 13,
+    minZoom: 10,
     maxZoom: 19
   },
   districts: [
     {
-      id: "mercedes",
-      name: "Mercedes CSID",
-      where: "LEA_NAME LIKE 'Mercedes%'"
-    },
-    {
       id: "donna",
       name: "Donna ISD",
       where: "LEA_NAME = 'Donna ISD'"
+    },
+    {
+      id: "mercedes",
+      name: "Mercedes CSID",
+      where: "LEA_NAME LIKE 'Mercedes%'"
     }
   ],
   layers: {
@@ -277,6 +277,20 @@ window.APP_CONFIG = {
   swipe: {
     leading: "canopy",
     trailing: "lstSummer"
+  },
+  // Agency-Model Cloud Firestore Configuration (TTFS × UTRGV Shared Feedback Hub — Dallas us-south1)
+  firebaseFeedback: {
+    enabled: true,
+    collectionName: "page_feedback",
+    region: "us-south1",
+    firebaseConfig: {
+      apiKey: "AIzaSyD2TTvRAcAA7Cs6fYr6lcrLifU1R6QHYZQ",
+      authDomain: "ttfs-cool-schools-hub.firebaseapp.com",
+      projectId: "ttfs-cool-schools-hub",
+      storageBucket: "ttfs-cool-schools-hub.firebasestorage.app",
+      messagingSenderId: "273767283305",
+      appId: "1:273767283305:web:0f8a503c07fbd2089f00f8"
+    }
   }
 };
 

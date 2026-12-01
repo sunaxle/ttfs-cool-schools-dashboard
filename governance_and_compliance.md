@@ -280,3 +280,19 @@ This document tracks all privacy, compliance, and governance audits to ensure st
 ##### 2. COPPA/FERPA Zero-PII Compliance, Print Fidelity & TTFS Portability
 *   **Zero-PII Family Field Passport (Global Rule 1)**: The interactive *"Stamp Field Passport"* checklist stores visited park IDs strictly on the local device (`localStorage` key `ttfs_rgv_family_passport_v1`) with zero student names, logins, emails, or external telemetry.
 *   **8.5" × 11" Letter Print Dossier & Offline PWA Caching (Global Rule 2)**: Includes `@media print` 8.5" × 11" US Letter refrigerator/clipboard formatting, strict ES6 IIFE encapsulation (`rgv_nature_resources.js`), zero inline `<script>` tags, `type="button"` on all buttons, and precaching in `sw.js` for turnkey deployment to `dashboard.texastrees.org`.
+
+
+---
+
+#### [2026-11-30] Agency-Model Shared Live Page & Site Feedback Board (Cloud Firestore `us-south1` + Offline Tablet Sync)
+*   **Auditor**: `firestore-rules-author`, `cto-handoff-architect`, `privacy-compliance-auditor`, `frontend-analog-builder`, `qa-usability-tester` + Human Oversight
+*   **Scope**: `site_feedback.css`, `site_feedback.js`, `config.js`, `firebase.json`, `.firebaserc`, `firestore.rules`, `firestore.indexes.json`, `sw.js`, and all 33 active Core Dashboard, Curriculum Lab, and 14 Partner Campus HTML pages
+*   **Status**: **APPROVED — 4-GATE LOOP CLOSED, ZERO-PII HARDENED & HANDOFF-READY**
+
+##### 1. Dedicated Agency-Model Cloud Architecture & Offline Fallback (`ttfs-cool-schools-hub`)
+*   **Isolated Client-Transferable Project (Global Rule 2 — Handoff Mandate)**: Provisioned dedicated Firebase project `ttfs-cool-schools-hub` with Cloud Firestore `(default)` located in **Dallas, Texas (`us-south1`)** so operational ownership can be transferred directly to Texas Trees Foundation IT at contract closeout per `docs/handoff_and_maintenance_strategy.md` (§4 Agency Model) without touching any other UTRGV or developer projects.
+*   **Zero-Bundler Static Portability & Rural Offline Queue**: `site_feedback.js` dynamically imports the official Modular Firebase Web SDK v11 (`gstatic.com`) inside a strict ES6 IIFE, falls back seamlessly to `localStorage` (`ttfs_coolschools_feedback_queue_v1` / `ttfs_coolschools_feedback_cache_v1`) when rural schoolyard tablets are offline, automatically flushes queued notes once connectivity resumes, supports 1-click CSV export, and hides cleanly during `@media print` 8.5" × 11" output.
+
+##### 2. Hardened COPPA/FERPA Zero-PII Security Rules (`firestore.rules`)
+*   **Server-Enforced Zero-PII & Schema Validation (Global Rule 1)**: Authored via `firestore-rules-author` with root default-deny (`allow read, write: if false;`) on all other paths and strict 10-field `hasOnly` + `hasAll` validation on `/page_feedback/{commentId}`. Both client pre-checks and server CEL regexes (`hasNoPii` with multiline normalization) block email addresses, SSNs, 10-digit phone numbers, and `student_id` strings, requiring role-based group labels (`TTFS Team`, `Donna ISD Educator`, `Mercedes ISD Educator`, `District Administrator`, `UTRGV Research Team`, `Community / Family Member`).
+*   **RBAC Status Moderation & Self-Cleanup**: Enforces `createdAt == request.time` and `uidUnchanged()` on creation; restricts status updates (`open` / `resolved`) to verified `@utrgv.edu` or `@texastrees.org` moderators (`isProjectModerator()`); and permits note deletion only by verified moderators or the original authenticated session poster (`isDocOwner()`).

@@ -8,7 +8,7 @@
 
 'use strict';
 
-const CACHE_VERSION = 'ttfs-cool-schools-v3.2.0-20261129';
+const CACHE_VERSION = 'ttfs-cool-schools-v3.3.0-20261130';
 const RUNTIME_CACHE = `ttfs-runtime-${CACHE_VERSION}`;
 
 const PRECACHED_ASSETS = [
@@ -27,6 +27,8 @@ const PRECACHED_ASSETS = [
   'rgv_nature_resources.html',
   'rgv_nature_resources.css',
   'rgv_nature_resources.js',
+  'site_feedback.css',
+  'site_feedback.js',
   'style.css',
   'config.js',
   'main.js',

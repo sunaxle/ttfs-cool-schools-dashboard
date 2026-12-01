@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="apple-touch-icon" href="assets/utrgv-agroecology.png" />
+  <link rel="icon" type="image/png" href="assets/utrgv-agroecology.png" />
+  <meta name="description" content="Chief of Staff (COS) Mission Control, Loop-Closure Task Manager, Agent Onboarding & Prompt Studio for TTFS x UTRGV Project Cool Schools" />
+  <meta name="author" content="UTRGV Agroecology & Resilient Food Systems" />
+  <title>Chief of Staff (COS) Mission Control | Cool Schools</title>
+  <link rel="stylesheet" href="cos_mission_control.css" />
+    <link rel="stylesheet" href="site_feedback.css" />
+</head>
+
+<body>
+  <div class="cos-shell">
+
+    <!-- LEFT PERSISTENT DOSSIER RAIL (HUMAN-ANALOG SPLIT VIEW) -->
+    <aside class="cos-left-rail" aria-label="Executive Project Pulse and Loop-Closure Ledger">
+
+      <div class="cos-brand-banner">
+        <div class="cos-brand-top">
+          <span class="cos-kicker">🧭 Chief of Staff OS</span>
+          <span class="cos-grant-pill">TFS Grant #25065 · MSA $157,625</span>
+        </div>
+        <h1>Cool Schools Loop-Closure &amp; Handoff Desk</h1>
+        <p class="cos-brand-sub">
+          UTRGV Agroecology × Texas Trees Foundation — Deliverable Execution, Multi-Agent Dispatch &amp; Product Transfer
+        </p>
+      </div>
+
+      <!-- Contract & Loop KPI Summary -->
+      <section class="rail-card" aria-label="Contract Billing and Loop Metrics">
+        <div class="rail-card-header">
+          <h2 class="rail-card-title">📊 Executive Pulse &amp; Deadlines</h2>
+          <span class="mono-badge" id="sprintCountdownBadge">Nov 2026 Active</span>
+        </div>
+
+        <div class="kpi-mini-grid">
+          <div class="kpi-mini-box">
+            <div class="kpi-mini-label">MSA Billed Thru Oct</div>
+            <div class="kpi-mini-val" id="kpiBilledVal">$97,335</div>
+            <div class="kpi-mini-sub">61.8% of $157,625 cap</div>
+          </div>
+          <div class="kpi-mini-box">
+            <div class="kpi-mini-label">Active Month 6 Target</div>
+            <div class="kpi-mini-val">$7,500</div>
+            <div class="kpi-mini-sub" id="kpiInvoiceDueSub">Invoice #6 due Dec 5</div>
+          </div>
+          <div class="kpi-mini-box">
+            <div class="kpi-mini-label">Closed Task Loops</div>
+            <div class="kpi-mini-val" id="kpiClosedLoopsVal">0 / 0</div>
+            <div class="kpi-mini-sub" id="kpiOpenBlockersSub">4-Gate enforced</div>
+          </div>
+          <div class="kpi-mini-box">
+            <div class="kpi-mini-label">TTFS Handoff Ready</div>
+            <div class="kpi-mini-val" id="kpiHandoffPctVal">0%</div>
+            <div class="kpi-mini-sub" id="kpiHandoffCountSub">0 / 16 checks signed</div>
+          </div>
+        </div>
+
+        <div id="deliverablesBarsContainer"></div>
+      </section>
+
+      <!-- Live Codebase Telemetry from cos_cli.py -->
+      <section class="rail-card" aria-label="Live Site Functional and Usability Audit">
+        <div class="rail-card-header">
+          <h2 class="rail-card-title">🩺 Live Site Audit (`cos_cli.py`)</h2>
+          <span class="mono-badge" id="auditScoreBadge">Readiness: --%</span>
+        </div>
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.5px; color: #52606d; margin-bottom: 8px;" id="auditMetaLine">
+          Scanning core pages, field labs &amp; 14 campuses...
+        </div>
+        <div id="liveFindingsList"></div>
+      </section>
+
+      <!-- Quick-Launch Live Site Pages for Rapid Manual Verification -->
+      <section class="rail-card" aria-label="Quick Launch Dashboard Modules">
+        <div class="rail-card-header">
+          <h2 class="rail-card-title">🔗 Open &amp; Test Live Pages</h2>
+          <span class="mono-badge">1-Click Verify</span>
+        </div>
+        <div class="quick-links-wrap">
+          <a class="quick-pill" href="index.html" target="_blank" rel="noopener">🏠 Impact Hub</a>
+          <a class="quick-pill" href="albedo.html" target="_blank" rel="noopener">☀️ Albedo + 3D + Temp</a>
+          <a class="quick-pill" href="canopy.html" target="_blank" rel="noopener">🌳 Canopy Over Time</a>
+          <a class="quick-pill" href="itree_ledger.html" target="_blank" rel="noopener">📊 i-Tree Ledger</a>
+          <a class="quick-pill" href="cool_schools_clean.html" target="_blank" rel="noopener">🖥️ Clean Kiosk</a>
+          <a class="quick-pill" href="campuses.html" target="_blank" rel="noopener">🏫 Campuses</a>
+          <a class="quick-pill" href="dashboard_map.html" target="_blank" rel="noopener">🗺️ Map Overview</a>
+          <a class="quick-pill" href="biodiversity.html" target="_blank" rel="noopener">🦜 Biodiversity</a>
+          <a class="quick-pill" href="rivas_tree_roster.html" target="_blank" rel="noopener">🌱 Tree Roster</a>
+          <a class="quick-pill" href="teks_lesson_plans.html" target="_blank" rel="noopener">📘 TEKS Lessons</a>
+          <a class="quick-pill" href="sponsorship_portal.html" target="_blank" rel="noopener">🏆 Adoption ROI</a>
+          <a class="quick-pill" href="schoolyard_planner.html" target="_blank" rel="noopener">📐 3D Planner</a>
+          <a class="quick-pill" href="milestones.html" target="_blank" rel="noopener">📅 Milestones</a>
+        </div>
+      </section>
+
+      <!-- COS State Backup, Standup Brief & Print -->
+      <section class="rail-card" aria-label="State Persistence and Executive Export">
+        <div class="rail-card-header">
+          <h2 class="rail-card-title">🗂️ Standup &amp; Ledger Controls</h2>
+          <span class="mono-badge">Zero-PII Local</span>
+        </div>
+        <div class="rail-actions-bar">
+          <button type="button" class="btn-cos primary" id="btnCopyStandup">📋 Copy Standup MD</button>
+          <button type="button" class="btn-cos" id="btnPrintBrief">🖨️ Print 8.5"×11"</button>
+          <button type="button" class="btn-cos" id="btnExportJson">💾 Export JSON</button>
+          <button type="button" class="btn-cos" id="btnImportJsonTrigger">📂 Import JSON</button>
+          <button type="button" class="btn-cos" id="btnResetSeed">↺ Reset Defaults</button>
+          <input type="file" id="hiddenJsonFileInput" accept=".json" style="display: none;" />
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- RIGHT SCROLLABLE WORKBENCH -->
+    <main class="cos-workbench" role="main">
+
+      <div class="workbench-top-bar">
+        <div class="cos-tabs" role="tablist" aria-label="Chief of Staff Modules">
+          <button type="button" class="cos-tab-btn active" role="tab" aria-selected="true" data-tab="panelTasks">
+            📋 1. Tasks, Todos &amp; Loop Closer
+          </button>
+          <button type="button" class="cos-tab-btn" role="tab" aria-selected="false" data-tab="panelHandoff">
+            🤝 2. TTFS Product Transfer (<span id="tabHandoffBadge">0/16</span>)
+          </button>
+          <button type="button" class="cos-tab-btn" role="tab" aria-selected="false" data-tab="panelAgents">
+            🧠 3. Specialist Agents (<span id="tabAgentCountBadge">10</span>)
+          </button>
+          <button type="button" class="cos-tab-btn" role="tab" aria-selected="false" data-tab="panelPrompts">
+            ⚡ 4. Site Functional / QA Prompt Studio
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: TASKS, TODOS & 4-GATE LOOP CLOSER -->
+      <section class="cos-panel active" id="panelTasks" aria-label="Tasks and Loop-Closure Queue">
+        <div class="filter-strip">
+          <div class="filter-group">
+            <label for="filterSprint">Sprint:</label>
+            <select id="filterSprint" class="cos-select">
+              <option value="all">All Sprints &amp; Backlogs</option>
+              <option value="nov-2026">🔥 Month 6: Nov 2026 ($7,500)</option>
+              <option value="site-qa">🛠️ Site Functional, Usability &amp; QA</option>
+              <option value="dec-2026">❄️ Month 7: Dec 2026 ($3,851)</option>
+              <option value="2027-roadmap">🚀 2027 Training &amp; Final Handoff</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterStatus">Loop State:</label>
+            <select id="filterStatus" class="cos-select">
+              <option value="all">All States</option>
+              <option value="open_loops">Open Loops Only</option>
+              <option value="ready_to_close">4/4 Gates Passed (Ready to Lock)</option>
+              <option value="closed">Closed Loops ✓</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterAgent">Agent:</label>
+            <select id="filterAgent" class="cos-select">
+              <option value="all">All Specialist Agents</option>
+            </select>
+          </div>
+          <div style="margin-left: auto;">
+            <button type="button" class="btn-cos accent" id="btnToggleNewTask">+ Add Task / Deliverable Loop</button>
+          </div>
+        </div>
+
+        <!-- Add New Task Drawer -->
+        <div class="drawer-card" id="newTaskDrawer" style="display: none;">
+          <h3 style="margin: 0 0 10px 0; color: var(--cos-forest);">➕ Create New Task / Deliverable Loop</h3>
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="ntTitle">Task / Deliverable Title *</label>
+              <input type="text" id="ntTitle" class="cos-input" placeholder="e.g., Verify mobile touch layout & CSV export on canopy.html" />
+            </div>
+            <div class="form-field">
+              <label for="ntFiles">Target Files / Pages</label>
+              <input type="text" id="ntFiles" class="cos-input" placeholder="e.g., canopy.html, canopy.js, style.css" />
+            </div>
+            <div class="form-field">
+              <label for="ntSprint">Sprint Horizon</label>
+              <select id="ntSprint" class="cos-select">
+                <option value="nov-2026">Month 6: Nov 2026 ($7,500)</option>
+                <option value="site-qa" selected>Site Functional, Usability &amp; QA</option>
+                <option value="dec-2026">Month 7: Dec 2026 ($3,851)</option>
+                <option value="2027-roadmap">2027 Training &amp; Final Handoff</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="ntDeliverable">Contract Pillar</label>
+              <select id="ntDeliverable" class="cos-select">
+                <option value="C">Deliverable C (Dashboard &amp; Forecasting)</option>
+                <option value="A">Deliverable A (Baseline &amp; GIS)</option>
+                <option value="B">Deliverable B (Monitoring SOPs)</option>
+                <option value="D">Deliverable D (Training &amp; TA)</option>
+                <option value="Handoff">TTFS Product Transfer</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="ntOwner">Assigned Specialist Agent</label>
+              <select id="ntOwner" class="cos-select"></select>
+            </div>
+            <div class="form-field">
+              <label for="ntPriority">Priority &amp; Due Date</label>
+              <div style="display: flex; gap: 6px;">
+                <select id="ntPriority" class="cos-select" style="flex: 1;">
+                  <option value="P0 — Critical">P0 — Critical</option>
+                  <option value="P1 — High" selected>P1 — High</option>
+                  <option value="P2 — Medium">P2 — Medium</option>
+                </select>
+                <input type="date" id="ntDue" class="cos-input" value="2026-11-28" />
+              </div>
+            </div>
+          </div>
+          <div class="form-field" style="margin-bottom: 10px;">
+            <label for="ntNotes">Acceptance Criteria / Loop-Closure Definition</label>
+            <textarea id="ntNotes" class="cos-textarea" rows="2" placeholder="What concrete evidence proves this loop is 100% closed?"></textarea>
+          </div>
+          <div style="display: flex; gap: 8px; justify-content: flex-end;">
+            <button type="button" class="btn-cos" id="btnCancelNewTask">Cancel</button>
+            <button type="button" class="btn-cos primary" id="btnSaveNewTask">Save Task to Queue</button>
+          </div>
+        </div>
+
+        <div class="tasks-stack" id="tasksContainer"></div>
+      </section>
+
+      <!-- TAB 2: TTFS PRODUCT TRANSFER & HANDOFF TRACKER -->
+      <section class="cos-panel" id="panelHandoff" aria-label="Texas Trees Foundation Product Transfer Checklist">
+        <div class="filter-strip" style="justify-content: space-between;">
+          <div style="font-size: 13px;">
+            <strong>Handoff Mandate (Global Rule 2):</strong> Portable, zero-lock-in delivery from UTRGV (Developers &amp; Data Scientists) to <strong>Texas Trees Foundation</strong> (Product Owners &amp; Hosts on <code>dashboard.texastrees.org</code>).
+          </div>
+          <button type="button" class="btn-cos accent" id="btnPromptFullHandoff">⚡ Generate Turnkey Handoff Audit Prompt</button>
+        </div>
+        <div id="handoffTracksContainer"></div>
+      </section>
+
+      <!-- TAB 3: SPECIALIST AGENT ROSTER & ONBOARDING -->
+      <section class="cos-panel" id="panelAgents" aria-label="Specialist Agent Roster and Skill Onboarding">
+        <div class="filter-strip" style="justify-content: space-between;">
+          <div style="font-size: 13px;">
+            <strong>Workspace Custom Skills Active:</strong> Every core agent below is installed in <code>.agents/skills/&lt;id&gt;/SKILL.md</code> and auto-discovered by Antigravity.
+          </div>
+          <button type="button" class="btn-cos accent" id="btnToggleNewAgent">+ Onboard New Specialist Agent</button>
+        </div>
+
+        <!-- Onboard New Specialist Agent Drawer -->
+        <div class="drawer-card" id="newAgentDrawer" style="display: none;">
+          <h3 style="margin: 0 0 10px 0; color: var(--cos-forest);">🧠 Onboard New Specialist Agent &amp; Export SKILL.md</h3>
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="naSlug">Skill ID (lowercase-hyphenated) *</label>
+              <input type="text" id="naSlug" class="cos-input" placeholder="e.g., bilingual-spanish-ux-auditor" />
+            </div>
+            <div class="form-field">
+              <label for="naTitle">Role Title *</label>
+              <input type="text" id="naTitle" class="cos-input" placeholder="e.g., Bilingual English/Spanish RGV Family UX Specialist" />
+            </div>
+            <div class="form-field">
+              <label for="naBadge">Domain Badge</label>
+              <input type="text" id="naBadge" class="cos-input" placeholder="e.g., BILINGUAL" />
+            </div>
+            <div class="form-field">
+              <label for="naSpecialties">Core Skills (comma-separated)</label>
+              <input type="text" id="naSpecialties" class="cos-input" placeholder="e.g., Spanish Translation, Parent Readability, Print Flyers" />
+            </div>
+          </div>
+          <div class="form-field" style="margin-bottom: 10px;">
+            <label for="naTargets">Owned Files / Modules (comma-separated)</label>
+            <input type="text" id="naTargets" class="cos-input" placeholder="e.g., index.html, print_media/, docs/Figure_Templates_and_Caption_Conventions.md" />
+          </div>
+          <div class="form-field" style="margin-bottom: 10px;">
+            <label for="naMission">Agent Mission, Runbook &amp; Guardrails *</label>
+            <textarea id="naMission" class="cos-textarea" rows="3" placeholder="Describe when Antigravity should invoke this specialist and what verification steps it must run..."></textarea>
+          </div>
+          <div style="display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;">
+            <button type="button" class="btn-cos" id="btnCancelNewAgent">Cancel</button>
+            <button type="button" class="btn-cos saffron" id="btnDownloadSkillMd">⬇️ Download SKILL.md File</button>
+            <button type="button" class="btn-cos primary" id="btnSaveNewAgent">Onboard Agent to Roster</button>
+          </div>
+        </div>
+
+        <div class="agents-grid" id="agentsGridContainer"></div>
+      </section>
+
+      <!-- TAB 4: SITE FUNCTIONAL, USABILITY & TESTING PROMPT STUDIO -->
+      <section class="cos-panel" id="panelPrompts" aria-label="Prompt Generation Studio">
+        <div class="studio-layout">
+
+          <div class="rail-card">
+            <div class="rail-card-header">
+              <h2 class="rail-card-title">1. Choose Execution Mission Mode</h2>
+              <span class="mono-badge">Context-Engineered for Cool Schools</span>
+            </div>
+            <div class="mode-cards-grid" id="promptModeGrid">
+              <button type="button" class="mode-card-btn active" data-mode="functional">
+                <span class="mode-card-title">🛠️ Make It Functional</span>
+                <span class="mode-card-desc">Fix DOM wiring, null guards, toggles, CSV exports &amp; graduate UC badges</span>
+              </button>
+              <button type="button" class="mode-card-btn" data-mode="usability">
+                <span class="mode-card-title">🧭 Make It Usable</span>
+                <span class="mode-card-desc">Human-Analog 50/50 split-screen, Everyday vs Scientist UX, tablet &amp; print</span>
+              </button>
+              <button type="button" class="mode-card-btn" data-mode="testing">
+                <span class="mode-card-title">🧪 Make It Tested</span>
+                <span class="mode-card-desc">E2E link crawl, runtime error check, offline PWA test &amp; Zero-PII gate</span>
+              </button>
+              <button type="button" class="mode-card-btn" data-mode="deliverable">
+                <span class="mode-card-title">📦 Close Deliverable Loop</span>
+                <span class="mode-card-desc">Finish MSA Exhibit D milestone + narrative proof + invoice readiness</span>
+              </button>
+              <button type="button" class="mode-card-btn" data-mode="handoff">
+                <span class="mode-card-title">🤝 TTFS Product Transfer</span>
+                <span class="mode-card-desc">Zero lock-in static bundle, sw.js hookup &amp; client IT refresh guide</span>
+              </button>
+              <button type="button" class="mode-card-btn" data-mode="swarm">
+                <span class="mode-card-title">🐝 Multi-Agent Swarm</span>
+                <span class="mode-card-desc">Dispatch COS + parallel specialist subagents with mechanical gate lock</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="rail-card">
+            <div class="rail-card-header">
+              <h2 class="rail-card-title">2. Configure Scope, Specialist Agents &amp; Verification Gates</h2>
+              <span class="mono-badge" id="studioActiveContextBadge">Custom Scope</span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="psScopePreset">Target Site Module / Deliverable Preset</label>
+                <select id="psScopePreset" class="cos-select">
+                  <option value="uc_6">🚧 All 6 'UNDER CONSTRUCTION' Nav Modules (Graduation Pass)</option>
+                  <option value="core_v2">⭐ Core v2-Simplified Public Suite (index, albedo, canopy, itree_ledger)</option>
+                  <option value="clean_kiosk">🖥️ Standalone Clean Telemetry Kiosk (cool_schools_clean.html)</option>
+                  <option value="field_labs">📓 Student Field Labs (Bulletin Board, Leather Journal, IR Temp Lab, Planner)</option>
+                  <option value="offline_pwa">📡 Offline Rural Schoolyard PWA Hookup (sw.js + sw-register.js across 15 pages)</option>
+                  <option value="print_85x11">🖨️ Dual-Platform 8.5"×11" @media print Pass (9 Missing Modules)</option>
+                  <option value="campuses_14">🏫 All 14 Donna ISD &amp; Mercedes ISD Campus Profiles</option>
+                  <option value="nov_sprint">🔥 Active Month 6 Sprint — Nov 2026 ($7,500 Figure Index + Training #1)</option>
+                  <option value="ttfs_handoff">🤝 Full TTFS Turnkey Hosting &amp; Operations Transfer Package</option>
+                  <option value="custom">✏️ Custom Files / Specific Task Selection</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="psSlashMode">Antigravity Workflow Prefix</label>
+                <select id="psSlashMode" class="cos-select">
+                  <option value="direct">Direct Execution Prompt (Immediate Action)</option>
+                  <option value="/plan">/plan — Step-by-Step Implementation Plan First</option>
+                  <option value="/goal">/goal — Autonomous Thorough Loop-Closure Until 100% Verified</option>
+                  <option value="/teamwork">/teamwork — Parallel Multi-Agent Team Execution</option>
+                  <option value="/boost">/boost — Deep Architectural &amp; Scientific Verification</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="psLeadAgent">Lead Specialist Agent</label>
+                <select id="psLeadAgent" class="cos-select"></select>
+              </div>
+              <div class="form-field">
+                <label for="psSupportAgent">Supporting Specialist / Reviewer Agent</label>
+                <select id="psSupportAgent" class="cos-select"></select>
+              </div>
+            </div>
+
+            <div class="form-field" style="margin-bottom: 10px;">
+              <label for="psCustomTarget">Exact Target Files / Focus Notes (auto-filled or editable)</label>
+              <input type="text" id="psCustomTarget" class="cos-input" />
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; font-weight: 600;">
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" id="psIncludeAudit" checked />
+                Inject live `cos_cli.py` audit findings
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" id="psIncludeGates" checked />
+                Enforce mechanical CLI gates (`validator_gate.py`, `e2e_crawler.py`, `cos_cli.py`)
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" id="psIncludeGovLog" checked />
+                Require `governance_and_compliance.md` handoff log entry
+              </label>
+            </div>
+          </div>
+
+          <div class="rail-card">
+            <div class="rail-card-header">
+              <h2 class="rail-card-title">3. Ready-to-Paste Antigravity Prompt</h2>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn-cos saffron" id="btnSavePlaybook">⭐ Save to Playbooks</button>
+                <button type="button" class="btn-cos accent" id="btnCopyPrompt">📋 Copy Prompt to Clipboard</button>
+              </div>
+            </div>
+            <textarea id="promptOutputArea" class="prompt-output-box" aria-label="Generated Execution Prompt"></textarea>
+          </div>
+
+          <div class="rail-card" id="savedPlaybooksCard">
+            <div class="rail-card-header">
+              <h2 class="rail-card-title">📚 Saved Prompt Playbooks</h2>
+              <span class="mono-badge" id="savedPlaybooksCount">0 saved</span>
+            </div>
+            <div id="savedPlaybooksList" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; color: var(--cos-muted);">
+              Save any customized prompt above to build reusable one-click playbooks for sprints and QA sweeps.
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="cos-toast" id="cosToast" role="status" aria-live="polite"></div>
+
+  <script src="sw-register.js"></script>
+  <script src="data/cos_seed_data.js"></script>
+  <script src="data/cos_audit_report.js"></script>
+  <script src="cos_mission_control.js"></script>
+    <script src="site_feedback.js"></script>
+</body>
+
+</html>

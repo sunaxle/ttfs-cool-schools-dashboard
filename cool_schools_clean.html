@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="assets/utrgv-agroecology.png" />
+  <title>Cool Schools — Clean Kiosk Dashboard (Ranchbot Layout)</title>
+  <meta name="description" content="Clean left-sidebar single-focus dashboard for TTFS × UTRGV Project Cool Schools" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="cool_schools_clean.css" />
+    <link rel="stylesheet" href="site_feedback.css" />
+</head>
+
+<body>
+  <div class="rb-app-shell">
+
+    <!-- LEFT SIDEBAR (Ranchbot Style) -->
+    <aside class="rb-sidebar" aria-label="Main Dashboard Sidebar">
+      <div class="rb-sidebar-top">
+        <!-- Brand Logo -->
+        <div class="rb-brand">
+          <span class="rb-brand-icon">💧</span>
+          <span>COOL SCHOOLS</span>
+        </div>
+
+        <!-- Account / Campus Switcher Dropdown -->
+        <div class="rb-account-switcher">
+          <select id="rbCampusSelect" class="rb-account-select" aria-label="Select School Campus">
+            <option value="donna_jw_caceres" selected>J.W. Caceres (Donna ISD)</option>
+            <option value="mercedes_hinojosa">R. Hinojosa (Mercedes ISD)</option>
+          </select>
+        </div>
+
+        <!-- Vertical Feature Menu -->
+        <nav aria-label="Ecological Services Navigation">
+          <div class="rb-nav-list" id="rbNavList">
+            <button type="button" class="rb-nav-item" data-tab="quests">
+              <span class="rb-nav-item-left">
+                <span class="rb-nav-icon">🔔</span>
+                <span>Care Quests</span>
+              </span>
+              <span class="rb-badge-red" id="rbQuestBadgeCount">5</span>
+            </button>
+
+            <button type="button" class="rb-nav-item" data-tab="map">
+              <span class="rb-nav-item-left">
+                <span class="rb-nav-icon">🗺️</span>
+                <span>Map View</span>
+              </span>
+            </button>
+
+            <button type="button" class="rb-nav-item active" data-tab="rainwater">
+              <span class="rb-nav-item-left">
+                <span class="rb-nav-icon">🌧️</span>
+                <span>Rainwater &amp; Floods</span>
+              </span>
+            </button>
+
+            <button type="button" class="rb-nav-item" data-tab="heat">
+              <span class="rb-nav-item-left">
+                <span class="rb-nav-icon">🌡️</span>
+                <span>Playground Heat</span>
+              </span>
+            </button>
+
+            <button type="button" class="rb-nav-item" data-tab="canopy">
+              <span class="rb-nav-item-left">
+                <span class="rb-nav-icon">🌳</span>
+                <span>Tree Shade</span>
+              </span>
+            </button>
+
+            <button type="button" class="rb-nav-item" data-tab="air">
+              <span class="rb-nav-item-left">
+                <span class="rb-nav-icon">🫁</span>
+                <span>Clean Air &amp; CO₂</span>
+              </span>
+            </button>
+
+            <button type="button" class="rb-nav-item" data-tab="energy">
+              <span class="rb-nav-item-left">
+                <span class="rb-nav-icon">⚡</span>
+                <span>A/C Savings</span>
+              </span>
+            </button>
+
+            <button type="button" class="rb-nav-item" data-tab="soil">
+              <span class="rb-nav-item-left">
+                <span class="rb-nav-icon">🌱</span>
+                <span>Soil Moisture</span>
+              </span>
+            </button>
+
+            <button type="button" class="rb-nav-item" data-tab="wildlife">
+              <span class="rb-nav-item-left">
+                <span class="rb-nav-icon">🦋</span>
+                <span>Birds &amp; Wildlife</span>
+              </span>
+            </button>
+
+            <button type="button" class="rb-nav-item" data-tab="trees">
+              <span class="rb-nav-item-left">
+                <span class="rb-nav-icon">📓</span>
+                <span>Tree Roster</span>
+              </span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Bottom Pinned Utilities -->
+      <div class="rb-sidebar-bottom">
+        <button type="button" class="rb-nav-item" id="rbOpenGuideSidebarBtn">
+          <span class="rb-nav-item-left">
+            <span class="rb-nav-icon">❓</span>
+            <span>What Are Eco-Services?</span>
+          </span>
+        </button>
+        <button type="button" class="rb-nav-item" id="rbToggleThemeBtn">
+          <span class="rb-nav-item-left">
+            <span class="rb-nav-icon">🎨</span>
+            <span id="rbThemeLabel">Theme: Ranchbot Blue</span>
+          </span>
+        </button>
+        <a href="index.html" class="rb-nav-item" style="text-decoration: none;">
+          <span class="rb-nav-item-left">
+            <span class="rb-nav-icon">↩️</span>
+            <span>Classic Dashboard</span>
+          </span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="rb-main-area">
+
+      <!-- SLIM SOLID TOP BAR -->
+      <header class="rb-topbar">
+        <div class="rb-topbar-left">
+          <h1 class="rb-topbar-title" id="rbTopTitle">Rainwater &amp; Floods</h1>
+          <div class="rb-topbar-meta">
+            <span id="rbTopClock">🕒 9:50 AM</span>
+            <span id="rbTopCampusName">J.W. Caceres (Donna ISD)</span>
+          </div>
+        </div>
+
+        <!-- Compact 3-Stage Tree Lifecycle Toggle inside Top Bar -->
+        <div class="rb-stage-pills" role="group" aria-label="Tree Growth Stage">
+          <button type="button" class="rb-stage-btn" data-stage="pre">1. Before Planting (2024)</button>
+          <button type="button" class="rb-stage-btn" data-stage="post">2. Newly Planted (Yr 1)</button>
+          <button type="button" class="rb-stage-btn active" data-stage="mature">3. Grown Trees (2040)</button>
+        </div>
+
+        <div class="rb-topbar-right">
+          <button type="button" class="rb-top-btn" id="rbToggleIntroBtn" title="Show/Hide Kid Guide Bubble">💬 Bubble Guide</button>
+          <button type="button" class="rb-top-btn" onclick="window.print()">Print</button>
+          <button type="button" class="rb-top-btn" id="rbRefreshBtn" title="Refresh View">↻</button>
+        </div>
+      </header>
+
+      <!-- SPACIOUS MAIN CANVAS -->
+      <main class="rb-canvas">
+
+        <!-- Single-Line Gamification Intro Bubble Strip -->
+        <div class="rb-intro-bubble-strip" id="rbIntroStrip">
+          <div class="rb-intro-bubble-left">
+            <div class="rb-intro-avatar" id="rbIntroIcon">🧽</div>
+            <div>
+              <strong id="rbIntroHeading" style="color: #0f172a;">Tree Superpower: Thirsty Root Sponge (Ecological Service)</strong>
+              <div id="rbIntroText">
+                Grown tree leaves catch heavy rain like an umbrella, and their roots loosen hard dirt so stormwater soaks in instead of flooding the playground! Click any <strong>ⓘ</strong> icon in the table headers below for a quick explanation.
+              </div>
+            </div>
+          </div>
+          <button type="button" class="rb-intro-close" id="rbCloseIntroStrip" aria-label="Hide Intro Bubble">✕</button>
+        </div>
+
+        <!-- TABLE VIEWPORT (Shown for all data tabs) -->
+        <div class="rb-table-card" id="rbTableContainer">
+          <table class="rb-table" id="rbMainTable">
+            <thead id="rbTableHead">
+              <!-- Injected cleanly by cool_schools_clean.js -->
+            </thead>
+            <tbody id="rbTableBody">
+              <!-- Injected cleanly by cool_schools_clean.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- MAP VIEWPORT (Shown only when "Map View" is selected in sidebar) -->
+        <div class="rb-map-wrapper" id="rbMapContainer" style="display: none;">
+          <div id="rbLeafletMap"></div>
+        </div>
+
+      </main>
+
+      <!-- Bottom-Right Floating Guide Bubble Button (Matches Ranchbot Red Chat Icon) -->
+      <button type="button" class="rb-fab-guide" id="rbFabGuideBtn" title="Open Tree Superpower Bubbles">
+        💬
+      </button>
+
+      <!-- Floating Superpower Guide Popover -->
+      <div class="rb-guide-popover" id="rbGuidePopover" role="dialog" aria-label="What Are Ecological Services">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <span style="font-size: 11px; font-weight: 800; color: #1565c0; text-transform: uppercase;">🦉 Ranger Rio's Field Guide</span>
+          <button type="button" id="rbClosePopoverBtn" style="background:none; border:none; cursor:pointer; font-size:15px; color:#64748b;">✕</button>
+        </div>
+        <h4 id="rbPopoverTitle">What Are Ecological Services?</h4>
+        <p id="rbPopoverDesc">
+          Scientists call the free jobs trees do for our school <strong>Ecological Services</strong>. Tap any superpower below to jump straight to its clean table:
+        </p>
+        <div class="rb-superpower-mini-grid">
+          <button type="button" class="rb-sp-mini-btn" data-jump-tab="rainwater">🧽 1. Flood Sponge<br><span style="font-weight:400; font-size:11px; color:#64748b;">Bathtubs of rain soaked up</span></button>
+          <button type="button" class="rb-sp-mini-btn" data-jump-tab="heat">☂️ 2. Heat Shield<br><span style="font-weight:400; font-size:11px; color:#64748b;">Cools 126°F blacktop</span></button>
+          <button type="button" class="rb-sp-mini-btn" data-jump-tab="air">🫁 3. Air Filter<br><span style="font-weight:400; font-size:11px; color:#64748b;">Traps dust &amp; CO₂ balloons</span></button>
+          <button type="button" class="rb-sp-mini-btn" data-jump-tab="energy">⚡ 4. Power Saver<br><span style="font-weight:400; font-size:11px; color:#64748b;">Saves classroom A/C bills</span></button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="config.js"></script>
+  <script src="campuses.js"></script>
+  <script src="data/mock_trees_data.js"></script>
+  <script src="itree_engine.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="cool_schools_clean.js"></script>
+  <script src="sw-register.js"></script>
+    <script src="site_feedback.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,206 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Project: TTFS x UTRGV Project Cool Schools
+// Module: Shared Page Feedback & Improvement Comment Board
+// Governance: COPPA / FERPA Zero-PII Architecture (TFS Grant #25065)
+//
+// Collection: page_feedback
+// Document ID: {commentId} (1..128 chars, auto-generated Firestore ID)
+// Fields (strict 10-field schema enforced via hasOnly + hasAll):
+//   - pagePath: string (required, 1..120 chars, Zero-PII, immutable) - page route/path
+//   - pageTitle: string (required, 1..160 chars, Zero-PII, immutable) - human-readable page title
+//   - scope: string (required, enum ['this_page', 'site_wide'], immutable) - note visibility scope
+//   - category: string (required, enum ['improvement', 'content_addition', 'bug_fix', 'question', 'praise_note'], immutable) - feedback type
+//   - authorRole: string (required, enum ['TTFS Team', 'Donna ISD Educator', 'Mercedes ISD Educator', 'District Administrator', 'UTRGV Research Team', 'Community / Family Member'], immutable) - contributor role label
+//   - authorTeamTag: string (required, 0..50 chars, Zero-PII, immutable) - optional campus or team tag ('' allowed)
+//   - message: string (required, 3..1200 chars, Zero-PII, immutable) - improvement note text
+//   - status: string (required, enum ['open', 'resolved']) - must be 'open' on create; mutable only by verified moderators
+//   - createdAt: timestamp (required, equals request.time on create, immutable) - server timestamp
+//   - posterUid: string (required, 0..64 chars, immutable) - equals request.auth.uid if signed in, else ''
+//
+// All other collections and subcollections: Default Deny (allow read, write: if false;)
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check whether the request is signed in via Firebase Authentication
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check whether the authenticated user matches a specific UID
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check whether the authenticated user is the original poster of an existing comment
+    function isDocOwner() {
+      return isAuthenticated()
+        && resource.data.posterUid is string
+        && resource.data.posterUid != ''
+        && request.auth.uid == resource.data.posterUid;
+    }
+
+    // Enforce posterUid integrity on create (prevents UID spoofing and anonymous framing)
+    function uidUnchanged() {
+      return request.resource.data.posterUid is string
+        && request.resource.data.posterUid.size() <= 64
+        && (
+          (request.auth != null && request.resource.data.posterUid == request.auth.uid) ||
+          (request.auth == null && request.resource.data.posterUid == '')
+        );
+    }
+
+    // Enforce posterUid immutability on update
+    function uidNotModified() {
+      return request.resource.data.posterUid == resource.data.posterUid;
+    }
+
+    // Verify all required keys exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Verify no extraneous keys exist
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate string type and length bounds
+    function validStringLength(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // Verify immutable fields are untouched during an update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Helper for single-line normalized Zero-PII check (prevents multiline newline bypass in RE2)
+    function hasNoPiiNormalized(s) {
+      return !s.matches('.*[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}.*')
+        && !s.matches('.*[0-9]{3}-[0-9]{2}-[0-9]{4}.*')
+        && !s.matches('.*[0-9]{3}[-.\\s][0-9]{3}[-.\\s][0-9]{4}.*')
+        && !s.lower().matches('.*student[_\\s]?id.*');
+    }
+
+    // COPPA / FERPA Zero-PII validator rejecting emails, SSNs, 10-digit phone numbers, and student IDs
+    function hasNoPii(text) {
+      return text is string
+        && !text.matches('.*[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}.*')
+        && !text.matches('.*[0-9]{3}-[0-9]{2}-[0-9]{4}.*')
+        && !text.matches('.*[0-9]{3}[-.\\s][0-9]{3}[-.\\s][0-9]{4}.*')
+        && !text.lower().matches('.*student[_\\s]?id.*')
+        && hasNoPiiNormalized(text.replace('[\\r\\n]+', ' '));
+    }
+
+    // RBAC check for verified UTRGV / Texas Trees Foundation moderators or custom-claim admins
+    function isProjectModerator() {
+      return request.auth != null && (
+        request.auth.token.get('admin', false) == true ||
+        (
+          request.auth.token.get('email_verified', false) == true &&
+          request.auth.token.get('email', '') is string &&
+          (
+            request.auth.token.get('email', '').lower().matches('.*@utrgv\\.edu$') ||
+            request.auth.token.get('email', '').lower().matches('.*@texastrees\\.org$')
+          )
+        )
+      );
+    }
+
+    // ===============================================================
+    // Domain Validator (invoked on BOTH create and update)
+    // ===============================================================
+
+    function isValidPageFeedback(data) {
+      let allowedFields = [
+        'pagePath',
+        'pageTitle',
+        'scope',
+        'category',
+        'authorRole',
+        'authorTeamTag',
+        'message',
+        'status',
+        'createdAt',
+        'posterUid'
+      ];
+      return data.keys().hasOnly(allowedFields)
+        && data.keys().hasAll(allowedFields)
+        && validStringLength(data.pagePath, 1, 120)
+        && data.pagePath.trim().size() >= 1
+        && hasNoPii(data.pagePath)
+        && validStringLength(data.pageTitle, 1, 160)
+        && data.pageTitle.trim().size() >= 1
+        && hasNoPii(data.pageTitle)
+        && data.scope is string
+        && data.scope in ['this_page', 'site_wide']
+        && data.category is string
+        && data.category in ['improvement', 'content_addition', 'bug_fix', 'question', 'praise_note']
+        && data.authorRole is string
+        && data.authorRole in [
+          'TTFS Team',
+          'Donna ISD Educator',
+          'Mercedes ISD Educator',
+          'District Administrator',
+          'UTRGV Research Team',
+          'Community / Family Member'
+        ]
+        && validStringLength(data.authorTeamTag, 0, 50)
+        && hasNoPii(data.authorTeamTag)
+        && validStringLength(data.message, 3, 1200)
+        && data.message.trim().size() >= 1
+        && hasNoPii(data.message)
+        && data.status is string
+        && data.status in ['open', 'resolved']
+        && data.createdAt is timestamp
+        && validStringLength(data.posterUid, 0, 64);
+    }
+
+    // ===============================================================
+    // Collection Rules: /page_feedback/{commentId}
+    // ===============================================================
+
+    match /page_feedback/{commentId} {
+      // Zero-login read access across all 33 dashboard, curriculum lab, and campus pages
+      allow read: if true;
+
+      // Public validated create (supports both unauthenticated visitors and signed-in contributors)
+      allow create: if commentId.size() >= 1
+        && commentId.size() <= 128
+        && isValidPageFeedback(request.resource.data)
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time
+        && uidUnchanged();
+
+      // Moderator-only status toggle ('open' <-> 'resolved'); all other fields strictly locked
+      allow update: if isProjectModerator()
+        && isValidPageFeedback(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['open', 'resolved']
+        && uidNotModified()
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      // Moderator cleanup or self-delete by the original authenticated poster
+      allow delete: if isProjectModerator() || isDocOwner();
+    }
+
+    // ===============================================================
+    // Default Deny (locks down all other collections and subcollections)
+    // ===============================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
