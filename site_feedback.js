@@ -266,7 +266,7 @@
       if (!syncPill) return;
       if (onlineState) {
         syncPill.className = 'cs-fb-sync-pill';
-        syncPill.textContent = label || '🟢 Live Shared Board (Dallas Cloud)';
+        syncPill.textContent = label || '🟢 Live Shared Board';
       } else {
         syncPill.className = 'cs-fb-sync-pill offline';
         syncPill.textContent = label || '🟠 Offline Queue Mode (Auto-Syncs Online)';
@@ -482,7 +482,7 @@
         q,
         function (snapshot) {
           isCloudConnected = true;
-          updateSyncPill(true, '🟢 Live Shared Board (Dallas Cloud)');
+          updateSyncPill(true, '🟢 Live Shared Board');
           var docs = [];
           snapshot.forEach(function (docSnap) {
             var d = docSnap.data() || {};
