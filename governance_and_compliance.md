@@ -296,3 +296,15 @@ This document tracks all privacy, compliance, and governance audits to ensure st
 ##### 2. Hardened COPPA/FERPA Zero-PII Security Rules (`firestore.rules`)
 *   **Server-Enforced Zero-PII & Schema Validation (Global Rule 1)**: Authored via `firestore-rules-author` with root default-deny (`allow read, write: if false;`) on all other paths and strict 10-field `hasOnly` + `hasAll` validation on `/page_feedback/{commentId}`. Both client pre-checks and server CEL regexes (`hasNoPii` with multiline normalization) block email addresses, SSNs, 10-digit phone numbers, and `student_id` strings, requiring role-based group labels (`TTFS Team`, `Donna ISD Educator`, `Mercedes ISD Educator`, `District Administrator`, `UTRGV Research Team`, `Community / Family Member`).
 *   **RBAC Status Moderation & Self-Cleanup**: Enforces `createdAt == request.time` and `uidUnchanged()` on creation; restricts status updates (`open` / `resolved`) to verified `@utrgv.edu` or `@texastrees.org` moderators (`isProjectModerator()`); and permits note deletion only by verified moderators or the original authenticated session poster (`isDocOwner()`).
+
+
+---
+
+#### [2026-12-01] Standalone Subproject: Donna & Mercedes Neighborhood Development Age × Tree Ordinances × Canopy GIS Study
+*   **Auditor**: Multi-Agent Research & GIS Swarm (`Municipal Ordinance & Land-Use Researcher`, `Geospatial Data Scientist & Grid Modeler`, `Civic Traffic & Open-Data Strategist`, `privacy-compliance-auditor`, `cto-handoff-architect`) + Human Oversight
+*   **Scope**: `donna_mercedes_canopy_age_gis.html`, `donna_mercedes_canopy_age_gis.css`, `donna_mercedes_canopy_age_gis.js`, `subprojects/donna_mercedes_canopy_age_gis/` (`data/*`, `docs/*`, `figures/*`, `paper/*`, `briefing/*`, `scripts/build_canopy_age_gis.py`), `sw.js`
+*   **Status**: **APPROVED — 100% ZERO-PII AGGREGATE GEOSPATIAL STUDY & STATIC HANDOFF-READY**
+
+##### 1. Empirical Public Data Provenance & Zero-PII Aggregation (Global Rule 1)
+*   **Zero Individual / Parcel PII**: All spatial polygons and tabular records are aggregated strictly at the **U.S. Census Block Group (`n = 64`)** and **`300m × 300m` (`9-hectare`) residential grid (`n = 621`)** levels derived from public U.S. Census ACS 5-Year (`B25035`, `B25034`, `B25001`, `B19013`), TIGERweb geometries, USGS MRLC NLCD (`2001–2021`), and USGS 4-band NAIP (`RGB + NIR`) orthoimagery. Zero homeowner names, street addresses, student records, or non-approved emails exist anywhere in the datasets or codebase.
+*   **Standalone Modular Packaging (Global Rule 2)**: Packaged as a self-contained static web GIS application (`donna_mercedes_canopy_age_gis.html`) backed by synchronous `window.DONNA_MERCEDES_CANOPY_AGE` (`subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_canopy_age_data.js`) and cached in `sw.js` so it operates without cluttering the K–12 student navigation bar and transfers cleanly to standard static hosting.

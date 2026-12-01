@@ -1,0 +1,246 @@
+{
+  "metadata": {
+    "studyTitle": "Donna & Mercedes Residential Canopy-Age & Municipal Ordinance Geospatial Study",
+    "region": "Mid-Valley, Hidalgo County, Lower Rio Grande Valley, Texas",
+    "focalMunicipalities": [
+      "City of Donna, TX",
+      "City of Mercedes, TX"
+    ],
+    "statutoryCurrency": "2026-12-01",
+    "complianceNote": "Zero-PII verified institutional legal-policy dataset prepared for TTFS x UTRGV Project Cool Schools."
+  },
+  "jurisdictions": [
+    {
+      "id": "donna",
+      "jurisdiction": "City of Donna",
+      "incorporationAndFounding": "Townsite platted 1904 along St. Louis, Brownsville & Mexico Railway (La Blanca Grant); named Donna 1907; formally incorporated April 13, 1911.",
+      "codePublisherAndSource": "Self-hosted municipal ordinances and PDF compilations via City of Donna Planning & Zoning Department and City Secretary (https://cityofdonna.org); not codified on Municode or Franklin Legal third-party Unified Development Code (UDC) platforms.",
+      "primaryOrdinanceCitations": [
+        "City of Donna Comprehensive Zoning Ordinance (compiled from Ord. Nos. 294, 435, 564, 566, 649, 727, 732, 736, 742, and 757; Districts R-1 Single-Family, R-2 Multi-Family, B-1/B-2 Business, M-H)",
+        "City of Donna Subdivision Platting Regulations & Application Checklist (City Limits & ETJ)",
+        "Ordinance No. 2015-01 (International Building Code) & Ordinance No. 2015-05 (International Residential Code)",
+        "Public Nuisance Ordinance No. 2025-26 (Weeds, Brush & Uncontrolled Vegetation Abatement)"
+      ],
+      "singleFamilyLotTreeRequirement": "None mandated by municipal code. District R-1 (Single-Family Residential) regulates lot dimensions, setbacks, and building height/coverage, with zero mandatory minimum shade-tree count per residential lot. Any front-yard sapling planting in new subdivisions relies entirely on voluntary builder curb-appeal packages or private HOA covenants (e.g., The Agaves at 493, White Hill Estates).",
+      "singleFamilyMinTreesPerLot": 0,
+      "commercialAndParkwayRequirement": "Evaluated primarily on an ad hoc site-plan and Conditional Use Permit (CUP) basis by the Planning & Zoning Commission and City Council, focusing on perimeter screening fences/walls and basic front/side setback landscaping rather than a rigid citywide canopy-percentage or parking-island shade-tree formula.",
+      "treePreservationAndMitigationRule": "No municipal protected-tree removal permit or caliper-inch mitigation schedule applies to private R-1 residential lots or pre-platting agricultural/thornscrub clearing; constrained statewide by Tex. Loc. Gov't Code § 212.905 (2017).",
+      "soilAndIrrigationStandard": "No municipal post-grading soil decompaction, minimum uncompacted rooting-volume standard, or mandatory residential tree-bubbler irrigation requirement. Engineering standards prioritize ≥95% Proctor soil compaction under slab-on-grade pads and streets; irrigation installations, when voluntarily added, follow state baseline TCEQ rules (30 TAC Ch. 344).",
+      "enforcementStage": "Subdivision plat recording and Building Permit / Certificate of Occupancy (C.O.) for structural/setback compliance only; zero post-occupancy tree survival inspection. Post-occupancy code enforcement is punitive/abatement-only under Ord. No. 2025-26 (weedy lots and brush clearance).",
+      "postOccupancySurvivalInspection": false,
+      "keyHistoricalGapPeriods": [
+        "1911–1989: Pre-UDC townsite and post-WWII growth relied on flood-irrigated remnant orchard/yard trees with zero municipal tree-planting mandates, while unincorporated perimeter tracts (Scissors, South Donna, Muniz) subdivided with neither utility nor streetscape rules.",
+        "1990–2014: Annexations and production subdivisions along Business 83, Victoria Rd, and Hutto Rd converted citrus groves and row-crop farmland into R-1 lots without mandatory street-tree ordinances.",
+        "2015–2026: Rapid corridor expansion north along FM 493 (D. Salinas Blvd) and I-2 relies on private HOA deed restrictions rather than municipal forestry standards, leaving non-HOA production tracts and newly built civic/school fringes at <2% to 8% initial canopy."
+      ]
+    },
+    {
+      "id": "mercedes",
+      "jurisdiction": "City of Mercedes",
+      "incorporationAndFounding": "Founded September 15, 1907 by the American Rio Grande Land and Irrigation Company on the Llano Grande Spanish Land Grant (1790); incorporated March 8, 1909 as 'The Queen City of the Rio Grande Valley'.",
+      "codePublisherAndSource": "Franklin Legal Publishing codification & City of Mercedes Planning and Development Department manuals/ordinances (https://cityofmercedes.com).",
+      "primaryOrdinanceCitations": [
+        "City of Mercedes Ordinance No. 99-24 (Landscaping Ordinance governing street yards, off-street parking, and commercial/multifamily site improvements)",
+        "City of Mercedes Zoning Ordinance (16 Zoning Districts including 'A', 'A-1', 'A-2' Single-Family Residence, 'N' Newly Annexed, 'B'/'B-1' Two-Family, 'C'/'C-1' Apartments, 'RMH', and 'L' Local Retail)",
+        "City of Mercedes Subdivision Ordinance & Standard Design Manual",
+        "Code of Ordinances Sec. 8.06 (Weeds/Uncultivated Vegetation >12 inches Nuisance) & Sec. 13.11 (Illegal Brush/Tree Trimming Dumping)"
+      ],
+      "singleFamilyLotTreeRequirement": "Exempt from structured commercial landscape plans. Under Ordinance No. 99-24 and Zoning Districts A, A-1, A-2, and N (Newly Annexed), traditional single-family residential lots are exempt from formal landscape plan submittals and commercial point/area minimums (two-family District B/B-1 lots receive partial relaxation to schematic layouts). Single-family yard trees depend on private builder/HOA specs rather than municipal code.",
+      "singleFamilyMinTreesPerLot": 0,
+      "commercialAndParkwayRequirement": "Strictly regulated under Ordinance No. 99-24 for commercial, multifamily, and off-street parking developments: mandates landscaped street yards and parking buffers; credit trees must be ≥6 feet tall immediately at planting (or ≥6 ft clear trunk to frond base for palms), have >15 feet mature Lower RGV crown spread with ≥6 feet clear trunk wood, and be planted ≥12 feet away from public roadways/public works to prevent root damage.",
+      "treePreservationAndMitigationRule": "Ordinance No. 99-24 provides landscape area/tree credits for preserving healthy established mature trees within commercial/multifamily street yards, and required commercial trees cannot be removed without replacement. However, private single-family residential homesteads have no tree removal permit requirement, and municipal mitigation fees are capped statewide by Tex. Loc. Gov't Code § 212.905.",
+      "soilAndIrrigationStandard": "Commercial/multifamily landscape plans under Ord. No. 99-24 require permanent irrigation and maintenance sign-off (aligned with TCEQ 30 TAC Ch. 344). Single-family District A production pads have zero municipal soil decompaction, organic amendment, or dedicated tree-irrigation mandates.",
+      "enforcementStage": "Pre-construction Landscape Plan review and final site inspection prior to Certificate of Occupancy (C.O.) for commercial and multifamily projects ONLY; none for District A single-family tree survival. Post-C.O. residential enforcement focuses on Sec. 8.06 (>12-inch grass/weed nuisance).",
+      "postOccupancySurvivalInspection": false,
+      "keyHistoricalGapPeriods": [
+        "1907–1970: Corporate townsite engineering by American Rio Grande Land & Irrigation Co. created lush palm- and shade-tree-lined civic boulevards (Texas Ave, Original Townsite, historic school cores reaching 15%–37% canopy), masking the absence of private-lot tree mandates.",
+        "1971–1998: Pre-Ord. 99-24 commercial and residential outward expansion toward Expressway 83 and unincorporated Relampago / Heidelberg / Capisallo fringes occurred without codified landscape rules.",
+        "1999–2026: Adoption of Ordinance No. 99-24 improved commercial/outlet-corridor greening along I-2, but exempted District A single-family subdivisions (e.g., FM 491, Mile 1 E, N. Baseline Rd corridors) and had zero jurisdiction over unannexed ETJ tracts."
+      ]
+    },
+    {
+      "id": "hidalgo_county_etj_colonias",
+      "jurisdiction": "Unincorporated Hidalgo County (ETJ & Colonias)",
+      "incorporationAndFounding": "Unincorporated rural tracts within original Llano Grande (1790), San Juan de Carricitos (1790), and La Blanca (1834) grants surrounding Donna and Mercedes (including Scissors, South Donna, Muniz, Heidelberg, Capisallo Heights, and Indian Hills).",
+      "codePublisherAndSource": "Hidalgo County Planning Department — Hidalgo County Subdivision Rules and Regulations; Texas Local Government Code Ch. 232 & Texas Administrative Code 31 TAC Ch. 364 (https://hidalgocounty.us).",
+      "primaryOrdinanceCitations": [
+        "Texas Local Government Code Ch. 232, Subchapter A & Subchapter B (County Regulation of Subdivisions within 50 miles of International Border)",
+        "31 TAC Chapter 364 — Texas Water Development Board (TWDB) Model Subdivision Rules (MSRs, mandated via 1989 SB 2 / Economically Distressed Areas Program [EDAP] and 1995 HB 1001)",
+        "Texas Local Government Code Ch. 242 (Single-Entity Municipal/County ETJ Plat Review)",
+        "Texas Local Government Code Ch. 43 (HB 347, 2019 ending unilateral municipal annexation) & Ch. 42 Subchapters D–E (SB 2038, 2023 allowing landowner petition release from municipal ETJs)"
+      ],
+      "singleFamilyLotTreeRequirement": "Zero statutory authority. Under the Texas Constitution and Dillon's Rule principles governing counties, Hidalgo County lacks general municipal zoning, aesthetic, or residential lot-landscaping powers. Zero street trees or yard trees are required at platting or home construction.",
+      "singleFamilyMinTreesPerLot": 0,
+      "commercialAndParkwayRequirement": "None. County subdivision rules strictly regulate right-of-way width, pavement thickness, stormwater detention/drainage ditches, potable water lines, and wastewater/OSSF setbacks—with zero commercial or parkway tree requirements.",
+      "treePreservationAndMitigationRule": "None. Agricultural land and native Tamaulipan thornscrub in unincorporated Hidalgo County may be clear-cut prior to platting without county tree permits or mitigation fees.",
+      "soilAndIrrigationStandard": "None for vegetation. Post-1989 Model Subdivision Rules ('build-it-or-bond-it') strictly govern potable domestic water and sanitary sewer hookups, while drainage rules prioritize rapid runoff conveyance into caliche/clay roadside bar ditches or detention basins rather than vegetated bioswales.",
+      "enforcementStage": "Plat recording and utility-connection gate (Tex. Loc. Gov't Code § 232.029 prohibits electric/water hookups to unplatted/non-MSR lots), with zero building-permit landscape review or C.O. tree inspection.",
+      "postOccupancySurvivalInspection": false,
+      "keyHistoricalGapPeriods": [
+        "1950–1989 (Pre-EDAP Colonia Era): Unregulated contract-for-deed rural subdivisions (Scissors, South Donna, Muniz, Heidelberg) lacked potable water, sewer, paved streets, and drainage; paradoxically, incremental self-built homesteading and ungraded native soils allowed volunteer mesquite, hackberry, ebony, and fruit trees to mature over 35–60 years.",
+        "1989–2018 (MSR Infrastructure Era): 1989 EDAP / Model Subdivision Rules eradicated new unserviced colonias by mandating paved streets, storm drainage, water, and sewer, but standardized mass-graded rural subdivisions with zero street-tree ordinances.",
+        "2019–2026 (Post-HB 347 & SB 2038 Era): Elimination of involuntary annexation (2019) and mandatory landowner ETJ opt-out petitions (2023) permanently insulate fringe rural-suburban developers from municipal landscaping ordinances."
+      ]
+    },
+    {
+      "id": "mid_valley_benchmark",
+      "jurisdiction": "Mid-Valley Benchmark (Weslaco / McAllen)",
+      "incorporationAndFounding": "Regional Hidalgo County municipal policy comparators: City of Weslaco (founded 1919 on Llano Grande Grant; adjacent Mid-Valley peer), City of McAllen (incorporated 1911; primary Hidalgo County metro), and City of Edinburg (incorporated 1919; county seat).",
+      "codePublisherAndSource": "Municode Library (McAllen Unified Development Code) & Franklin Legal Publishing / City portals (Weslaco Code of Ordinances; Edinburg Unified Development Code & Tree Technical Manual).",
+      "primaryOrdinanceCitations": [
+        "City of McAllen Unified Development Code (UDC) Ch. 4, Art. 4.6 (Landscaping; formerly Code of Ordinances Ch. 110 Vegetation, Sec. 110-51)",
+        "City of Weslaco Code of Ordinances Ch. 26, Art. XI ('Landscaping and Buffering Ordinance'), Sec. 26-349 ('Nonresidential use landscaping'), as amended by Ord. No. 2023-13",
+        "City of Edinburg Unified Development Code (UDC) & Tree Technical Manual Appendix B (Native Permitted Plant List & Protected Tree Removal Permit)"
+      ],
+      "singleFamilyLotTreeRequirement": "Bifurcated regional benchmark: (1) McAllen explicitly mandates ≥1 non-palm shade tree for the first 50 feet of single-family lot frontage plus 1 additional non-palm tree per each additional 25 feet of frontage, planted in the front yard (palms capped at ≤50% of required trees at a 3-palms-to-1-caliper-tree ratio, and prohibited from satisfying the base non-palm requirement). (2) Weslaco (like Donna and Mercedes) focuses Art. XI (Sec. 26-349) on nonresidential sites and commercial-to-residential buffer zones while exempting individual single-family interiors. (3) Edinburg combines subdivision streetscape/parkland rules with an approved South Texas native species palette.",
+      "singleFamilyMinTreesPerLot": 1,
+      "commercialAndParkwayRequirement": "10%–20% minimum living landscape site area on commercial/multifamily lots, mandatory perimeter parking-lot shade trees, and opaque/vegetated buffer yards with shade trees per linear foot along residentially adjacent property lines (Weslaco Sec. 26-349; McAllen UDC Art. 4.6; Edinburg UDC).",
+      "treePreservationAndMitigationRule": "McAllen and Edinburg enforce Protected Tree Removal Permits and native tree caliper incentives on development sites, subject since Dec. 1, 2017 to Tex. Loc. Gov't Code § 212.905 mitigation-fee exemptions (<10-inch DBH residential exemption and ≥50%–100% replanting fee credits).",
+      "soilAndIrrigationStandard": "Commercial/multifamily automatic underground irrigation required (TCEQ 30 TAC Ch. 344 compliant) with drought-tolerant/native species incentives (Edinburg Appendix B: Wild Olive, Texas Persimmon, Tenaza, Retama, Guayacan). Even in McAllen, however, single-family production pads lack post-grading soil decompaction mandates.",
+      "enforcementStage": "McAllen verifies front-yard single-family non-palm tree installation prior to residential Certificate of Occupancy (C.O.), whereas Weslaco enforces C.O. landscape sign-off on nonresidential/multifamily permits only. None conduct 3-year post-C.O. residential tree survival audits.",
+      "postOccupancySurvivalInspection": false,
+      "keyHistoricalGapPeriods": [
+        "McAllen's explicit front-yard non-palm tree rule (1 per 50 ft frontage + 1 per add'l 25 ft) demonstrates that Texas home-rule cities CAN legally require shade trees (and restrict low-shade palms) at residential C.O. without violating § 212.905.",
+        "Weslaco's Ord. No. 2023-13 confirms a persistent Mid-Valley small-to-midsize city policy blind spot: updating commercial/buffer landscaping while leaving single-family production subdivisions unregulated.",
+        "Across all Hidalgo County cities, the absence of post-C.O. survival checks and engineered uncompacted soil volumes causes high 1–5 year sapling mortality on compacted cut-and-fill clay pads."
+      ]
+    }
+  ],
+  "developmentEras": [
+    {
+      "eraId": "pre_1970",
+      "label": "Spanish Land Grants, Irrigation Townsites & Post-WWII Core Neighborhoods",
+      "yearRange": "1904–1969",
+      "ageYearsIn2026": "57–122 years",
+      "historicalContext": "Rooted in Spanish Crown grants (Llano Grande, 1790; Agostadero de San Juan de Carricitos, 1790) and Mexican Tamaulipas grants (La Blanca, 1834), transformed by steam-pumped Rio Grande irrigation canals (1902–1909) and the 1904 St. Louis, Brownsville & Mexico Railway into the platted townsites of Donna (1904/1911) and Mercedes (1907/1909), followed by 1945–1969 post-WWII core residential grids.",
+      "representativeCorridorsAndSubdivisions": {
+        "donna": [
+          "Donna Original Townsite (Main St, Silver Ave, Miller Ave, Business Hwy 83 core)",
+          "Early Lott / Hooks & Alameda Ranch residential additions",
+          "Mid-century school-adjacent grids around Central Donna (near J.W. Caceres / M. Rivas / A.M. Ochoa)"
+        ],
+        "mercedes": [
+          "Mercedes Original Townsite (Texas Ave palm boulevard, Ohio Ave, Illinois Ave, Virginia Ave)",
+          "Early American Rio Grande Land & Irrigation Co. farm-lot additions & Relampago (1908)",
+          "Post-WWII core blocks around Mercedes High School and W.B. Travis Elementary"
+        ]
+      },
+      "typicalLotPractices": "Pier-and-beam or small-footprint early slab homes on uncompacted native alluvial sandy-clay loams (Hidalgo and Raymondville soil series); deep front/back yards; historic lateral canal seepage; homeowner-planted pecan, Texas ebony, anacua, ash, citrus, avocado, and Washingtonia/Sabal palms.",
+      "treeSurvivalDrivers": "Minimal mass-grading soil compaction, high root-accessible soil volume, shallow historic water tables near earthen irrigation laterals, and 55–100+ years of biological growth time.",
+      "ordinanceCoverage": "Zero private-lot tree ordinances, offset in Mercedes by corporate townsite civic boulevard planting ('Queen City' Texas Ave streetscape) and culturally normed shade/orchard yard stewardship.",
+      "observedCanopySignature": "Highest mature canopy in both cities (12%–37%+ in historic civic/residential blocks, exemplified by Mercedes High School at 36.9%, W.B. Travis Elementary at 15.6%, and central Donna Caceres/Rivas cores at 13.8%), though vulnerable to senescence and unreplaced storm/freeze losses."
+    },
+    {
+      "eraId": "1970_1994_mature_30yr",
+      "label": "Late-20th-Century Suburban Grids & Pre-1989 Unincorporated Colonias",
+      "yearRange": "1970–1994",
+      "ageYearsIn2026": "32–56 years",
+      "historicalContext": "Bifurcated era combining 1970s–early 1990s municipal ranch-style subdivisions with rapid pre-1989 unincorporated Hidalgo County contract-for-deed 'colonias' prior to the 1989 Texas Economically Distressed Areas Program (EDAP, SB 2) and TWDB Model Subdivision Rules (31 TAC Ch. 364).",
+      "representativeCorridorsAndSubdivisions": {
+        "donna": [
+          "1970s–1980s residential expansions north/south of Business 83 toward Expressway 83",
+          "Unincorporated colonias: Scissors CDP / South Donna Colonia, Muniz Colonia, and West Donna rural subdivisions"
+        ],
+        "mercedes": [
+          "1970s–1980s residential pockets expanding west/north toward Business 83 & Expressway 83",
+          "Unincorporated colonias: Heidelberg Colonia, Capisallo Heights, and Indian Hills"
+        ]
+      },
+      "typicalLotPractices": "Municipal subdivisions featured modest single-story ranch homes on 6,000–8,000 sq ft lots without mass cut-and-fill pad elevation; colonias featured larger 0.15–0.50 acre ungraded agricultural/brush lots built incrementally by families.",
+      "treeSurvivalDrivers": "30–55 years of growth window on minimally compacted soil profiles allowed homeowner-planted shade/fruit trees and volunteer native mesquite, hackberry, and ebony to reach full canopy closure—especially after post-1989 EDAP water/wastewater retrofits stabilized household water access.",
+      "ordinanceCoverage": "Zero municipal single-family tree requirements in Donna or Mercedes; zero county infrastructure or landscaping rules prior to 1989–1990 Model Subdivision Rules.",
+      "observedCanopySignature": "Moderate-to-high mature canopy (10%–22%), where biological time (>30 years) and intact native soil structure compensated for the complete absence of municipal tree ordinances."
+    },
+    {
+      "eraId": "1995_2009_transition",
+      "label": "Post-NAFTA Production Subdivisions & Commercial-Only Landscape Codes",
+      "yearRange": "1995–2009",
+      "ageYearsIn2026": "17–31 years",
+      "historicalContext": "Post-NAFTA regional population boom, enforcement of Ch. 232 Subchapter B ('build-it-or-bond-it' Model Subdivision Rules, 1995 HB 1001), opening of the Rio Grande Valley Premium Outlets in Mercedes (2006), and adoption of commercial-focused municipal landscape codes such as Mercedes Ordinance No. 99-24 (1999).",
+      "representativeCorridorsAndSubdivisions": {
+        "donna": [
+          "Tierra Del Sol Estates, Victoria Palms / N. & S. Victoria Rd corridors, and Hutto Rd transitional subdivisions",
+          "Post-1995 municipal annexations between Business 83 and Expressway 83"
+        ],
+        "mercedes": [
+          "Expressway 83 / I-2 transitional subdivisions and gated starter-home pockets",
+          "Post-1999 commercial/retail pads under Ord. No. 99-24 contrasted against exempt District A residential tracts"
+        ]
+      },
+      "typicalLotPractices": "Shift from incremental custom building to tract-scale laser-leveled agricultural conversion, curb-and-gutter streets, storm detention basins, larger slab-on-grade footprints (1,400–2,200 sq ft) with 2-car garages, and narrower front/side yards.",
+      "treeSurvivalDrivers": "Increasing heavy-equipment soil compaction reduced deep taproot penetration, while builders frequently substituted low-shade ornamental palms (Washingtonia robusta) or single short-lived fast-growing ash/oak saplings; 17–31 years of growth yields partial canopy only where homeowners actively irrigated.",
+      "ordinanceCoverage": "Mercedes enacted Ord. No. 99-24 (1999) for commercial/multifamily street yards and parking lots but exempted District A single-family lots; Donna R-1 and Hidalgo County MSR plats remained 100% exempt from residential tree mandates.",
+      "observedCanopySignature": "Transitional, patchy canopy (6%–12%), exhibiting a sharp divergence between irrigated homeowner lots and treeless turf-and-concrete streetscapes."
+    },
+    {
+      "eraId": "2010_2019_modern",
+      "label": "Post-Recession Tract Production & State Preemption Shift",
+      "yearRange": "2010–2019",
+      "ageYearsIn2026": "7–16 years",
+      "historicalContext": "Accelerated conversion of irrigated row-crop and citrus acreage along I-2 (designated Interstate 2 in 2013) and FM corridors, coinciding with Donna's adoption of 2015 International Residential/Building Codes (Ord. 2015-01 / 2015-05), Texas HB 7 (2017, § 212.905 restricting tree mitigation fees), and Texas HB 347 (2019, ending unilateral municipal annexation).",
+      "representativeCorridorsAndSubdivisions": {
+        "donna": [
+          "Salinas Blvd (FM 493) and N. Hutto Rd / Mile-road subdivisions north of I-2",
+          "Newer school-shed growth zones surrounding Capt. D. Salinas II STEAM, P.S. Garza, and A.P. Solis"
+        ],
+        "mercedes": [
+          "Hacienda Olivia, Valley Ranch Estates (early phases), and N. FM 491 / Baseline Rd infill tracts",
+          "Growth corridors around Sgt. Manuel Chacon Middle and Sgt. William G. Harrell Elementary"
+        ]
+      },
+      "typicalLotPractices": "Whole-tract topsoil scraping and import of compacted caliche/clay structural fill to elevate slabs above flood-prone deltaic plains (≥95% Proctor compaction); 5,000–6,500 sq ft lots with high impervious roof/driveway ratios (50%–67%); zero street-parkway planting strips.",
+      "treeSurvivalDrivers": "Severe root restriction in compacted clay-caliche subgrades ('teacup effect'), extreme summer urban heat load (35°C–39°C mean/max surface temperatures), drought cycles, and zero post-C.O. replacement of dead builder saplings.",
+      "ordinanceCoverage": "Zero single-family tree mandates in Donna, Mercedes, or Hidalgo County ETJ; 2017 HB 7 (§ 212.905) curtailed municipal tree-mitigation leverage statewide; 2019 HB 347 froze involuntary annexation of fringe subdivisions.",
+      "observedCanopySignature": "Low juvenile/stunted canopy (3%–7%), closely matching Cool Schools fringe measurements (e.g., Sgt. Chacon 3.8%, Sgt. Harrell 4.0%, P.S. Garza 6.5%)."
+    },
+    {
+      "eraId": "2020_present_new_build",
+      "label": "Rapid Corridor New-Build Boom & ETJ Deregulation Era",
+      "yearRange": "2020–2026",
+      "ageYearsIn2026": "0–6 years",
+      "historicalContext": "Post-2020 Mid-Valley housing surge along US-83 / I-2, FM 493 (Donna), and FM 491 / Mile 1 E / Baseline Rd (Mercedes), compounded by Texas SB 2038 (2023, Tex. Loc. Gov't Code Ch. 42 Subch. D–E) allowing rural/ETJ landowners to petition out of municipal ETJ oversight by operation of law.",
+      "representativeCorridorsAndSubdivisions": {
+        "donna": [
+          "The Agaves at 493 (Phase 1 mixed-use/HOA residential on FM 493 north of I-2)",
+          "White Hill Acres / White Hill Estates (FM 493 & Mile 11 1/2 Rd, ~91 residential lots)",
+          "La Blanca 'B' block small-lot variance subdivisions along N. FM 493 (4600 N. FM 493 corridor)"
+        ],
+        "mercedes": [
+          "Summer Breeze Subdivision (fourplex/multifamily & commercial mix off N. Baseline Rd east of RGV Livestock Show)",
+          "Valley Ranch Estates (active phases on Alyssa Dr / Karianna Dr) & Mile 1 E / FM 491 country-estate and tract subdivisions"
+        ]
+      },
+      "typicalLotPractices": "Zero-lot-line or small-lot variances, fourplex investment pads (e.g., Summer Breeze), complete agricultural field leveling with zero remnant hedgerows, wide concrete driveways leaving minimal pervious front yard, and at most 0–1 nursery sapling or ornamental palm on HOA lots.",
+      "treeSurvivalDrivers": "0–6 years biological age, acute transplant shock on bare sun-baked caliche/clay pads, absence of shade nurse-canopy, and reliance on high-turnover rental/fourplex management or unverified homeowner watering.",
+      "ordinanceCoverage": "Donna R-1 and Mercedes District A single-family exemptions remain intact (though fourplexes/commercial fronts in Mercedes trigger Ord. No. 99-24); ETJ subdivisions can exit municipal review entirely under SB 2038 (2023); code enforcement enforces weed cutting (Donna Ord. 2025-26; Mercedes Sec. 8.06) rather than canopy establishment.",
+      "observedCanopySignature": "Near-treeless thermal desert signature (0.5%–3.5% canopy), epitomized by newly developed FM 493 / fringe corridors (e.g., Capt. D. Salinas II STEAM corridor at 1.0% canopy and Mercedes Academic Academy at 3.5%)."
+    }
+  ],
+  "stateStatutoryFramework": [
+    {
+      "statute": "Tex. Loc. Gov't Code Ch. 212 (Subchapter A)",
+      "enactedOrAmended": "Codified 1987; amended continuously (including 2019 HB 3167 'Shot Clock' 30-day plat approval)",
+      "impactOnCanopy": "Grants municipalities subdivision platting authority inside city limits and ETJs for streets, alleys, utilities, and drainage, while 30-day mandatory plat approval clocks discourage discretionary site-design negotiations unless explicitly codified in objective numerical standards."
+    },
+    {
+      "statute": "Tex. Loc. Gov't Code § 212.905 (HB 7, 85th Leg., 1st C.S.)",
+      "enactedOrAmended": "Effective December 1, 2017",
+      "impactOnCanopy": "Prohibits municipal tree mitigation fees for removing trees <10 inches DBH (at 4.5 ft) on existing 1- or 2-family residences, bars fees for diseased/dead/hazardous trees, and mandates tree-planting fee credits (≥2-inch caliper replacement trees must offset 100% of fees on owner-occupied homes, ≥50% on residential developments, and ≥40% on commercial projects). Severely weakens protection of slow-growing, multi-stem native RGV thornscrub trees (<10 in. individual stems)."
+    },
+    {
+      "statute": "Tex. Loc. Gov't Code Ch. 232 (Subchapters A & B) & 31 TAC Ch. 364",
+      "enactedOrAmended": "1989 SB 2 (EDAP / Model Subdivision Rules); expanded 1995 HB 1001",
+      "impactOnCanopy": "Empowers border counties (within 50 miles of Mexico, including Hidalgo County) to enforce 'build-it-or-bond-it' water, sewer, paved road, and drainage infrastructure to prevent colonias, and bans utility hookups to unplatted lots (§ 232.029)—yet confers zero county zoning or residential tree-planting authority."
+    },
+    {
+      "statute": "Tex. Loc. Gov't Code Ch. 43 (HB 347, 86th Leg.)",
+      "enactedOrAmended": "Effective May 24, 2019",
+      "impactOnCanopy": "Eliminated unilateral (involuntary) municipal annexation statewide; Donna and Mercedes can no longer annex developing fringe subdivisions without landowner petition or resident election, locking county-platted treeless subdivisions outside municipal zoning."
+    },
+    {
+      "statute": "Tex. Loc. Gov't Code Ch. 42, Subchapters D & E (SB 2038, 88th Leg.)",
+      "enactedOrAmended": "Effective September 1, 2023",
+      "impactOnCanopy": "Allows landowners in a municipality's Extraterritorial Jurisdiction (ETJ) to unilaterally petition for mandatory release from the ETJ (automatic by operation of law after 45 days), enabling corridor developers to opt out of municipal subdivision/parkland standards and plat solely under tree-exempt Hidalgo County rules."
+    }
+  ]
+}

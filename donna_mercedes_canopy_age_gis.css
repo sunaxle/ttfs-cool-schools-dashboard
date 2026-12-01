@@ -1,0 +1,681 @@
+/* ==========================================================================
+   Donna & Mercedes Neighborhood Age × Tree Canopy & Ordinance GIS Explorer
+   Standalone Research & Civic GIS Application (donna_mercedes_canopy_age_gis.css)
+   Human-Analog Split-Screen Workbench • WCAG AA • 8.5" x 11" @media print
+   ========================================================================== */
+
+:root {
+  --dm-forest: #1B4D3E;
+  --dm-forest-deep: #103127;
+  --dm-orange: #F05023;
+  --dm-navy: #0C2340;
+  --dm-saffron: #ECA100;
+  --dm-charcoal: #1E293B;
+  --dm-paper: #FBFBF9;
+  --dm-paper-warm: #F5F4EE;
+  --dm-border: #CBD5E1;
+  --dm-border-strong: #94A3B8;
+
+  /* Bivariate Typology Colors (CVD-Safe) */
+  --typ-haven: #15803D;        /* 30+ yr Mature Canopy Haven */
+  --typ-gap: #DC2626;          /* Chronic Canopy Gap (20+ yr, <8% canopy) */
+  --typ-young-lag: #F59E0B;    /* Young Subdivision Sapling Lag (<12 yr, <8% canopy) */
+  --typ-early-green: #0284C7;  /* Early Greening Outlier (<20 yr, >=12% canopy) */
+  --typ-transitional: #64748B; /* Moderate Transitional */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.dm-gis-body {
+  margin: 0;
+  padding: 0;
+  background: var(--dm-paper-warm);
+  color: var(--dm-charcoal);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+/* Top Standalone Project Header */
+.dm-header {
+  background: linear-gradient(135deg, var(--dm-navy) 0%, var(--dm-forest) 100%);
+  color: #FFFFFF;
+  padding: 14px 24px;
+  border-bottom: 4px solid var(--dm-orange);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.dm-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dm-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #FDE68A;
+}
+
+.dm-header h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.dm-subtitle {
+  font-size: 12.5px;
+  color: #E2E8F0;
+}
+
+.dm-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  transition: all 0.15s ease;
+}
+
+.dm-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.dm-btn.primary {
+  background: var(--dm-orange);
+  border-color: var(--dm-orange);
+  color: #FFFFFF;
+}
+
+.dm-btn.primary:hover {
+  background: #D84315;
+}
+
+/* ==========================================================================
+   HUMAN-ANALOG 54 / 46 SPLIT-SCREEN GIS WORKBENCH
+   Left Pane: Sticky Interactive Multi-Layer GIS Viewport + Legend + Inspector
+   Right Pane: Scrollable Discoveries, Trajectory Chart, Ordinance Matrix, Paper & Data
+   ========================================================================== */
+
+.dm-workbench {
+  display: grid;
+  grid-template-columns: minmax(420px, 53%) minmax(400px, 47%);
+  gap: 0;
+  min-height: calc(100vh - 82px);
+  align-items: start;
+}
+
+.dm-map-rail {
+  position: sticky;
+  top: 0;
+  height: calc(100vh - 82px);
+  display: flex;
+  flex-direction: column;
+  background: #E2E8F0;
+  border-right: 3px solid var(--dm-forest);
+}
+
+/* Map Top Controls Bar */
+.dm-map-toolbar {
+  background: #FFFFFF;
+  padding: 10px 14px;
+  border-bottom: 1.5px solid var(--dm-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 500;
+}
+
+.dm-toolbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dm-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.dm-layer-btn,
+.dm-city-btn {
+  background: #F1F5F9;
+  color: #334155;
+  border: 1.5px solid var(--dm-border);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dm-layer-btn:hover,
+.dm-city-btn:hover {
+  border-color: var(--dm-forest);
+  color: var(--dm-forest);
+}
+
+.dm-layer-btn.active {
+  background: var(--dm-forest);
+  border-color: var(--dm-forest);
+  color: #FFFFFF;
+}
+
+.dm-city-btn.active {
+  background: var(--dm-navy);
+  border-color: var(--dm-navy);
+  color: #FFFFFF;
+}
+
+.dm-toggle-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Leaflet Map Container */
+.dm-map-stage {
+  flex: 1 1 auto;
+  position: relative;
+  min-height: 360px;
+}
+
+#dmLeafletMap {
+  width: 100%;
+  height: 100%;
+}
+
+/* Floating Legend inside Map Stage */
+.dm-map-legend {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 600;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid var(--dm-border-strong);
+  border-radius: 10px;
+  padding: 10px 12px;
+  max-width: 280px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+  font-size: 11.5px;
+}
+
+.dm-map-legend h4 {
+  margin: 0 0 6px 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--dm-navy);
+}
+
+.dm-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+  color: #1E293B;
+  font-weight: 600;
+}
+
+.dm-swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+/* Bottom Selected Cell / Block Group Live Inspector Strip */
+.dm-inspector-strip {
+  background: var(--dm-paper);
+  border-top: 2px solid var(--dm-border-strong);
+  padding: 11px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  z-index: 500;
+}
+
+.dm-insp-main {
+  flex: 1 1 260px;
+}
+
+.dm-insp-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--dm-navy);
+  margin: 0 0 2px 0;
+}
+
+.dm-insp-sub {
+  font-size: 11.5px;
+  color: #475569;
+  margin: 0;
+}
+
+.dm-insp-metrics {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dm-insp-kpi {
+  background: #FFFFFF;
+  border: 1.5px solid var(--dm-border);
+  border-radius: 7px;
+  padding: 4px 9px;
+  text-align: center;
+}
+
+.dm-insp-kpi span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+}
+
+.dm-insp-kpi strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--dm-forest);
+}
+
+/* ==========================================================================
+   RIGHT ANALYTICAL DOSSIER PANE
+   ========================================================================== */
+
+.dm-dossier-pane {
+  padding: 20px 22px 44px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Section Navigation Tabs */
+.dm-dossier-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: #FFFFFF;
+  padding: 8px;
+  border-radius: 11px;
+  border: 1.5px solid var(--dm-border);
+  position: sticky;
+  top: 10px;
+  z-index: 400;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+}
+
+.dm-tab-btn {
+  flex: 1 1 auto;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #475569;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.dm-tab-btn:hover {
+  color: var(--dm-forest);
+  background: #F8FAFC;
+}
+
+.dm-tab-btn.active {
+  background: var(--dm-forest);
+  color: #FFFFFF;
+}
+
+.dm-tab-panel {
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dm-tab-panel.active {
+  display: flex;
+}
+
+/* Analytical Cards */
+.dm-card {
+  background: #FFFFFF;
+  border: 2px solid var(--dm-border);
+  border-radius: 13px;
+  padding: 18px 20px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.dm-card-eyebrow {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #DCFCE7;
+  color: #14532D;
+  margin-bottom: 6px;
+}
+
+.dm-card h2 {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--dm-navy);
+}
+
+.dm-card h3 {
+  margin: 14px 0 6px 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--dm-forest);
+}
+
+.dm-card p {
+  margin: 0 0 10px 0;
+  font-size: 13.5px;
+  color: #334155;
+}
+
+/* KPI Grid */
+.dm-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  margin: 10px 0 4px 0;
+}
+
+.dm-kpi-box {
+  background: var(--dm-paper);
+  border: 1.5px solid var(--dm-border);
+  border-left: 4px solid var(--dm-forest);
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+
+.dm-kpi-box.warn {
+  border-left-color: #DC2626;
+}
+
+.dm-kpi-box.amber {
+  border-left-color: #D97706;
+}
+
+.dm-kpi-num {
+  display: block;
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--dm-navy);
+  line-height: 1.15;
+}
+
+.dm-kpi-lbl {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  margin-top: 3px;
+}
+
+/* Discovery Callout List */
+.dm-discovery-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.dm-discovery-item {
+  background: var(--dm-paper);
+  border: 1.5px solid var(--dm-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.dm-discovery-item strong {
+  display: block;
+  font-size: 14px;
+  color: var(--dm-navy);
+  margin-bottom: 4px;
+}
+
+.dm-discovery-item p {
+  margin: 0;
+  font-size: 12.8px;
+  color: #334155;
+}
+
+/* Tables */
+.dm-table-wrap {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+
+.dm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.2px;
+}
+
+.dm-table th,
+.dm-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #E2E8F0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.dm-table th {
+  background: #F1F5F9;
+  color: var(--dm-navy);
+  font-weight: 800;
+  font-size: 11.5px;
+  text-transform: uppercase;
+}
+
+.dm-table tr:hover td {
+  background: #F8FAFC;
+}
+
+.dm-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.dm-badge.haven { background: #DCFCE7; color: #14532D; }
+.dm-badge.gap { background: #FEE2E2; color: #991B1B; }
+.dm-badge.lag { background: #FEF3C7; color: #92400E; }
+.dm-badge.early { background: #E0F2FE; color: #075985; }
+
+/* Chart Canvas Container */
+.dm-chart-box {
+  position: relative;
+  height: 270px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* Static Figure Gallery inside Paper / Briefing Tabs */
+.dm-fig-frame {
+  border: 1.5px solid var(--dm-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #F8FAFC;
+  margin: 10px 0;
+}
+
+.dm-fig-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dm-fig-caption {
+  padding: 8px 12px;
+  font-size: 11.5px;
+  color: #475569;
+  background: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+}
+
+/* Open Dataset Download Cards */
+.dm-dataset-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.dm-dataset-card {
+  background: var(--dm-paper);
+  border: 1.5px solid var(--dm-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dm-dataset-info strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--dm-navy);
+}
+
+.dm-dataset-info span {
+  font-size: 12px;
+  color: #475569;
+}
+
+.dm-dl-link {
+  background: var(--dm-forest);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 7px 12px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+
+.dm-dl-link:hover {
+  background: var(--dm-forest-deep);
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 1024px) {
+  .dm-workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .dm-map-rail {
+    position: static;
+    height: 540px;
+    border-right: none;
+    border-bottom: 3px solid var(--dm-forest);
+  }
+
+  .dm-dossier-tabs {
+    position: static;
+  }
+}
+
+/* 8.5" x 11" Letter Print Dossier */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.45in;
+  }
+
+  body.dm-gis-body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 10pt !important;
+  }
+
+  .dm-header-actions,
+  .dm-map-toolbar,
+  .dm-dossier-tabs {
+    display: none !important;
+  }
+
+  .dm-header {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border-bottom: 2px solid #000000 !important;
+    padding: 8px 0 !important;
+  }
+
+  .dm-header h1,
+  .dm-kicker,
+  .dm-subtitle {
+    color: #000000 !important;
+  }
+
+  .dm-workbench {
+    display: block !important;
+  }
+
+  .dm-map-rail {
+    position: static !important;
+    height: 360px !important;
+    margin-bottom: 14px !important;
+    page-break-inside: avoid;
+  }
+
+  .dm-tab-panel {
+    display: flex !important;
+  }
+
+  .dm-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #333333 !important;
+    margin-bottom: 10px !important;
+  }
+}

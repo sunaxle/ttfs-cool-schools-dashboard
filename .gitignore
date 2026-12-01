@@ -7,3 +7,5 @@ node_modules/
 *.MOV
 *.mov
 *.dwg
+**/.cache/
+**/.tile_cache/
