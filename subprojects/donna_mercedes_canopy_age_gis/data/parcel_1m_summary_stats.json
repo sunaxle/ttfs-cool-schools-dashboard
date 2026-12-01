@@ -1,0 +1,1065 @@
+{
+  "studyTitle": "Parcel-Level 1m 3D Canopy Height & 2020-vs-2024 Winter Storm Uri Freeze Audit \u2014 Donna & Mercedes, TX",
+  "generatedAt": "2026-12-01",
+  "referenceYear": 2026,
+  "gridResolutionMeters": 1.2,
+  "privacyCompliance": "100% Zero-PII Compliant (COPPA/FERPA & UTRGV AI Governance): Owner names, mailing addresses, street numbers, and account IDs never loaded or exported; subdivisions <8 lots grouped.",
+  "dataProvenance": {
+    "parcelCadastre": "TxGIO StratMap 2026 Land Parcels (Hidalgo County FIPS 48215, S3 FileGDB)",
+    "canopyHeight1m": "Meta & WRI 1m Global Canopy Height COG (Quadkey 023132102) + USGS 3DEP 2m Airborne LiDAR HAG",
+    "preFreezeOptical": "USDA 4-Band NAIP 0.60m COGs (2020-05-02 Donna, 2020-10-01 Mercedes) via Microsoft Planetary Computer",
+    "postFreezeOptical": "USDA 4-Band NAIP 0.60m COGs (2024-10-15 Donna & Mercedes) via Microsoft Planetary Computer"
+  },
+  "combinedTotals": {
+    "totalUrbanParcels": 22467,
+    "totalSingleFamilyA1Parcels": 13858,
+    "totalCadExactYearBuilt": 18172,
+    "totalImputedYearBuilt": 4295,
+    "totalSubdivisionsRolledUp": 348
+  },
+  "ordinanceNaturalExperiment_Post2000_InCity_A1": {
+    "description": "Difference-in-Differences comparing Post-1999 (yr>=2000) vs Pre-2000 in-city Single-Family (A1) lots between Mercedes (Ord. No. 99-24 residential tree mandate) and Donna (R-1 zero residential tree mandate).",
+    "donnaPre2000_N": 2617,
+    "donnaPre2000_MeanCanopyPct": 21.46,
+    "donnaPre2000_MeanFrontCanopyPct": 24.86,
+    "donnaPost2000_N": 1290,
+    "donnaPost2000_MeanCanopyPct": 9.49,
+    "donnaPost2000_MeanFrontCanopyPct": 11.67,
+    "mercedesPre2000_N": 2503,
+    "mercedesPre2000_MeanCanopyPct": 15.96,
+    "mercedesPre2000_MeanFrontCanopyPct": 25.65,
+    "mercedesPost2000_N": 1360,
+    "mercedesPost2000_MeanCanopyPct": 6.3,
+    "mercedesPost2000_MeanFrontCanopyPct": 9.63,
+    "post2000_MercedesMinusDonna_LotCanopyPctPts": -3.19,
+    "post2000_MercedesMinusDonna_FrontCanopyPctPts": -2.05,
+    "diffInDiff_LotCanopyPctPts": 2.31,
+    "diffInDiff_FrontYardCanopyPctPts": -2.84
+  },
+  "overlaysIndex": {
+    "Donna": {
+      "bounds_sw_ne": [
+        [
+          26.135,
+          -98.095
+        ],
+        [
+          26.228,
+          -98.018
+        ]
+      ],
+      "bounds_s_w_n_e": [
+        26.135,
+        -98.095,
+        26.228,
+        -98.018
+      ],
+      "dimensions_px": [
+        2000,
+        2692
+      ],
+      "canopy_height_png": "data/overlays/donna_1m_canopy_height.png",
+      "canopy_height_size_mb": 0.459,
+      "uri_freeze_delta_png": "data/overlays/donna_uri_freeze_delta.png",
+      "uri_freeze_delta_size_mb": 0.294
+    },
+    "Mercedes": {
+      "bounds_sw_ne": [
+        [
+          26.122,
+          -97.948
+        ],
+        [
+          26.19,
+          -97.876
+        ]
+      ],
+      "bounds_s_w_n_e": [
+        26.122,
+        -97.948,
+        26.19,
+        -97.876
+      ],
+      "dimensions_px": [
+        1920,
+        2020
+      ],
+      "canopy_height_png": "data/overlays/mercedes_1m_canopy_height.png",
+      "canopy_height_size_mb": 0.187,
+      "uri_freeze_delta_png": "data/overlays/mercedes_uri_freeze_delta.png",
+      "uri_freeze_delta_size_mb": 0.119
+    }
+  },
+  "cities": {
+    "Donna": {
+      "totalParcels": 15697,
+      "singleFamilyA1Parcels": 9501,
+      "mobileHomeA2Parcels": 2155,
+      "vacantLotC1Parcels": 2720,
+      "commercialF1Parcels": 781,
+      "multifamilyBParcels": 201,
+      "civicExemptXParcels": 123,
+      "inCityParcels": 5455,
+      "etjColoniaParcels": 10242,
+      "cadExactYearBuiltCount": 12760,
+      "imputedYearBuiltCount": 2937,
+      "cadExactYearBuiltSharePct": 81.29,
+      "medianYearBuiltAll": 2000,
+      "medianYearBuiltA1": 1999,
+      "medianLotSqftA1": 9335,
+      "meanCanopy2024AllPct": 13.0,
+      "medianCanopy2024AllPct": 8.1,
+      "meanCanopy2024A1Pct": 16.01,
+      "meanFrontYardCanopy2024A1Pct": 18.67,
+      "inCityA1MeanCanopyPct": 17.51,
+      "inCityA1MeanFrontCanopyPct": 20.5,
+      "etjColoniaA1MeanCanopyPct": 14.96,
+      "unshadedLotsUnder6PctShare": 43.53,
+      "unshadedA1LotsUnder6PctShare": 30.45,
+      "shadedLots15PctPlusShare": 34.1,
+      "correlationsA1": {
+        "ageVsCanopy_PearsonR": 0.4079,
+        "ageVsCanopy_PValue": 0.0,
+        "ageVsCanopy_SpearmanRho": 0.4828,
+        "ageVsFrontCanopy_PearsonR": 0.3412,
+        "ageVsFrontCanopy_PValue": 1.1945e-257,
+        "ageVsMaxHeight_PearsonR": 0.3446,
+        "ageVsMaxHeight_PValue": 3.7914e-263
+      },
+      "ordinanceEraCohortsA1": [
+        {
+          "era": "Pre-1970 Historic Core",
+          "yearRange": [
+            1900,
+            1969
+          ],
+          "allA1Count": 550,
+          "allA1MeanCanopyPct": 23.31,
+          "allA1MeanFrontCanopyPct": 25.75,
+          "allA1MeanMaxHeightM": 7.62,
+          "allA1MeanUriDeltaPct": 2.27,
+          "inCityA1Count": 279,
+          "inCityA1MeanCanopyPct": 21.75,
+          "inCityA1MeanFrontCanopyPct": 22.62,
+          "inCityA1UnshadedSharePct": 12.5
+        },
+        {
+          "era": "1970-1999 Pre-Ordinance",
+          "yearRange": [
+            1970,
+            1999
+          ],
+          "allA1Count": 4347,
+          "allA1MeanCanopyPct": 21.49,
+          "allA1MeanFrontCanopyPct": 25.64,
+          "allA1MeanMaxHeightM": 7.6,
+          "allA1MeanUriDeltaPct": 1.84,
+          "inCityA1Count": 2338,
+          "inCityA1MeanCanopyPct": 21.43,
+          "inCityA1MeanFrontCanopyPct": 25.12,
+          "inCityA1UnshadedSharePct": 14.1
+        },
+        {
+          "era": "2000-2013 Post-Ord 99-24 Era",
+          "yearRange": [
+            2000,
+            2013
+          ],
+          "allA1Count": 2571,
+          "allA1MeanCanopyPct": 13.11,
+          "allA1MeanFrontCanopyPct": 15.25,
+          "allA1MeanMaxHeightM": 6.7,
+          "allA1MeanUriDeltaPct": 1.66,
+          "inCityA1Count": 719,
+          "inCityA1MeanCanopyPct": 12.62,
+          "inCityA1MeanFrontCanopyPct": 16.62,
+          "inCityA1UnshadedSharePct": 37.1
+        },
+        {
+          "era": "2014-2026 New Subdivisions",
+          "yearRange": [
+            2014,
+            2026
+          ],
+          "allA1Count": 2033,
+          "allA1MeanCanopyPct": 5.97,
+          "allA1MeanFrontCanopyPct": 6.19,
+          "allA1MeanMaxHeightM": 3.89,
+          "allA1MeanUriDeltaPct": -0.31,
+          "inCityA1Count": 571,
+          "inCityA1MeanCanopyPct": 5.55,
+          "inCityA1MeanFrontCanopyPct": 5.45,
+          "inCityA1UnshadedSharePct": 71.1
+        }
+      ],
+      "typologies": {
+        "T1": {
+          "label": "Mature Shaded Lot (age>=30 & can>=15%)",
+          "count": 3576,
+          "sharePct": 22.78
+        },
+        "T2": {
+          "label": "New-Build Bare Lot (age<12 & can<6%)",
+          "count": 3222,
+          "sharePct": 20.53
+        },
+        "T3": {
+          "label": "Chronic Unshaded Lot (age>=20 & can<6%)",
+          "count": 2700,
+          "sharePct": 17.2
+        },
+        "T4": {
+          "label": "Young Greened Lot (age<20 & can>=12%)",
+          "count": 1044,
+          "sharePct": 6.65
+        },
+        "T5": {
+          "label": "Moderate Canopy Lot",
+          "count": 5155,
+          "sharePct": 32.84
+        }
+      },
+      "heightDistribution": {
+        "treelessUnder2mCount": 3120,
+        "treelessUnder2mPct": 19.88,
+        "saplingSmall_2_to_4p5mPct": 19.45,
+        "mediumShade_4p5_to_9mPct": 34.99,
+        "matureTall_9_to_12mPct": 20.89,
+        "heritageTowering_12mPlusPct": 4.8,
+        "meanMaxTreeHeightAllLotsM": 5.62,
+        "meanMaxTreeHeightTreedLotsM": 7.01,
+        "p90MaxTreeHeightM": 10.0
+      },
+      "winterStormUri2020_2024": {
+        "naipPreFreezeDates": [
+          "2020-05-02"
+        ],
+        "naipPostFreezeDates": [
+          "2024-10-15"
+        ],
+        "meanCanopy2020Pct": 12.26,
+        "meanCanopy2024Pct": 13.0,
+        "netCanopyChange2020_2024PctPts": 0.74,
+        "lotsWithSignificantFreezeLoss_le_neg3pp": 2435,
+        "lotsWithSignificantFreezeLossSharePct": 15.51,
+        "lotsWithSevereCrownLoss_le_neg10pp": 856,
+        "lotsWithSignificantCanopyGain_ge_pos3pp": 4796,
+        "lotsWithSignificantCanopyGainSharePct": 30.55,
+        "pifCalibrationSlope": 0.922,
+        "pifCalibrationIntercept": -0.0182
+      },
+      "lidarCrossValidation": {
+        "pearsonR_Meta1mVsUsgs3dep2m": null,
+        "maeMeters": null,
+        "vegetatedComparisonPixels": 0
+      },
+      "overlays": {
+        "bounds_sw_ne": [
+          [
+            26.135,
+            -98.095
+          ],
+          [
+            26.228,
+            -98.018
+          ]
+        ],
+        "bounds_s_w_n_e": [
+          26.135,
+          -98.095,
+          26.228,
+          -98.018
+        ],
+        "dimensions_px": [
+          2000,
+          2692
+        ],
+        "canopy_height_png": "data/overlays/donna_1m_canopy_height.png",
+        "canopy_height_size_mb": 0.459,
+        "uri_freeze_delta_png": "data/overlays/donna_uri_freeze_delta.png",
+        "uri_freeze_delta_size_mb": 0.294
+      },
+      "jsBundle": {
+        "file": "data/donna_parcels_1m_data.js",
+        "size_mb": 5.269,
+        "parcel_count": 15697
+      }
+    },
+    "Mercedes": {
+      "totalParcels": 6770,
+      "singleFamilyA1Parcels": 4357,
+      "mobileHomeA2Parcels": 606,
+      "vacantLotC1Parcels": 990,
+      "commercialF1Parcels": 557,
+      "multifamilyBParcels": 116,
+      "civicExemptXParcels": 67,
+      "inCityParcels": 5955,
+      "etjColoniaParcels": 815,
+      "cadExactYearBuiltCount": 5412,
+      "imputedYearBuiltCount": 1358,
+      "cadExactYearBuiltSharePct": 79.94,
+      "medianYearBuiltAll": 1991,
+      "medianYearBuiltA1": 1988,
+      "medianLotSqftA1": 7996,
+      "meanCanopy2024AllPct": 10.97,
+      "medianCanopy2024AllPct": 6.0,
+      "meanCanopy2024A1Pct": 13.3,
+      "meanFrontYardCanopy2024A1Pct": 20.9,
+      "inCityA1MeanCanopyPct": 12.56,
+      "inCityA1MeanFrontCanopyPct": 20.01,
+      "etjColoniaA1MeanCanopyPct": 19.09,
+      "unshadedLotsUnder6PctShare": 49.65,
+      "unshadedA1LotsUnder6PctShare": 38.35,
+      "shadedLots15PctPlusShare": 27.86,
+      "correlationsA1": {
+        "ageVsCanopy_PearsonR": 0.3279,
+        "ageVsCanopy_PValue": 9.3051e-110,
+        "ageVsCanopy_SpearmanRho": 0.3885,
+        "ageVsFrontCanopy_PearsonR": 0.3071,
+        "ageVsFrontCanopy_PValue": 8.7097e-96,
+        "ageVsMaxHeight_PearsonR": 0.3278,
+        "ageVsMaxHeight_PValue": 1.074e-109
+      },
+      "ordinanceEraCohortsA1": [
+        {
+          "era": "Pre-1970 Historic Core",
+          "yearRange": [
+            1900,
+            1969
+          ],
+          "allA1Count": 251,
+          "allA1MeanCanopyPct": 17.87,
+          "allA1MeanFrontCanopyPct": 27.72,
+          "allA1MeanMaxHeightM": 7.67,
+          "allA1MeanUriDeltaPct": -3.9,
+          "inCityA1Count": 202,
+          "inCityA1MeanCanopyPct": 16.72,
+          "inCityA1MeanFrontCanopyPct": 27.58,
+          "inCityA1UnshadedSharePct": 24.3
+        },
+        {
+          "era": "1970-1999 Pre-Ordinance",
+          "yearRange": [
+            1970,
+            1999
+          ],
+          "allA1Count": 2592,
+          "allA1MeanCanopyPct": 16.6,
+          "allA1MeanFrontCanopyPct": 26.34,
+          "allA1MeanMaxHeightM": 7.14,
+          "allA1MeanUriDeltaPct": -3.64,
+          "inCityA1Count": 2301,
+          "inCityA1MeanCanopyPct": 15.89,
+          "inCityA1MeanFrontCanopyPct": 25.48,
+          "inCityA1UnshadedSharePct": 26.6
+        },
+        {
+          "era": "2000-2013 Post-Ord 99-24 Era",
+          "yearRange": [
+            2000,
+            2013
+          ],
+          "allA1Count": 775,
+          "allA1MeanCanopyPct": 9.27,
+          "allA1MeanFrontCanopyPct": 15.1,
+          "allA1MeanMaxHeightM": 6.24,
+          "allA1MeanUriDeltaPct": -1.46,
+          "inCityA1Count": 672,
+          "inCityA1MeanCanopyPct": 8.85,
+          "inCityA1MeanFrontCanopyPct": 14.5,
+          "inCityA1UnshadedSharePct": 52.5
+        },
+        {
+          "era": "2014-2026 New Subdivisions",
+          "yearRange": [
+            2014,
+            2026
+          ],
+          "allA1Count": 739,
+          "allA1MeanCanopyPct": 4.39,
+          "allA1MeanFrontCanopyPct": 5.59,
+          "allA1MeanMaxHeightM": 3.16,
+          "allA1MeanUriDeltaPct": -1.25,
+          "inCityA1Count": 688,
+          "inCityA1MeanCanopyPct": 3.81,
+          "inCityA1MeanFrontCanopyPct": 4.87,
+          "inCityA1UnshadedSharePct": 81.0
+        }
+      ],
+      "typologies": {
+        "T1": {
+          "label": "Mature Shaded Lot (age>=30 & can>=15%)",
+          "count": 1516,
+          "sharePct": 22.39
+        },
+        "T2": {
+          "label": "New-Build Bare Lot (age<12 & can<6%)",
+          "count": 1011,
+          "sharePct": 14.93
+        },
+        "T3": {
+          "label": "Chronic Unshaded Lot (age>=20 & can<6%)",
+          "count": 1792,
+          "sharePct": 26.47
+        },
+        "T4": {
+          "label": "Young Greened Lot (age<20 & can>=12%)",
+          "count": 224,
+          "sharePct": 3.31
+        },
+        "T5": {
+          "label": "Moderate Canopy Lot",
+          "count": 2227,
+          "sharePct": 32.9
+        }
+      },
+      "heightDistribution": {
+        "treelessUnder2mCount": 1565,
+        "treelessUnder2mPct": 23.12,
+        "saplingSmall_2_to_4p5mPct": 17.09,
+        "mediumShade_4p5_to_9mPct": 35.55,
+        "matureTall_9_to_12mPct": 16.74,
+        "heritageTowering_12mPlusPct": 7.5,
+        "meanMaxTreeHeightAllLotsM": 5.56,
+        "meanMaxTreeHeightTreedLotsM": 7.23,
+        "p90MaxTreeHeightM": 11.0
+      },
+      "winterStormUri2020_2024": {
+        "naipPreFreezeDates": [
+          "2020-10-01"
+        ],
+        "naipPostFreezeDates": [
+          "2024-10-15"
+        ],
+        "meanCanopy2020Pct": 13.87,
+        "meanCanopy2024Pct": 10.97,
+        "netCanopyChange2020_2024PctPts": -2.91,
+        "lotsWithSignificantFreezeLoss_le_neg3pp": 2142,
+        "lotsWithSignificantFreezeLossSharePct": 31.64,
+        "lotsWithSevereCrownLoss_le_neg10pp": 648,
+        "lotsWithSignificantCanopyGain_ge_pos3pp": 472,
+        "lotsWithSignificantCanopyGainSharePct": 6.97,
+        "pifCalibrationSlope": 0.7019,
+        "pifCalibrationIntercept": 0.0019
+      },
+      "lidarCrossValidation": {
+        "pearsonR_Meta1mVsUsgs3dep2m": 0.4411,
+        "maeMeters": 3.088,
+        "vegetatedComparisonPixels": 1920963
+      },
+      "overlays": {
+        "bounds_sw_ne": [
+          [
+            26.122,
+            -97.948
+          ],
+          [
+            26.19,
+            -97.876
+          ]
+        ],
+        "bounds_s_w_n_e": [
+          26.122,
+          -97.948,
+          26.19,
+          -97.876
+        ],
+        "dimensions_px": [
+          1920,
+          2020
+        ],
+        "canopy_height_png": "data/overlays/mercedes_1m_canopy_height.png",
+        "canopy_height_size_mb": 0.187,
+        "uri_freeze_delta_png": "data/overlays/mercedes_uri_freeze_delta.png",
+        "uri_freeze_delta_size_mb": 0.119
+      },
+      "jsBundle": {
+        "file": "data/mercedes_parcels_1m_data.js",
+        "size_mb": 2.254,
+        "parcel_count": 6770
+      }
+    }
+  },
+  "topShadedSubdivisions_ge30Lots": [
+    {
+      "city": "Donna",
+      "subdivision": "BAR UT",
+      "lotCount": 72,
+      "singleFamilyA1Count": 66,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 1981,
+      "medianLotSqft": 7534,
+      "meanCanopy1mPct": 32.76,
+      "medianCanopy1mPct": 31.25,
+      "meanFrontYardCanopyPct": 47.91,
+      "meanMaxTreeHeightM": 8.23,
+      "unshadedLotsUnder6PctShare": 4.2,
+      "shadedLots15PctPlusShare": 76.4,
+      "meanUriFreezeDelta2020_2024PctPts": -4.23
+    },
+    {
+      "city": "Mercedes",
+      "subdivision": "EASTLAND PARK ORCHARD",
+      "lotCount": 30,
+      "singleFamilyA1Count": 23,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 1986,
+      "medianLotSqft": 23313,
+      "meanCanopy1mPct": 29.94,
+      "medianCanopy1mPct": 26.65,
+      "meanFrontYardCanopyPct": 36.58,
+      "meanMaxTreeHeightM": 10.17,
+      "unshadedLotsUnder6PctShare": 0.0,
+      "shadedLots15PctPlusShare": 76.7,
+      "meanUriFreezeDelta2020_2024PctPts": -6.63
+    },
+    {
+      "city": "Donna",
+      "subdivision": "DONNA HEIGHTS",
+      "lotCount": 79,
+      "singleFamilyA1Count": 71,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 1993,
+      "medianLotSqft": 9999,
+      "meanCanopy1mPct": 29.55,
+      "medianCanopy1mPct": 27.0,
+      "meanFrontYardCanopyPct": 33.72,
+      "meanMaxTreeHeightM": 9.65,
+      "unshadedLotsUnder6PctShare": 2.5,
+      "shadedLots15PctPlusShare": 78.5,
+      "meanUriFreezeDelta2020_2024PctPts": 3.66
+    },
+    {
+      "city": "Donna",
+      "subdivision": "CLARK'S",
+      "lotCount": 35,
+      "singleFamilyA1Count": 10,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 1985,
+      "medianLotSqft": 6872,
+      "meanCanopy1mPct": 28.85,
+      "medianCanopy1mPct": 24.2,
+      "meanFrontYardCanopyPct": 27.11,
+      "meanMaxTreeHeightM": 9.02,
+      "unshadedLotsUnder6PctShare": 8.6,
+      "shadedLots15PctPlusShare": 80.0,
+      "meanUriFreezeDelta2020_2024PctPts": 1.41
+    },
+    {
+      "city": "Donna",
+      "subdivision": "HARRIS",
+      "lotCount": 34,
+      "singleFamilyA1Count": 27,
+      "inCitySharePct": 100.0,
+      "medianYearBuilt": 1979,
+      "medianLotSqft": 4488,
+      "meanCanopy1mPct": 28.49,
+      "medianCanopy1mPct": 23.6,
+      "meanFrontYardCanopyPct": 23.4,
+      "meanMaxTreeHeightM": 8.18,
+      "unshadedLotsUnder6PctShare": 8.8,
+      "shadedLots15PctPlusShare": 61.8,
+      "meanUriFreezeDelta2020_2024PctPts": 2.38
+    },
+    {
+      "city": "Donna",
+      "subdivision": "CHAPA",
+      "lotCount": 39,
+      "singleFamilyA1Count": 32,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 1990,
+      "medianLotSqft": 29131,
+      "meanCanopy1mPct": 28.12,
+      "medianCanopy1mPct": 21.9,
+      "meanFrontYardCanopyPct": 35.68,
+      "meanMaxTreeHeightM": 9.15,
+      "unshadedLotsUnder6PctShare": 10.3,
+      "shadedLots15PctPlusShare": 71.8,
+      "meanUriFreezeDelta2020_2024PctPts": -5.92
+    },
+    {
+      "city": "Donna",
+      "subdivision": "LUNAR HEIGHTS",
+      "lotCount": 166,
+      "singleFamilyA1Count": 161,
+      "inCitySharePct": 100.0,
+      "medianYearBuilt": 1989,
+      "medianLotSqft": 7082,
+      "meanCanopy1mPct": 27.98,
+      "medianCanopy1mPct": 24.9,
+      "meanFrontYardCanopyPct": 36.98,
+      "meanMaxTreeHeightM": 9.1,
+      "unshadedLotsUnder6PctShare": 7.2,
+      "shadedLots15PctPlusShare": 80.7,
+      "meanUriFreezeDelta2020_2024PctPts": 3.99
+    },
+    {
+      "city": "Donna",
+      "subdivision": "ENGELMAN",
+      "lotCount": 45,
+      "singleFamilyA1Count": 25,
+      "inCitySharePct": 2.2,
+      "medianYearBuilt": 1988,
+      "medianLotSqft": 29084,
+      "meanCanopy1mPct": 27.58,
+      "medianCanopy1mPct": 26.1,
+      "meanFrontYardCanopyPct": 30.67,
+      "meanMaxTreeHeightM": 7.96,
+      "unshadedLotsUnder6PctShare": 22.2,
+      "shadedLots15PctPlusShare": 57.8,
+      "meanUriFreezeDelta2020_2024PctPts": 3.4
+    },
+    {
+      "city": "Donna",
+      "subdivision": "VILLA DONNA UT",
+      "lotCount": 81,
+      "singleFamilyA1Count": 35,
+      "inCitySharePct": 100.0,
+      "medianYearBuilt": 1995,
+      "medianLotSqft": 7341,
+      "meanCanopy1mPct": 26.78,
+      "medianCanopy1mPct": 23.2,
+      "meanFrontYardCanopyPct": 28.97,
+      "meanMaxTreeHeightM": 7.32,
+      "unshadedLotsUnder6PctShare": 11.1,
+      "shadedLots15PctPlusShare": 65.4,
+      "meanUriFreezeDelta2020_2024PctPts": 4.18
+    },
+    {
+      "city": "Donna",
+      "subdivision": "LA BLANCA HEIGHTS",
+      "lotCount": 36,
+      "singleFamilyA1Count": 31,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 1987,
+      "medianLotSqft": 21768,
+      "meanCanopy1mPct": 26.44,
+      "medianCanopy1mPct": 27.5,
+      "meanFrontYardCanopyPct": 29.16,
+      "meanMaxTreeHeightM": 8.47,
+      "unshadedLotsUnder6PctShare": 2.8,
+      "shadedLots15PctPlusShare": 77.8,
+      "meanUriFreezeDelta2020_2024PctPts": 2.07
+    },
+    {
+      "city": "Donna",
+      "subdivision": "BOYCE",
+      "lotCount": 62,
+      "singleFamilyA1Count": 60,
+      "inCitySharePct": 100.0,
+      "medianYearBuilt": 1982,
+      "medianLotSqft": 7013,
+      "meanCanopy1mPct": 26.32,
+      "medianCanopy1mPct": 23.95,
+      "meanFrontYardCanopyPct": 31.05,
+      "meanMaxTreeHeightM": 7.78,
+      "unshadedLotsUnder6PctShare": 4.8,
+      "shadedLots15PctPlusShare": 75.8,
+      "meanUriFreezeDelta2020_2024PctPts": 5.17
+    },
+    {
+      "city": "Donna",
+      "subdivision": "BENITA ADDITION",
+      "lotCount": 39,
+      "singleFamilyA1Count": 27,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 1983,
+      "medianLotSqft": 6631,
+      "meanCanopy1mPct": 26.09,
+      "medianCanopy1mPct": 23.4,
+      "meanFrontYardCanopyPct": 34.41,
+      "meanMaxTreeHeightM": 7.84,
+      "unshadedLotsUnder6PctShare": 7.7,
+      "shadedLots15PctPlusShare": 69.2,
+      "meanUriFreezeDelta2020_2024PctPts": 6.34
+    }
+  ],
+  "mostUnshadedSubdivisions_ge30Lots": [
+    {
+      "city": "Donna",
+      "subdivision": "VITTORIA",
+      "lotCount": 79,
+      "singleFamilyA1Count": 0,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 2025,
+      "medianLotSqft": 9472,
+      "meanCanopy1mPct": 0.0,
+      "medianCanopy1mPct": 0.0,
+      "meanFrontYardCanopyPct": 0.0,
+      "meanMaxTreeHeightM": 0.1,
+      "unshadedLotsUnder6PctShare": 100.0,
+      "shadedLots15PctPlusShare": 0.0,
+      "meanUriFreezeDelta2020_2024PctPts": -0.0
+    },
+    {
+      "city": "Donna",
+      "subdivision": "CANTERA HERMOSA",
+      "lotCount": 97,
+      "singleFamilyA1Count": 6,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 2025,
+      "medianLotSqft": 6496,
+      "meanCanopy1mPct": 0.01,
+      "medianCanopy1mPct": 0.0,
+      "meanFrontYardCanopyPct": 0.05,
+      "meanMaxTreeHeightM": 0.16,
+      "unshadedLotsUnder6PctShare": 100.0,
+      "shadedLots15PctPlusShare": 0.0,
+      "meanUriFreezeDelta2020_2024PctPts": -0.01
+    },
+    {
+      "city": "Donna",
+      "subdivision": "SANTA ISABELLA",
+      "lotCount": 135,
+      "singleFamilyA1Count": 7,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 2023,
+      "medianLotSqft": 5197,
+      "meanCanopy1mPct": 0.04,
+      "medianCanopy1mPct": 0.0,
+      "meanFrontYardCanopyPct": 0.02,
+      "meanMaxTreeHeightM": 0.02,
+      "unshadedLotsUnder6PctShare": 100.0,
+      "shadedLots15PctPlusShare": 0.0,
+      "meanUriFreezeDelta2020_2024PctPts": -3.71
+    },
+    {
+      "city": "Donna",
+      "subdivision": "MIDWAY COUNTRY ESTATES",
+      "lotCount": 45,
+      "singleFamilyA1Count": 24,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 2020,
+      "medianLotSqft": 22127,
+      "meanCanopy1mPct": 0.04,
+      "medianCanopy1mPct": 0.0,
+      "meanFrontYardCanopyPct": 0.06,
+      "meanMaxTreeHeightM": 0.32,
+      "unshadedLotsUnder6PctShare": 100.0,
+      "shadedLots15PctPlusShare": 0.0,
+      "meanUriFreezeDelta2020_2024PctPts": -0.04
+    },
+    {
+      "city": "Donna",
+      "subdivision": "EL ENCANTADO",
+      "lotCount": 562,
+      "singleFamilyA1Count": 66,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 2025,
+      "medianLotSqft": 6418,
+      "meanCanopy1mPct": 0.06,
+      "medianCanopy1mPct": 0.0,
+      "meanFrontYardCanopyPct": 0.05,
+      "meanMaxTreeHeightM": 0.1,
+      "unshadedLotsUnder6PctShare": 99.8,
+      "shadedLots15PctPlusShare": 0.0,
+      "meanUriFreezeDelta2020_2024PctPts": -0.08
+    },
+    {
+      "city": "Donna",
+      "subdivision": "WHALEN SPRINGS",
+      "lotCount": 90,
+      "singleFamilyA1Count": 22,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 2021,
+      "medianLotSqft": 21796,
+      "meanCanopy1mPct": 0.07,
+      "medianCanopy1mPct": 0.0,
+      "meanFrontYardCanopyPct": 0.05,
+      "meanMaxTreeHeightM": 0.49,
+      "unshadedLotsUnder6PctShare": 100.0,
+      "shadedLots15PctPlusShare": 0.0,
+      "meanUriFreezeDelta2020_2024PctPts": -0.02
+    },
+    {
+      "city": "Donna",
+      "subdivision": "SALAMANCA",
+      "lotCount": 119,
+      "singleFamilyA1Count": 13,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 2024,
+      "medianLotSqft": 6331,
+      "meanCanopy1mPct": 0.08,
+      "medianCanopy1mPct": 0.0,
+      "meanFrontYardCanopyPct": 0.08,
+      "meanMaxTreeHeightM": 0.12,
+      "unshadedLotsUnder6PctShare": 99.2,
+      "shadedLots15PctPlusShare": 0.0,
+      "meanUriFreezeDelta2020_2024PctPts": 0.03
+    },
+    {
+      "city": "Donna",
+      "subdivision": "SANTA BARBARA",
+      "lotCount": 44,
+      "singleFamilyA1Count": 35,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 2021,
+      "medianLotSqft": 7076,
+      "meanCanopy1mPct": 0.09,
+      "medianCanopy1mPct": 0.0,
+      "meanFrontYardCanopyPct": 0.0,
+      "meanMaxTreeHeightM": 0.12,
+      "unshadedLotsUnder6PctShare": 100.0,
+      "shadedLots15PctPlusShare": 0.0,
+      "meanUriFreezeDelta2020_2024PctPts": 0.09
+    },
+    {
+      "city": "Donna",
+      "subdivision": "STONE OAKS",
+      "lotCount": 33,
+      "singleFamilyA1Count": 18,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 2023,
+      "medianLotSqft": 21804,
+      "meanCanopy1mPct": 0.14,
+      "medianCanopy1mPct": 0.0,
+      "meanFrontYardCanopyPct": 0.33,
+      "meanMaxTreeHeightM": 0.09,
+      "unshadedLotsUnder6PctShare": 100.0,
+      "shadedLots15PctPlusShare": 0.0,
+      "meanUriFreezeDelta2020_2024PctPts": -0.2
+    },
+    {
+      "city": "Mercedes",
+      "subdivision": "VALLEY RANCH ESTATES",
+      "lotCount": 186,
+      "singleFamilyA1Count": 102,
+      "inCitySharePct": 100.0,
+      "medianYearBuilt": 2023,
+      "medianLotSqft": 8689,
+      "meanCanopy1mPct": 0.14,
+      "medianCanopy1mPct": 0.0,
+      "meanFrontYardCanopyPct": 0.24,
+      "meanMaxTreeHeightM": 0.21,
+      "unshadedLotsUnder6PctShare": 100.0,
+      "shadedLots15PctPlusShare": 0.0,
+      "meanUriFreezeDelta2020_2024PctPts": 0.11
+    },
+    {
+      "city": "Donna",
+      "subdivision": "RED OAK ESTATES",
+      "lotCount": 55,
+      "singleFamilyA1Count": 48,
+      "inCitySharePct": 100.0,
+      "medianYearBuilt": 2022,
+      "medianLotSqft": 5959,
+      "meanCanopy1mPct": 0.21,
+      "medianCanopy1mPct": 0.0,
+      "meanFrontYardCanopyPct": 0.03,
+      "meanMaxTreeHeightM": 0.29,
+      "unshadedLotsUnder6PctShare": 100.0,
+      "shadedLots15PctPlusShare": 0.0,
+      "meanUriFreezeDelta2020_2024PctPts": 0.15
+    },
+    {
+      "city": "Mercedes",
+      "subdivision": "SUMMER BREEZE",
+      "lotCount": 60,
+      "singleFamilyA1Count": 0,
+      "inCitySharePct": 100.0,
+      "medianYearBuilt": 2024,
+      "medianLotSqft": 10135,
+      "meanCanopy1mPct": 0.22,
+      "medianCanopy1mPct": 0.0,
+      "meanFrontYardCanopyPct": 1.55,
+      "meanMaxTreeHeightM": 1.18,
+      "unshadedLotsUnder6PctShare": 100.0,
+      "shadedLots15PctPlusShare": 0.0,
+      "meanUriFreezeDelta2020_2024PctPts": -29.34
+    }
+  ],
+  "heaviestUriFreezeLossSubdivisions_ge30Lots": [
+    {
+      "city": "Donna",
+      "subdivision": "RIO MEADOWS",
+      "lotCount": 64,
+      "singleFamilyA1Count": 0,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 2024,
+      "medianLotSqft": 10820,
+      "meanCanopy1mPct": 0.99,
+      "medianCanopy1mPct": 0.0,
+      "meanFrontYardCanopyPct": 0.95,
+      "meanMaxTreeHeightM": 1.35,
+      "unshadedLotsUnder6PctShare": 95.3,
+      "shadedLots15PctPlusShare": 0.0,
+      "meanUriFreezeDelta2020_2024PctPts": -44.27
+    },
+    {
+      "city": "Mercedes",
+      "subdivision": "SUMMER BREEZE",
+      "lotCount": 60,
+      "singleFamilyA1Count": 0,
+      "inCitySharePct": 100.0,
+      "medianYearBuilt": 2024,
+      "medianLotSqft": 10135,
+      "meanCanopy1mPct": 0.22,
+      "medianCanopy1mPct": 0.0,
+      "meanFrontYardCanopyPct": 1.55,
+      "meanMaxTreeHeightM": 1.18,
+      "unshadedLotsUnder6PctShare": 100.0,
+      "shadedLots15PctPlusShare": 0.0,
+      "meanUriFreezeDelta2020_2024PctPts": -29.34
+    },
+    {
+      "city": "Donna",
+      "subdivision": "SAN MARTIN",
+      "lotCount": 94,
+      "singleFamilyA1Count": 26,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 2005,
+      "medianLotSqft": 21771,
+      "meanCanopy1mPct": 0.87,
+      "medianCanopy1mPct": 0.0,
+      "meanFrontYardCanopyPct": 0.78,
+      "meanMaxTreeHeightM": 1.92,
+      "unshadedLotsUnder6PctShare": 97.9,
+      "shadedLots15PctPlusShare": 1.1,
+      "meanUriFreezeDelta2020_2024PctPts": -11.39
+    },
+    {
+      "city": "Donna",
+      "subdivision": "DOMINION",
+      "lotCount": 66,
+      "singleFamilyA1Count": 0,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 2024,
+      "medianLotSqft": 9040,
+      "meanCanopy1mPct": 2.0,
+      "medianCanopy1mPct": 0.0,
+      "meanFrontYardCanopyPct": 1.94,
+      "meanMaxTreeHeightM": 1.68,
+      "unshadedLotsUnder6PctShare": 83.3,
+      "shadedLots15PctPlusShare": 4.5,
+      "meanUriFreezeDelta2020_2024PctPts": -10.82
+    },
+    {
+      "city": "Mercedes",
+      "subdivision": "HIGH LAND",
+      "lotCount": 35,
+      "singleFamilyA1Count": 30,
+      "inCitySharePct": 42.9,
+      "medianYearBuilt": 1987,
+      "medianLotSqft": 8996,
+      "meanCanopy1mPct": 20.29,
+      "medianCanopy1mPct": 16.4,
+      "meanFrontYardCanopyPct": 32.48,
+      "meanMaxTreeHeightM": 9.34,
+      "unshadedLotsUnder6PctShare": 14.3,
+      "shadedLots15PctPlusShare": 54.3,
+      "meanUriFreezeDelta2020_2024PctPts": -7.39
+    },
+    {
+      "city": "Mercedes",
+      "subdivision": "EASTLAND PARK ORCHARD",
+      "lotCount": 30,
+      "singleFamilyA1Count": 23,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 1986,
+      "medianLotSqft": 23313,
+      "meanCanopy1mPct": 29.94,
+      "medianCanopy1mPct": 26.65,
+      "meanFrontYardCanopyPct": 36.58,
+      "meanMaxTreeHeightM": 10.17,
+      "unshadedLotsUnder6PctShare": 0.0,
+      "shadedLots15PctPlusShare": 76.7,
+      "meanUriFreezeDelta2020_2024PctPts": -6.63
+    },
+    {
+      "city": "Donna",
+      "subdivision": "SUNSET VALLEY",
+      "lotCount": 137,
+      "singleFamilyA1Count": 77,
+      "inCitySharePct": 1.5,
+      "medianYearBuilt": 2016,
+      "medianLotSqft": 21781,
+      "meanCanopy1mPct": 7.97,
+      "medianCanopy1mPct": 5.4,
+      "meanFrontYardCanopyPct": 7.31,
+      "meanMaxTreeHeightM": 5.54,
+      "unshadedLotsUnder6PctShare": 54.0,
+      "shadedLots15PctPlusShare": 15.3,
+      "meanUriFreezeDelta2020_2024PctPts": -6.15
+    },
+    {
+      "city": "Donna",
+      "subdivision": "CHAPA",
+      "lotCount": 39,
+      "singleFamilyA1Count": 32,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 1990,
+      "medianLotSqft": 29131,
+      "meanCanopy1mPct": 28.12,
+      "medianCanopy1mPct": 21.9,
+      "meanFrontYardCanopyPct": 35.68,
+      "meanMaxTreeHeightM": 9.15,
+      "unshadedLotsUnder6PctShare": 10.3,
+      "shadedLots15PctPlusShare": 71.8,
+      "meanUriFreezeDelta2020_2024PctPts": -5.92
+    },
+    {
+      "city": "Mercedes",
+      "subdivision": "PALM HEIGHTS ADDITION",
+      "lotCount": 49,
+      "singleFamilyA1Count": 46,
+      "inCitySharePct": 100.0,
+      "medianYearBuilt": 1980,
+      "medianLotSqft": 6996,
+      "meanCanopy1mPct": 18.07,
+      "medianCanopy1mPct": 14.7,
+      "meanFrontYardCanopyPct": 29.7,
+      "meanMaxTreeHeightM": 7.24,
+      "unshadedLotsUnder6PctShare": 24.5,
+      "shadedLots15PctPlusShare": 49.0,
+      "meanUriFreezeDelta2020_2024PctPts": -5.6
+    },
+    {
+      "city": "Donna",
+      "subdivision": "MARIPOSA",
+      "lotCount": 75,
+      "singleFamilyA1Count": 56,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 2001,
+      "medianLotSqft": 22058,
+      "meanCanopy1mPct": 14.65,
+      "medianCanopy1mPct": 11.9,
+      "meanFrontYardCanopyPct": 16.95,
+      "meanMaxTreeHeightM": 7.41,
+      "unshadedLotsUnder6PctShare": 30.7,
+      "shadedLots15PctPlusShare": 45.3,
+      "meanUriFreezeDelta2020_2024PctPts": -5.25
+    },
+    {
+      "city": "Mercedes",
+      "subdivision": "MELTON PARK ESTATES UT",
+      "lotCount": 145,
+      "singleFamilyA1Count": 132,
+      "inCitySharePct": 100.0,
+      "medianYearBuilt": 1986,
+      "medianLotSqft": 8075,
+      "meanCanopy1mPct": 20.67,
+      "medianCanopy1mPct": 14.5,
+      "meanFrontYardCanopyPct": 30.54,
+      "meanMaxTreeHeightM": 7.42,
+      "unshadedLotsUnder6PctShare": 20.0,
+      "shadedLots15PctPlusShare": 49.0,
+      "meanUriFreezeDelta2020_2024PctPts": -5.13
+    },
+    {
+      "city": "Mercedes",
+      "subdivision": "OLD REBEL HEIGHTS",
+      "lotCount": 49,
+      "singleFamilyA1Count": 41,
+      "inCitySharePct": 0.0,
+      "medianYearBuilt": 1989,
+      "medianLotSqft": 12794,
+      "meanCanopy1mPct": 14.61,
+      "medianCanopy1mPct": 12.9,
+      "meanFrontYardCanopyPct": 23.05,
+      "meanMaxTreeHeightM": 7.78,
+      "unshadedLotsUnder6PctShare": 18.4,
+      "shadedLots15PctPlusShare": 36.7,
+      "meanUriFreezeDelta2020_2024PctPts": -5.03
+    }
+  ]
+}

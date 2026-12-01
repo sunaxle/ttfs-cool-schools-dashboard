@@ -8,7 +8,7 @@
 
 'use strict';
 
-const CACHE_VERSION = 'ttfs-cool-schools-v3.3.0-20261130';
+const CACHE_VERSION = 'ttfs-cool-schools-v3.4.0-20261201';
 const RUNTIME_CACHE = `ttfs-runtime-${CACHE_VERSION}`;
 
 const PRECACHED_ASSETS = [
@@ -33,6 +33,9 @@ const PRECACHED_ASSETS = [
   'donna_mercedes_canopy_age_gis.css',
   'donna_mercedes_canopy_age_gis.js',
   'subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_canopy_age_data.js',
+  'subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_context_layers.js',
+  'subprojects/donna_mercedes_canopy_age_gis/briefing/Donna_Mercedes_Cool_Lot_Ordinance_Brief.html',
+  'subprojects/donna_mercedes_canopy_age_gis/briefing/donna_mercedes_cool_lot_ordinance_brief.js',
   'style.css',
   'config.js',
   'main.js',

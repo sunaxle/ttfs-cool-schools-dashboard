@@ -606,6 +606,70 @@ body.dm-gis-body {
   background: var(--dm-forest-deep);
 }
 
+/* Geodesign Simulator Controls */
+.dm-sim-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--dm-paper);
+  border: 1.5px solid var(--dm-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 8px;
+}
+
+.dm-sim-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dm-sim-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--dm-navy);
+}
+
+.dm-sim-val {
+  color: var(--dm-forest);
+  background: #DCFCE7;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+}
+
+.dm-sim-slider {
+  width: 100%;
+  accent-color: var(--dm-forest);
+  cursor: pointer;
+}
+
+.dm-geodesign-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.dm-gd-step {
+  background: var(--dm-paper);
+  border: 1.5px solid var(--dm-border);
+  border-top: 3px solid var(--dm-forest);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+}
+
+.dm-gd-step strong {
+  display: block;
+  color: var(--dm-navy);
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
 /* Responsive Tablet & Mobile */
 @media (max-width: 1024px) {
   .dm-workbench {

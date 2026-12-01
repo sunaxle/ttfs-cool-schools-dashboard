@@ -9,9 +9,9 @@
   <link rel="apple-touch-icon" href="assets/utrgv-agroecology.png" />
   <link rel="icon" type="image/png" href="assets/utrgv-agroecology.png" />
   <link rel="manifest" href="manifest.json" />
-  <title>Donna &amp; Mercedes Neighborhood Age, Tree Ordinances &amp; Canopy GIS Study</title>
-  <meta name="description" content="Empirical 300m grid and Census Block Group geospatial study mapping neighborhood development age, municipal single-family tree ordinance gaps, and woody tree canopy cover across Donna and Mercedes, Texas (Hidalgo County)." />
-  <meta name="author" content="UTRGV Agroecology & Texas Trees Foundation" />
+  <title>Donna &amp; Mercedes Parcel-Level (1m) Canopy, Neighborhood Age &amp; Geodesign GIS</title>
+  <meta name="description" content="Parcel-level (22,467 lots), 1m 3D canopy height, 2020-vs-2024 Winter Storm Uri freeze audit, USDA SSURGO soils, irrigation canals, and Geodesign simulator across Donna and Mercedes, Texas." />
+  <meta name="author" content="UTRGV Agroecology &amp; Texas Trees Foundation" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="donna_mercedes_canopy_age_gis.css" />
   <link rel="stylesheet" href="site_feedback.css" />
@@ -19,18 +19,19 @@
 
 <body class="dm-gis-body">
 
-  <!-- STANDALONE RESEARCH & CIVIC GIS HEADER -->
+  <!-- STANDALONE RESEARCH & CIVIC GEODESIGN GIS HEADER -->
   <header class="dm-header">
     <div class="dm-header-left">
-      <span class="dm-kicker">🔬 STANDALONE URBAN FORESTRY &amp; LAND-USE GIS STUDY • HIDALGO COUNTY, TX</span>
-      <h1>Donna &amp; Mercedes: Neighborhood Age &times; Tree Ordinances &times; Canopy GIS</h1>
+      <span class="dm-kicker">🔬 PARCEL-LEVEL (1M) URBAN FORESTRY, EDAPHIC &amp; GEODESIGN GIS • HIDALGO COUNTY, TX</span>
+      <h1>Donna &amp; Mercedes: Lot-by-Lot Age &times; 1m Canopy &times; Geodesign GIS</h1>
       <span class="dm-subtitle">
-        Mapping 621 Residential Grids (300m &times; 300m) &amp; 64 Census Block Groups from 1904/1907 Townsites to Post-2015 Subdivisions
+        22,467 County Property Lots &bull; 1m 3D Tree Height &amp; 2020&rarr;2024 Uri Freeze Audit &bull; SSURGO Soils, Canals &amp; 500m School Walksheds
       </span>
     </div>
     <div class="dm-header-actions">
       <a class="dm-btn" href="index.html">⬅ Cool Schools Hub</a>
-      <a class="dm-btn" href="subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_canopy_age_clusters.csv" download>📥 Download 621-Grid CSV</a>
+      <a class="dm-btn" href="subprojects/donna_mercedes_canopy_age_gis/briefing/Donna_Mercedes_Cool_Lot_Ordinance_Brief.html">⚖️ P&amp;Z Cool Lot Brief</a>
+      <a class="dm-btn" href="subprojects/donna_mercedes_canopy_age_gis/paper/Donna_Mercedes_Neighborhood_Age_Ordinance_Canopy_Paper.docx" download>📄 Paper (.docx)</a>
       <button type="button" class="dm-btn primary" id="dmPrintBriefBtn">🖨️ Print 8.5&times;11 GIS Brief</button>
     </div>
   </header>
@@ -39,50 +40,82 @@
   <main class="dm-workbench">
 
     <!-- ================================================================
-         LEFT PANE: INTERACTIVE MULTI-LAYER GIS VIEWPORT
+         LEFT PANE: INTERACTIVE LOT-LEVEL & COLLECTIVE GIS VIEWPORT
          ================================================================ -->
-    <section class="dm-map-rail" aria-label="Interactive Donna and Mercedes Neighborhood Canopy and Age Map">
+    <section class="dm-map-rail" aria-label="Interactive Donna and Mercedes Parcel, 1m Canopy, and Collective GIS Map">
 
       <div class="dm-map-toolbar">
+        <!-- Row 1: Thematic Mode + Spatial Resolution Switcher -->
         <div class="dm-toolbar-row">
           <div class="dm-pill-group" role="group" aria-label="Select GIS Thematic Layer">
-            <button type="button" class="dm-layer-btn active" data-layer="typology">🔍 1. Gap &amp; Haven Typology</button>
-            <button type="button" class="dm-layer-btn" data-layer="age">🏗️ 2. Neighborhood Age</button>
-            <button type="button" class="dm-layer-btn" data-layer="canopy">🌳 3. Tree Canopy (%)</button>
-            <button type="button" class="dm-layer-btn" data-layer="imp_growth">🧱 4. 2001&rarr;2021 Buildout</button>
+            <button type="button" class="dm-layer-btn active" data-layer="typology">🔍 1. Gap &amp; Haven</button>
+            <button type="button" class="dm-layer-btn" data-layer="age">🏗️ 2. Lot Build Era</button>
+            <button type="button" class="dm-layer-btn" data-layer="canopy">🌳 3. 1m Canopy %</button>
+            <button type="button" class="dm-layer-btn" data-layer="height">🌲 4. Tree Height (m)</button>
+            <button type="button" class="dm-layer-btn" data-layer="freeze">❄️ 5. Uri Freeze &Delta;</button>
+            <button type="button" class="dm-layer-btn" data-layer="imp_growth">🏡 6. Front-Yard / Imp</button>
           </div>
 
           <div class="dm-pill-group" role="group" aria-label="Spatial Resolution Switcher">
-            <button type="button" class="dm-city-btn active" data-scale="grid">300m Grid (621)</button>
+            <button type="button" class="dm-city-btn active" data-scale="parcels">🏠 Individual Lots (22,467)</button>
+            <button type="button" class="dm-city-btn" data-scale="grid">300m Grid (621)</button>
             <button type="button" class="dm-city-btn" data-scale="bg">Block Groups (64)</button>
           </div>
         </div>
 
+        <!-- Row 2: Camera Focus + Basemap -->
         <div class="dm-toolbar-row">
           <div class="dm-pill-group" role="group" aria-label="Camera Focus City">
             <button type="button" class="dm-city-btn active" data-cam="both">🗺️ Both Cities</button>
-            <button type="button" class="dm-city-btn" data-cam="donna">📍 Donna (423 Cells)</button>
-            <button type="button" class="dm-city-btn" data-cam="mercedes">📍 Mercedes (198 Cells)</button>
+            <button type="button" class="dm-city-btn" data-cam="donna">📍 Donna (15,697 Lots)</button>
+            <button type="button" class="dm-city-btn" data-cam="mercedes">📍 Mercedes (6,770 Lots)</button>
+            <button type="button" class="dm-city-btn" data-cam="zoomlot">🔎 Zoom to Lot Scale</button>
             <button type="button" class="dm-city-btn" id="dmBasemapToggleBtn">🗺️ Switch to Light GIS</button>
           </div>
 
-          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-            <label class="dm-toggle-check">
-              <input type="checkbox" id="dmChkCities" checked /> City &amp; Colonia Lines
+          <div style="display: flex; gap: 9px; align-items: center; flex-wrap: wrap;">
+            <label class="dm-toggle-check" title="1m Meta/WRI + LiDAR Canopy Height RGBA Overlay">
+              <input type="checkbox" id="dmChkCanopyRaster" /> 🌲 1m Canopy Raster
             </label>
-            <label class="dm-toggle-check">
-              <input type="checkbox" id="dmChkSchools" checked /> 14 Cool Schools
+            <label class="dm-toggle-check" title="2020 vs 2024 0.60m NAIP Winter Storm Uri Canopy Change Raster">
+              <input type="checkbox" id="dmChkFreezeRaster" /> ❄️ Uri Freeze Raster
             </label>
           </div>
         </div>
 
+        <!-- Row 3: Collective Geospatial Intelligence Context Layers -->
+        <div class="dm-toolbar-row" style="border-top: 1px dashed #CBD5E1; padding-top: 5px;">
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; width: 100%;">
+            <span style="font-size: 10.5px; font-weight: 800; color: #0C2340; text-transform: uppercase;">Context Layers:</span>
+            <label class="dm-toggle-check" title="500m Pediatric Safe-Routes-to-School Walksheds (14 Campuses)">
+              <input type="checkbox" id="dmChkWalksheds" checked /> 🚶 500m Walksheds
+            </label>
+            <label class="dm-toggle-check" title="HCID #1/#9 Irrigation Canals, Resacas, Arroyo Colorado &amp; HCDD1 Ditches">
+              <input type="checkbox" id="dmChkWaterways" checked /> 🌊 Canals &amp; Resacas
+            </label>
+            <label class="dm-toggle-check" title="USDA NRCS SSURGO Soil Series (pH Chlorosis, Caliche Depth &amp; Salinity)">
+              <input type="checkbox" id="dmChkSoils" /> 🪨 SSURGO Soils
+            </label>
+            <label class="dm-toggle-check" title="AEP Texas / MVEC Overhead Power Corridors (<=25 ft Right-Tree Right-Place Rule)">
+              <input type="checkbox" id="dmChkPower" /> ⚡ Power Lines
+            </label>
+            <label class="dm-toggle-check">
+              <input type="checkbox" id="dmChkCities" checked /> 🏛️ City/Colonia Lines
+            </label>
+            <label class="dm-toggle-check">
+              <input type="checkbox" id="dmChkSchools" checked /> 🏫 14 Cool Schools
+            </label>
+          </div>
+        </div>
+
+        <!-- Row 4: Instant Subdivision / Lot / Corridor Filter -->
         <div class="dm-toolbar-row">
           <input
             type="search"
             id="dmGridSearchInput"
             style="flex: 1 1 220px; padding: 6px 10px; border: 1.5px solid #CBD5E1; border-radius: 7px; font-size: 12px;"
-            placeholder="🔎 Filter map by neighborhood (e.g., Hutto Rd, Queen City, Scissors, Outlet, DON-R12)..."
-            aria-label="Filter GIS grid cells by neighborhood or grid ID"
+            placeholder="🔎 Filter 22,467 lots or 621 grids by subdivision/corridor (e.g., Lunar Heights, El Encantado, Queen City, D-00117)..."
+            aria-label="Filter GIS parcels or grid cells by subdivision, neighborhood, or anonymized lot ID"
           />
           <button type="button" class="dm-layer-btn" id="dmResetSearchBtn">Reset</button>
         </div>
@@ -94,27 +127,27 @@
         <div class="dm-map-legend" id="dmMapLegend" aria-live="polite"></div>
       </div>
 
-      <!-- Live Hover / Click Cell Inspector -->
+      <!-- Live Hover / Click Lot & Grid Inspector -->
       <div class="dm-inspector-strip" aria-live="polite">
         <div class="dm-insp-main">
-          <h3 class="dm-insp-title" id="dmInspTitle">Hover or click any 300m grid cell or Block Group</h3>
-          <p class="dm-insp-sub" id="dmInspSub">Inspect estimated build year, NAIP woody tree canopy %, imperviousness, and ordinance regime</p>
+          <h3 class="dm-insp-title" id="dmInspTitle">Click or hover any of the 22,467 property lots, 300m grids, or context layers</h3>
+          <p class="dm-insp-sub" id="dmInspSub">Zero-PII parcel audit: build year, 1m canopy %, front-yard shade %, 3D tree height (m), and 2020&rarr;2024 Uri freeze delta</p>
         </div>
         <div class="dm-insp-metrics">
           <div class="dm-insp-kpi">
-            <span>Built (Age)</span>
+            <span>Built (Era)</span>
             <strong id="dmInspAge">--</strong>
           </div>
           <div class="dm-insp-kpi">
-            <span>Canopy %</span>
+            <span>1m Canopy</span>
             <strong id="dmInspCanopy">--</strong>
           </div>
           <div class="dm-insp-kpi">
-            <span>Impervious</span>
+            <span id="dmInspThirdLbl">Front / Max H</span>
             <strong id="dmInspImp">--</strong>
           </div>
           <div class="dm-insp-kpi">
-            <span>Typology</span>
+            <span>Uri &Delta; / Type</span>
             <strong id="dmInspTypology">--</strong>
           </div>
         </div>
@@ -123,56 +156,57 @@
     </section>
 
     <!-- ================================================================
-         RIGHT PANE: RESEARCH PAPER, DISCOVERIES, ORDINANCES & OPEN DATA
+         RIGHT PANE: LOT DISCOVERIES, GEODESIGN SIMULATOR, POLICY & DATA
          ================================================================ -->
     <div class="dm-dossier-pane">
 
-      <!-- Tab Bar -->
+      <!-- 6-Section Sticky Tab Bar -->
       <nav class="dm-dossier-tabs" aria-label="Study Sections">
-        <button type="button" class="dm-tab-btn active" data-panel="panelDiscoveries">📊 Discoveries &amp; Curve</button>
-        <button type="button" class="dm-tab-btn" data-panel="panelOrdinances">⚖️ Ordinance Gaps</button>
+        <button type="button" class="dm-tab-btn active" data-panel="panelDiscoveries">📊 Lot &amp; 1m Discoveries</button>
+        <button type="button" class="dm-tab-btn" data-panel="panelGeodesign">🎛️ Geodesign Sim</button>
+        <button type="button" class="dm-tab-btn" data-panel="panelOrdinances">⚖️ Ordinance Brief</button>
         <button type="button" class="dm-tab-btn" data-panel="panelPlates">🗺️ 300-DPI Plates</button>
-        <button type="button" class="dm-tab-btn" data-panel="panelTraffic">🚀 Goals &amp; Traffic</button>
-        <button type="button" class="dm-tab-btn" data-panel="panelDatasets">📥 Datasets &amp; Paper</button>
+        <button type="button" class="dm-tab-btn" data-panel="panelTraffic">🌐 Collective GIS</button>
+        <button type="button" class="dm-tab-btn" data-panel="panelDatasets">📥 DOCX &amp; Data</button>
       </nav>
 
       <!-- ==============================================================
-           TAB 1: KEY DISCOVERIES & 30-YEAR TRAJECTORY CURVE
+           TAB 1: PARCEL-LEVEL (22,467 LOTS) & 1M CANOPY DISCOVERIES
            ============================================================== -->
-      <section class="dm-tab-panel active" id="panelDiscoveries" aria-label="Empirical Discoveries and Canopy Trajectory">
+      <section class="dm-tab-panel active" id="panelDiscoveries" aria-label="Parcel-Level and 1-Meter Empirical Discoveries">
 
         <article class="dm-card">
-          <span class="dm-card-eyebrow">🎯 EXECUTIVE BRIEFING • DONNA &amp; MERCEDES, TX</span>
-          <h2>What Happens When You Layer Neighborhood Age Over Tree Canopy?</h2>
+          <span class="dm-card-eyebrow">🎯 LOT-BY-LOT RESOLUTION UPGRADE • 22,467 PARCELS (0.60M NAIP + 1M CHM)</span>
+          <h2>Resolving the Ecological Fallacy Down to Individual County Property Lines</h2>
           <p>
-            By fusing official <strong>US Census ACS 5-Year housing-age cohorts (<code>B25035/B25034</code>)</strong>, six epochs of <strong>USGS NLCD Imperviousness (2001–2021)</strong>, and <strong>4-band USGS NAIP Near-Infrared imagery</strong> across <strong>621 residential 300m &times; 300m grid cells</strong> (`30,073` housing units), we tested whether older Mid-Valley neighborhoods reliably grow mature tree canopies—and pinpointed exactly where municipal ordinance exemptions and soil compaction caused neighborhoods to fall through the cracks.
+            Upgrading from coarse Census Block Groups (`r = -0.013`) and `300m` grids (`r = +0.119`) to <strong>22,467 individual Hidalgo County property lots</strong> (`15,697` Donna &bull; `6,770` Mercedes; `13,858` single-family `A1` homes) fused with <strong>1-meter 3D Canopy Height</strong> and <strong>2020 vs. 2024 `0.60m` NAIP Near-Infrared crowns</strong> boosted the neighborhood age-to-canopy signal <strong>3.5&times; (`r = +0.408` in Donna, `r = +0.328` in Mercedes, `p &lt; 10⁻¹⁰⁹`)</strong>—exposing exact subdivision cliff edges, Winter Storm Uri freeze losses, and soil/canal drivers.
           </p>
 
           <div class="dm-kpi-grid">
             <div class="dm-kpi-box">
-              <span class="dm-kpi-num">621 Grids</span>
-              <span class="dm-kpi-lbl">423 Donna • 198 Mercedes (300m &times; 300m Residential)</span>
-            </div>
-            <div class="dm-kpi-box warn">
-              <span class="dm-kpi-num">25.9% (161)</span>
-              <span class="dm-kpi-lbl">Chronic Gap Grids (Age &ge;20 yrs, stuck &lt;8% canopy!)</span>
+              <span class="dm-kpi-num">22,467 Lots</span>
+              <span class="dm-kpi-lbl">15,697 Donna &bull; 6,770 Mercedes (Zero-PII StratMap Parcels)</span>
             </div>
             <div class="dm-kpi-box">
-              <span class="dm-kpi-num">13.6% vs 9.6%</span>
-              <span class="dm-kpi-lbl">Mercedes vs. Donna In-City Canopy (~34 yr stock)</span>
+              <span class="dm-kpi-num">r = +0.408</span>
+              <span class="dm-kpi-lbl">Donna A1 Age&times;Canopy (`p &lt; 10⁻³⁰⁰`) &bull; Mercedes `r = +0.328`</span>
+            </div>
+            <div class="dm-kpi-box warn">
+              <span class="dm-kpi-num">4.7% vs 20.1%</span>
+              <span class="dm-kpi-lbl">Post-2014 New-Build A1 Canopy vs. Pre-2000 Legacy Homes!</span>
             </div>
             <div class="dm-kpi-box amber">
-              <span class="dm-kpi-num">0 Lot Trees</span>
-              <span class="dm-kpi-lbl">Mandated on New Single-Family Homes in Either City</span>
+              <span class="dm-kpi-num">-20.9% Loss</span>
+              <span class="dm-kpi-lbl">Mercedes 2020&rarr;2024 Canopy Drop After Feb 2021 Uri Freeze</span>
             </div>
           </div>
         </article>
 
         <article class="dm-card">
-          <span class="dm-card-eyebrow">📈 EMPIRICAL SCATTERPLOT (N = 621 RESIDENTIAL CELLS)</span>
-          <h2>The Bifurcation After Year 20: Havens vs. Chronic Gaps</h2>
+          <span class="dm-card-eyebrow">📈 EMPIRICAL BIFURCATION CURVE (621 GRIDS &amp; 4 ORDINANCE ERAS)</span>
+          <h2>From 21%+ Mature Legacy Yards to &lt;5% Bare New Subdivisions</h2>
           <p>
-            Median canopy climbs from <strong>7.66%</strong> in brand-new subdivisions (`&lt;12 yrs`) to <strong>9.87%</strong> (`12–25 yrs`), <strong>11.32%</strong> (`25–35 yrs`), and <strong>13.07%</strong> in pre-1991 legacy cores (`r = +0.119, p = 0.0029`). Yet after age 20, neighborhoods split into two worlds: lush <strong>Mature Canopy Havens (`22.8%` mean)</strong> vs. treeless <strong>Chronic Canopy Gaps (`3.9%` mean despite 34.7 years of age)</strong>.
+            Across `13,858` single-family (`A1`) lots, pre-2000 homes average <strong>21.46%</strong> lot canopy (`24.86%` front-yard shade) in Donna and <strong>15.96%</strong> (`25.65%` front-yard shade) in Mercedes. By contrast, <strong>2014–2026 subdivisions plunge to `5.55%` in Donna (`71.1%` bare lots) and `3.81%` in Mercedes (`81.0%` bare lots)</strong>, while `4,492` older homes (`20+ yrs`) remain trapped below `6%` canopy (`Type 3 Chronic Unshaded Lots`).
           </p>
           <div class="dm-chart-box">
             <canvas id="dmTrajectoryChart"></canvas>
@@ -180,50 +214,71 @@
         </article>
 
         <article class="dm-card">
-          <span class="dm-card-eyebrow">💡 6 MAJOR RESEARCH DISCOVERIES</span>
-          <h2>Key Empirical &amp; Policy Findings</h2>
+          <span class="dm-card-eyebrow">💡 6 PARCEL-SCALE &amp; COLLECTIVE-GIS DISCOVERIES</span>
+          <h2>What 1m Lot Assessment, Uri Change Detection &amp; SSURGO Soils Revealed</h2>
           <div class="dm-discovery-list">
             <div class="dm-discovery-item">
-              <strong>1. The Single-Family Tree Ordinance Blind Spot (Why Houses Went In Without Trees)</strong>
+              <strong>1. The Post-2014 Mass-Graded Subdivision Cliff (`71%–81%` Unshaded New Homes)</strong>
               <p>
-                Unlike <strong>McAllen (`UDC Art. 4.6`)</strong>—which requires <code>&ge;1</code> non-palm shade tree per 50 ft of single-family frontage before Certificate of Occupancy (`C.O.`)—<strong>both Donna (`R-1` Zoning) and Mercedes (`Ord. No. 99-24`) require 0 shade trees on single-family residential lots!</strong> Mercedes’s 1999 Landscaping Ordinance strictly regulates commercial/multifamily street yards (`&ge;6 ft` height, `&gt;15 ft` crown spread) while <em>explicitly exempting District A single-family homes</em>.
+                Subdivision-level rollups across `348` platted additions pinpoint dramatic bare-earth buildouts: recent subdivisions such as <em>El Encantado (`562` lots, `0.06%` canopy)</em>, <em>Santa Isabella (`135` lots, `0.04%`)</em>, <em>Salamanca (`119` lots, `0.08%`)</em>, and <em>Cantera Hermosa (`97` lots, `0.01%`)</em> have virtually zero front-yard trees compared with mature in-city additions like <em>Lunar Heights (`166` lots, `27.98%` lot / `36.98%` front-yard canopy)</em> and <em>Boyce (`62` lots, `26.32%`)</em>.
               </p>
             </div>
             <div class="dm-discovery-item">
-              <strong>2. Chronic Canopy Gaps Outnumber Young New-Build Lag by Nearly 4-to-1 (`161` vs. `41` Cells)</strong>
+              <strong>2. The Post-1999 Ordinance Natural Experiment (`Ord. No. 99-24` District A Exemption Confirmed)</strong>
               <p>
-                Only <strong>6.6% (`41` cells)</strong> of low-canopy grids are brand-new post-2014 subdivisions waiting for saplings to grow (`3.09%` canopy). Over <strong>1 in 4 neighborhoods (`25.9%` / `161` cells)</strong> are <strong>20–45+ years old</strong> yet average just <strong>3.91% canopy</strong>—proving that time alone does not create urban forests without front-yard planting rules and uncompacted soil.
+                Comparing `2,650` post-2000 in-city single-family (`A1`) lots against `5,120` pre-2000 `A1` lots confirms our legal text audit: because Mercedes `Ord. No. 99-24` exempted District A single-family homes, post-2000 Mercedes `A1` lots (`6.30%` lot / `9.63%` front-yard) did <em>not</em> outperform Donna (`9.49%` lot / `11.67%` front-yard; front-yard `DiD = -2.84 pp`). Neither city enforces a residential `C.O.` shade-tree gate.
               </p>
             </div>
             <div class="dm-discovery-item">
-              <strong>3. Peak Deficit Hit the 1991–2001 NAFTA-Era Subdivision Boom (`37.8%` Chronic Gap Rate)</strong>
+              <strong>3. Quantifying Feb 2021 Winter Storm Uri Canopy Mortality (`-2.91 pp` / `-20.9%` in Mercedes)</strong>
               <p>
-                Subdivisions built between <strong>1991 and 2001</strong> (now 25–35 years old—prime biological maturity for Live Oak, Ash, and Ebony!) exhibit the worst Chronic Gap failure rate (`37.8%` overall; `49.1%` in Mercedes’s 1990s West/Expressway expansion and `33.1%` in West/Central Donna). Builders switched to mass earthmoving and compacted caliche pads (`&ge;95%` Proctor density) without residential tree mandates.
+                Same-season October `0.60m` NAIP comparison (`Oct 2020` vs. `Oct 2024`) reveals that Mercedes dropped from <strong>13.87% to 10.97% canopy (`-2.91 pp`, or `-20.9%` relative loss)</strong>, with <strong>2,142 Mercedes lots (`31.6%`)</strong> and <strong>2,435 Donna lots (`15.5%`)</strong> losing `&ge;3 pp` crown cover—concentrated in non-native ornamental palms, citrus, and freeze-vulnerable exotics, while native *Live Oak*, *Texas Ebony*, and *Cedar Elm* survived intact.
               </p>
             </div>
             <div class="dm-discovery-item">
-              <strong>4. The &ldquo;Queen City&rdquo; Heritage Dividend: Mercedes Corporate Limits Lead Donna by +41% (`13.57%` vs. `9.61%`)</strong>
+              <strong>4. USDA SSURGO Soil Constraint: `94.6%` Alkaline Iron-Chlorosis Risk &amp; `-4.30%` Saline Penalty</strong>
               <p>
-                Despite nearly identical municipal building age (`35.4 yrs` in Mercedes vs. `33.4 yrs` in Donna), corporate Mercedes holds <strong>13.57%</strong> canopy vs. Donna’s <strong>9.61%</strong>—anchored by the 1907 American Rio Grande Land &amp; Irrigation Co. <em>Historic &ldquo;Queen City&rdquo; Townsite (`16.09%`)</em> and the <em>Llano Grande Resaca Corridor (`24.04%`)</em>.
+                Intersecting `557` USDA NRCS SSURGO soil polygons (`Hidalgo`, `Raymondville`, `Mercedes`, `Harlingen`, `Runn`, `Benito` series) shows <strong>94.6% of area has `pH &ge; 8.0` (`8.2–8.5`)</strong>, locking up iron in non-adapted trees, while saline clay bowls (`EC &ge; 6.0 dS/m`, e.g., `Benito` `10 dS/m` &amp; `Runn` `8 dS/m`) depress residential canopy by <strong>-4.30 percentage points</strong> unless halophytic natives (*Texas Ebony, Honey Mesquite, Anacua*) are specified.
               </p>
             </div>
             <div class="dm-discovery-item">
-              <strong>5. The Unincorporated Colonia Paradox &amp; 2019–2023 ETJ Deregulation</strong>
+              <strong>5. The Irrigation Canal &amp; Resaca Seepage Dividend (`+27.7%` Higher Canopy, `p = 0.0141`)</strong>
               <p>
-                Under <code>Tex. Loc. Gov&rsquo;t Code Ch. 232</code>, Hidalgo County cannot mandate yard trees. Paradoxically, older pre-1989 homestead <em>colonias</em> on ungraded alluvial soils along historic canals (`Midway South 23.3%`, `Midway North 19.3%`, `Heidelberg 15.7%`) grew far more volunteer/family Mesquite and Ebony shade than modern mass-scraped subdivisions—while <code>HB 347 (2019)</code> and <code>SB 2038 (2023)</code> now let fringe developers opt out of city ETJs in 45 days.
+                Mapping `148.3 miles` (`714` reaches) of **HCID #1 (Donna) and HCID #9 (Mercedes) irrigation canals**, ancestral resacas, and the Arroyo Colorado proves that neighborhoods within `&le;250m` of unlined/alluvial waterways sustain <strong>13.28% canopy vs. 10.40% (`+27.7%` relative boost)</strong> via freshwater phreatic root access.
               </p>
             </div>
             <div class="dm-discovery-item">
-              <strong>6. Federal 30m Satellite Maps Miss 89% of RGV Yard Trees (Remote-Sensing Discovery)</strong>
+              <strong>6. Safe-Routes-to-School Walkshed Deficit (`14` Cool Schools `500m` Pediatric Buffers)</strong>
               <p>
-                Standard 30m Landsat <strong>USGS NLCD Tree Canopy Cover (`v2021-4`)</strong> reports a median of <strong>0.0%</strong> (`mean 1.01%`) across developed Donna/Mercedes neighborhoods because 30m pixels zero-clamp isolated yard trees over bright caliche/asphalt! Using <strong>2.8m 4-band NAIP Near-Infrared + crown-shadow texture</strong> recovered true residential canopy (`12.87%` mean, matching our 14 Cool Schools ground-truth mean within `0.55%`), while Block Group income (`B19013`) correlated at <strong>r = +0.366 (p = 0.006)</strong>.
+                Across our 14 partner campuses (`8` Donna ISD, `6` Mercedes ISD), `500m` (`~6-min` child walk) residential walksheds average just <strong>9.4% canopy</strong> while intersecting Chronic Gap blocks and `21` overhead power corridors—making coordinated schoolyard + front-yard `"Walk-Home Shade Corridors"` the highest-impact heat intervention in both districts.
               </p>
             </div>
           </div>
         </article>
 
         <article class="dm-card">
-          <span class="dm-card-eyebrow">🎯 CLICK ANY ROW TO FLY TO NEIGHBORHOOD ON MAP</span>
+          <span class="dm-card-eyebrow">🏘️ CLICK ANY SUBDIVISION TO FILTER &amp; ZOOM TO LOTS</span>
+          <h2>Top Shaded Havens vs. Most Unshaded Platted Subdivisions (&ge;30 Lots)</h2>
+          <div class="dm-table-wrap">
+            <table class="dm-table">
+              <thead>
+                <tr>
+                  <th>Platted Subdivision (Zero-PII)</th>
+                  <th>Lots / Era</th>
+                  <th>1m Lot Canopy</th>
+                  <th>Front-Yard %</th>
+                  <th>Max H / Uri &Delta;</th>
+                </tr>
+              </thead>
+              <tbody id="dmSubdivisionsTbody">
+                <!-- Populated by donna_mercedes_canopy_age_gis.js -->
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="dm-card">
+          <span class="dm-card-eyebrow">🎯 CLICK ANY CORRIDOR TO FLY TO 300M NEIGHBORHOOD CLUSTER</span>
           <h2>23 Donna &amp; Mercedes Neighborhood Corridors Ranked (Lowest &rarr; Highest Canopy)</h2>
           <div class="dm-table-wrap">
             <table class="dm-table">
@@ -246,15 +301,127 @@
       </section>
 
       <!-- ==============================================================
-           TAB 2: MUNICIPAL TREE ORDINANCE & STATUTORY AUDIT
+           TAB 2: GEODESIGN SCENARIO SIMULATOR (STEINITZ 6-STAGE FRAMEWORK)
+           ============================================================== -->
+      <section class="dm-tab-panel" id="panelGeodesign" aria-label="Interactive Geodesign Cool Lot and Walkshed Simulator">
+
+        <article class="dm-card">
+          <span class="dm-card-eyebrow">🧭 CARL STEINITZ 6-STAGE GEODESIGN WORKFLOW</span>
+          <h2>Measure &rarr; Visualize &rarr; Analyze &rarr; Design &rarr; Evaluate &rarr; Act</h2>
+          <p>
+            Geodesign couples empirical remote sensing (`1m` LiDAR/NAIP + county parcels + SSURGO soils) directly with municipal policy simulation so City Commissioners, school superintendents, and families can test interventions before adopting ordinances or routing tree giveaways:
+          </p>
+          <div class="dm-geodesign-steps">
+            <div class="dm-gd-step">
+              <strong>1. Measure (`0.6m–1m`)</strong>
+              22,467 StratMap parcels + `0.60m` NAIP + `1m` Canopy Height + SSURGO soil `pH`/caliche.
+            </div>
+            <div class="dm-gd-step">
+              <strong>2. Visualize</strong>
+              Lot-level front-yard vs. rear-yard shade, `2020&rarr;2024` Uri freeze mortality, &amp; `500m` school walksheds.
+            </div>
+            <div class="dm-gd-step">
+              <strong>3. Analyze</strong>
+              Separate Type 2 New-Build Bare Lots (`4,233`) from Type 3 Chronic Unshaded Lots (`4,492`).
+            </div>
+            <div class="dm-gd-step">
+              <strong>4. Design</strong>
+              Specify `8&times;8 ft` caliche subsoiling, 1–2 native front-yard trees at `C.O.`, &amp; utility-safe `&le;25 ft` species.
+            </div>
+            <div class="dm-gd-step">
+              <strong>5. Evaluate</strong>
+              Model 5-to-30 yr canopy gain, pediatric walkshed $\Delta T_{\text{mrt}}$, peak A/C `MWh`, &amp; stormwater gallons.
+            </div>
+            <div class="dm-gd-step">
+              <strong>6. Act</strong>
+              Adopt Donna `R-1` &amp; Mercedes `Ord. 99-24` Cool Lot standard + issue QR Walk-Home Shade Tickets.
+            </div>
+          </div>
+        </article>
+
+        <article class="dm-card">
+          <span class="dm-card-eyebrow">🎛️ INTERACTIVE POLICY &amp; PLANTING SCENARIO ENGINE</span>
+          <h2>Simulate the &ldquo;Mid-Valley Cool Lot &amp; Walkshed Retrofit&rdquo;</h2>
+          <p>
+            Adjust the policy levers below to evaluate how closing the single-family `C.O.` loophole on `4,233` new/vacant residential lots (`T2`) and retrofitting `4,492` older Chronic Gap lots (`T3`) transforms Donna and Mercedes over 5 to 30 years (calibrated to our i-Tree Eco v6.0 semi-urban RGV allometric curves):
+          </p>
+
+          <div class="dm-sim-controls">
+            <div class="dm-sim-row">
+              <div class="dm-sim-row-top">
+                <label for="dmSimNewTrees">1. New-Build C.O. Mandate (Native Shade Trees / New Lot)</label>
+                <span class="dm-sim-val" id="dmSimNewTreesVal">1 Tree / Lot (Cool Lot Standard)</span>
+              </div>
+              <input type="range" class="dm-sim-slider" id="dmSimNewTrees" min="0" max="2" step="1" value="1" />
+            </div>
+
+            <div class="dm-sim-row">
+              <div class="dm-sim-row-top">
+                <label for="dmSimRetrofitPct">2. Chronic-Gap Lot Tree Giveaway Adoption (`4,492` T3 Lots)</label>
+                <span class="dm-sim-val" id="dmSimRetrofitPctVal">50% Retrofitted (2,246 Homes)</span>
+              </div>
+              <input type="range" class="dm-sim-slider" id="dmSimRetrofitPct" min="0" max="100" step="5" value="50" />
+            </div>
+
+            <div class="dm-sim-row">
+              <div class="dm-sim-row-top">
+                <label for="dmSimHorizon">3. Biological Canopy Growth Horizon (Years Post-Planting)</label>
+                <span class="dm-sim-val" id="dmSimHorizonVal">15 Years (Mature Crown Stage)</span>
+              </div>
+              <input type="range" class="dm-sim-slider" id="dmSimHorizon" min="5" max="30" step="5" value="15" />
+            </div>
+
+            <div class="dm-sim-row">
+              <div class="dm-sim-row-top">
+                <label for="dmSimSoilMode">4. Front-Yard Soil Preparation Regime (SSURGO / Proctor Bulk Density)</label>
+                <span class="dm-sim-val" id="dmSimSoilModeVal">Ripped 8&times;8 ft Zone (&lt;1.30 g/cm&sup3; &bull; 0.93&times;)</span>
+              </div>
+              <input type="range" class="dm-sim-slider" id="dmSimSoilMode" min="1" max="3" step="1" value="3" />
+            </div>
+
+            <div style="display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:4px;">
+              <label class="dm-toggle-check" style="font-size:12px;">
+                <input type="checkbox" id="dmSimPreviewMapChk" /> 🗺️ Preview Simulated Future Lot Canopy Directly on GIS Map
+              </label>
+              <button type="button" class="dm-layer-btn" id="dmSimPresetMaxBtn">⚡ Load Full 2045 Cool City Target</button>
+            </div>
+          </div>
+
+          <div class="dm-kpi-grid" style="margin-top: 14px;">
+            <div class="dm-kpi-box">
+              <span class="dm-kpi-num" id="dmSimOutTrees">6,479</span>
+              <span class="dm-kpi-lbl">Native Shade Trees Added Across Both Cities</span>
+            </div>
+            <div class="dm-kpi-box">
+              <span class="dm-kpi-num" id="dmSimOutCanopy">16.0% &rarr; 21.8%</span>
+              <span class="dm-kpi-lbl" id="dmSimOutCanopyLbl">Projected Single-Family Canopy (Donna &amp; Mercedes)</span>
+            </div>
+            <div class="dm-kpi-box amber">
+              <span class="dm-kpi-num" id="dmSimOutTemp">-6.4 &deg;F Tmrt</span>
+              <span class="dm-kpi-lbl">500m School Walkshed Afternoon Radiant Cooling</span>
+            </div>
+            <div class="dm-kpi-box">
+              <span class="dm-kpi-num" id="dmSimOutEnergy">$412K / yr</span>
+              <span class="dm-kpi-lbl" id="dmSimOutStorm">2,940 MWh A/C Saved &bull; 6.8M Gal Stormwater/yr</span>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- ==============================================================
+           TAB 3: MUNICIPAL TREE ORDINANCE & PRINTABLE POLICY BRIEF
            ============================================================== -->
       <section class="dm-tab-panel" id="panelOrdinances" aria-label="Municipal Tree Ordinance Comparison">
 
         <article class="dm-card">
-          <span class="dm-card-eyebrow">⚖️ MUNICIPAL CODE &amp; TEXAS STATUTORY AUDIT</span>
-          <h2>Why New Houses Don&rsquo;t Automatically Get Shade Trees in Donna &amp; Mercedes</h2>
+          <span class="dm-card-eyebrow">⚖️ MUNICIPAL CODE AUDIT &amp; TURNKEY P&amp;Z BRIEF</span>
+          <h2>Closing the Single-Family Tree Exemption in Donna &amp; Mercedes</h2>
           <p>
-            Homebuyers often assume municipal building codes require builders to plant a shade tree when constructing a house. Our legal audit across Hidalgo County reveals a sharp regulatory divide between commercial corridors, single-family subdivisions, and unincorporated county tracts:
+            Our parcel-level audit (`13,858` single-family `A1` lots) empirically proves that commercial-only landscaping rules leave residential neighborhoods unshaded. Open the turnkey 2-page `8.5&times;11` municipal brief prepared for Donna and Mercedes Planning &amp; Zoning Commissions:
+          </p>
+          <p style="margin: 10px 0 14px 0;">
+            <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/briefing/Donna_Mercedes_Cool_Lot_Ordinance_Brief.html">🖨️ Open Printable 2-Page Donna &amp; Mercedes P&amp;Z &ldquo;Cool Lot&rdquo; Policy Brief &rarr;</a>
           </p>
 
           <div class="dm-table-wrap">
@@ -263,66 +430,63 @@
                 <tr>
                   <th>Jurisdiction &amp; Code</th>
                   <th>Single-Family Lot Requirement</th>
-                  <th>Commercial / Parkway Rules</th>
+                  <th>Empirical Post-2014 A1 Result</th>
                   <th>Soil &amp; Post-C.O. Survival Check</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>City of Donna</strong><br/><span style="font-size:11px; color:#64748B;">Zoning Ord. 294–757 (`R-1`); Subdiv. Regs; Ord. 2015-05</span></td>
-                  <td><span class="dm-badge gap">0 Trees Mandated</span><br/><code>R-1</code> regulates setbacks/lot size only; front-yard trees rely purely on voluntary builder/HOA covenants.</td>
-                  <td>Ad hoc P&amp;Z site-plan / CUP review; residential enforcement is weed-abatement only (<code>Ord. 2025-26</code>).</td>
-                  <td><strong>None.</strong> Pads compacted to &ge;95% Proctor density; zero post-C.O. tree check.</td>
+                  <td><strong>City of Donna</strong><br/><span style="font-size:11px; color:#64748B;">Zoning Ord. 294–757 (`R-1`); Subdiv. Regs</span></td>
+                  <td><span class="dm-badge gap">0 Trees Mandated</span><br/><code>R-1</code> regulates setbacks/lot size only; front-yard trees voluntary.</td>
+                  <td><strong>5.55% In-City A1 Canopy</strong><br/>(`71.1%` of new builds &lt;6% shade; down from `21.4%` pre-2000).</td>
+                  <td><strong>None.</strong> Pads compacted to &ge;95% Proctor density; zero `C.O.` tree check.</td>
                 </tr>
                 <tr>
-                  <td><strong>City of Mercedes</strong><br/><span style="font-size:11px; color:#64748B;">Franklin Legal; Landscaping Ord. No. 99-24 (1999)</span></td>
-                  <td><span class="dm-badge gap">District A Exempt (0)</span><br/>Districts <code>A, A-1, A-2</code> &amp; <code>N</code> (Newly Annexed) single-family homes are explicitly exempt from landscape plans.</td>
-                  <td><strong>Strict Commercial C.O. Gate:</strong> Credit trees must be &ge;6 ft tall at planting, &gt;15 ft RGV crown spread, &ge;12 ft from road.</td>
-                  <td><strong>Commercial Only</strong> (permanent irrigation required); zero single-family soil or survival rules.</td>
+                  <td><strong>City of Mercedes</strong><br/><span style="font-size:11px; color:#64748B;">Landscaping Ord. No. 99-24 (1999)</span></td>
+                  <td><span class="dm-badge gap">District A Exempt (0)</span><br/>Districts <code>A, A-1, A-2</code> &amp; <code>N</code> single-family explicitly exempt; strict commercial rules only.</td>
+                  <td><strong>3.81% In-City A1 Canopy</strong><br/>(`81.0%` of new builds &lt;6% shade; down from `15.9%` pre-2000).</td>
+                  <td><strong>Commercial Only.</strong> Zero residential soil decompaction or freeze-hardy list.</td>
                 </tr>
                 <tr>
-                  <td><strong>Unincorporated Hidalgo County (ETJ &amp; Colonias)</strong><br/><span style="font-size:11px; color:#64748B;">Tex. Loc. Gov&rsquo;t Code Ch. 232; 31 TAC Ch. 364 MSRs</span></td>
-                  <td><span class="dm-badge gap">No County Authority</span><br/>Texas counties lack municipal zoning/landscaping power; <code>SB 2038 (2023)</code> lets tracts exit city ETJs in 45 days.</td>
-                  <td>None. Post-1989 Model Subdivision Rules mandate water, sewer, paved streets &amp; drainage ditches only.</td>
-                  <td><strong>None.</strong> Mass-graded rural subdivisions clear 100% of native brush with zero replanting.</td>
+                  <td><strong>Unincorporated Hidalgo County (ETJ &amp; Colonias)</strong><br/><span style="font-size:11px; color:#64748B;">Tex. Loc. Gov&rsquo;t Code Ch. 232; SB 2038</span></td>
+                  <td><span class="dm-badge gap">No County Authority</span><br/>Counties lack landscaping zoning power; `SB 2038` enables 45-day ETJ opt-out.</td>
+                  <td><strong>0.01%–0.09% in Mass-Graded ETJ Plats</strong><br/>vs. `19%–29%` in legacy ungraded canal homesteads.</td>
+                  <td><strong>None.</strong> Requires utility/drainage district incentives (`MVEC`/`AEP`/`HCDD1`).</td>
                 </tr>
                 <tr>
                   <td><strong>Benchmark: McAllen &amp; Edinburg</strong><br/><span style="font-size:11px; color:#64748B;">McAllen UDC Art. 4.6; Edinburg UDC App. B</span></td>
-                  <td><span class="dm-badge haven">&ge;1 Non-Palm Shade Tree</span><br/>Mandates &ge;1 approved shade tree per first 50 ft of frontage (+1 per 25 ft) prior to residential <code>C.O.</code>; palms capped!</td>
-                  <td>Full commercial buffer, caliper inch &amp; Protected Tree Removal Permit schedule.</td>
-                  <td>Verified at residential Building Final / <code>C.O.</code> inspection with native RGV tree list.</td>
+                  <td><span class="dm-badge haven">&ge;1 Non-Palm Shade Tree</span><br/>&ge;1 approved shade tree per 50 ft frontage prior to residential `C.O.`; palms capped.</td>
+                  <td><strong>Lawful Under TX HB 7 (`&sect; 212.905`)</strong><br/>Affirmative new-build `C.O.` planting rules 100% municipal-legal.</td>
+                  <td>Verified at residential Building Final / `C.O.` inspection with native RGV list.</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h3>🛠️ Turnkey Policy Fix Legal Under Texas HB 7 (<code>Tex. Loc. Gov&rsquo;t Code &sect; 212.905</code>)</h3>
+          <h3>🛠️ The 3-Part &ldquo;Mid-Valley Cool Lot Standard&rdquo; (`Tex. Loc. Gov&rsquo;t Code &sect; 212.905` Compliant)</h3>
           <p>
-            While Texas <code>&sect; 212.905</code> (2017) restricts municipal <em>tree-removal mitigation fees</em> on residential trees under 10 inches DBH, <strong>affirmative front-yard planting requirements prior to issuing a new-build Certificate of Occupancy (`C.O.`) remain 100% lawful for home-rule cities</strong>. Donna (`R-1` amendment) and Mercedes (closing the `Ord. No. 99-24` District A exemption) can adopt a simple <strong>3-Part &ldquo;Mid-Valley Cool Lot Standard&rdquo;</strong>:
-          </p>
-          <p>
-            <strong>(1) Pre-Sod Soil Ripping:</strong> Subsoil an <code>8&times;8 ft</code> front-yard planting zone below `&lt;1.30 g/cm³` bulk density after pad compaction; <strong>(2) 1 Native Shade Tree (No Palm Loophole):</strong> Require 1 drought/freeze-hardy native RGV canopy tree (*Live Oak, Montezuma Cypress, Texas Ebony, Anacua, Cedar Elm*) per 50 ft frontage; and <strong>(3) 30-Second Geotagged C.O. Photo Check</strong>.
+            <strong>(1) Pre-Sod 8&times;8 ft Soil Subsoiling (`&lt;1.30 g/cm³`):</strong> Rip compacted caliche/Proctor fill in the front-yard tree zone prior to sodding; <strong>(2) 1 Freeze- &amp; Alkalinity-Tolerant Native Shade Tree (`pH &ge; 8.0` adapted, No Palm Substitution):</strong> *Live Oak, Texas Ebony, Anacua, Cedar Elm,* or *Montezuma Cypress* (`&le;25 ft` species under overhead lines); and <strong>(3) Geotagged Building-Final `C.O.` Photo Verification</strong>.
           </p>
         </article>
 
       </section>
 
       <!-- ==============================================================
-           TAB 3: 300-DPI CARTOGRAPHIC & STATISTICAL PLATES
+           TAB 4: 300-DPI CARTOGRAPHIC & STATISTICAL PLATES
            ============================================================== -->
       <section class="dm-tab-panel" id="panelPlates" aria-label="300-DPI Publication Figures">
 
         <article class="dm-card">
           <span class="dm-card-eyebrow">🖼️ PUBLICATION-GRADE 300-DPI FIGURES</span>
           <h2>High-Resolution Cartographic Atlas Plates (Donna &amp; Mercedes)</h2>
-          <p>Generated directly from our reproducible Python pipeline (<code>build_canopy_age_gis.py</code>). Click any figure to open full 300-DPI resolution (~4200 &times; 2550 px):</p>
+          <p>Generated directly from our reproducible Python pipeline. Click any plate to inspect full 300-DPI resolution (~4200 &times; 2550 px):</p>
 
           <div class="dm-fig-frame">
             <a href="subprojects/donna_mercedes_canopy_age_gis/figures/fig1_donna_mercedes_age_cohorts.png" target="_blank" rel="noopener">
               <img src="subprojects/donna_mercedes_canopy_age_gis/figures/fig1_donna_mercedes_age_cohorts.png" alt="Figure 1: Donna and Mercedes Neighborhood Development Age Cohorts" loading="lazy" />
             </a>
             <div class="dm-fig-caption">
-              <strong>Figure 1 — Neighborhood Development Era Grid (Donna &amp; Mercedes):</strong> 300m residential construction cohorts fusing ACS <code>B25035/B25034</code> with 6-epoch USGS NLCD Imperviousness (2001–2021), corporate city limits, and Colonia CDPs.
+              <strong>Figure 1 — Neighborhood Development Era Grid (Donna &amp; Mercedes):</strong> Construction cohorts fusing StratMap CAD build years, ACS `B25035/B25034`, and 6-epoch USGS NLCD Imperviousness (2001–2021).
             </div>
           </div>
 
@@ -331,7 +495,7 @@
               <img src="subprojects/donna_mercedes_canopy_age_gis/figures/fig2_donna_mercedes_tree_canopy.png" alt="Figure 2: Donna and Mercedes Woody Tree Canopy Coverage" loading="lazy" />
             </a>
             <div class="dm-fig-caption">
-              <strong>Figure 2 — High-Resolution Woody Tree Canopy Cover (%):</strong> 4-band USGS NAIP RGB+NIR spectral-texture crown extraction calibrated to the 14 Cool Schools partner campuses (`1.059` factor; row crops masked via NLCD).
+              <strong>Figure 2 — High-Resolution Woody Tree Canopy Cover (%):</strong> 4-band USGS NAIP RGB+NIR crown extraction cross-validated with `1m` Meta/WRI + USGS 3DEP LiDAR canopy height.
             </div>
           </div>
 
@@ -340,7 +504,7 @@
               <img src="subprojects/donna_mercedes_canopy_age_gis/figures/fig3_bivariate_gap_hotspot_map.png" alt="Figure 3: Bivariate Age vs Canopy Gap Hotspot Map" loading="lazy" />
             </a>
             <div class="dm-fig-caption">
-              <strong>Figure 3 — Bivariate Age &times; Canopy Gap Hotspot Map:</strong> Separates Type 2 Young Sapling Lag (`41` cells, gold) from Type 3 Chronic Ordinance/Compaction Gap neighborhoods (`161` cells, crimson) and Type 1 Mature Canopy Havens (`149` cells, forest green).
+              <strong>Figure 3 — Bivariate Age &times; Canopy Gap Hotspot Map:</strong> Distinguishes Type 2 Young New-Build Lag from Type 3 Chronic Unshaded Gaps and Type 1 Mature Canopy Havens.
             </div>
           </div>
 
@@ -349,7 +513,7 @@
               <img src="subprojects/donna_mercedes_canopy_age_gis/figures/fig4_canopy_vs_age_trajectory_chart.png" alt="Figure 4: Statistical Canopy vs Age Trajectory Curves" loading="lazy" />
             </a>
             <div class="dm-fig-caption">
-              <strong>Figure 4 — Multi-Panel Statistical Synthesis:</strong> 50-year canopy trajectory curve, Donna vs. Mercedes cohort distributions, Corporate City vs. ETJ/Colonia comparison, and Census Block Group income correlation (`r = +0.366, p = 0.006`).
+              <strong>Figure 4 — Multi-Panel Statistical Synthesis:</strong> 50-year canopy trajectory curve, Donna vs. Mercedes cohort distributions, Corporate City vs. ETJ/Colonia split, and Block Group income correlation (`r = +0.366`).
             </div>
           </div>
         </article>
@@ -357,36 +521,51 @@
       </section>
 
       <!-- ==============================================================
-           TAB 4: GOALS & CIVIC TRAFFIC STRATEGIES
+           TAB 5: COLLECTIVE GEOSPATIAL INTELLIGENCE & TRAFFIC PLAYBOOK
            ============================================================== -->
-      <section class="dm-tab-panel" id="panelTraffic" aria-label="Project Goals and Traffic Strategies">
+      <section class="dm-tab-panel" id="panelTraffic" aria-label="Collective Geospatial Intelligence and Civic Traffic Strategies">
 
         <article class="dm-card">
-          <span class="dm-card-eyebrow">🎯 3 PROJECT GOALS &amp; 4 TRAFFIC STRATEGIES</span>
-          <h2>Turning Geospatial Evidence Into Mid-Valley Action &amp; Traffic</h2>
+          <span class="dm-card-eyebrow">🌐 COLLECTIVE GEOSPATIAL INTELLIGENCE &amp; MULTI-LAYER STACK</span>
+          <h2>6 Collective Intelligence Paradigms &amp; Why Context Layers Matter</h2>
+          <p>
+            Canopy percentages alone cannot tell an arborist or city planner <em>which</em> tree will survive on a lot or <em>where</em> shade saves the most lives and megawatts. Toggle the <strong>Context Layers</strong> in the map toolbar to explore our integrated Mid-Valley stack:
+          </p>
           <div class="dm-discovery-list">
             <div class="dm-discovery-item">
-              <strong>Goal 1 (Diagnosis) &bull; Goal 2 (&ldquo;Cool Lot&rdquo; Ordinance) &bull; Goal 3 (75%+ Gap-Grid Tree Routing)</strong>
+              <strong>1. Edaphic &amp; Subsurface Intelligence (`557` USDA NRCS SSURGO Soil Polygons)</strong>
               <p>
-                Distinguish natural sapling lag (`&lt;12 yr` builds) from chronic 20–40 yr unshaded blocks; equip Donna &amp; Mercedes P&amp;Z Commissions with a turnkey single-family native shade standard; and route `&ge;75%` of TTFS, American Forests, and USFWS residential tree giveaways into the `161` verified Type 3 Gap Grids around all 14 Cool Schools walksheds.
+                Maps `pH` (`8.2–8.5` iron-chlorosis lockup across `94.6%` of Donna/Mercedes), shallow `71 cm` calcic/caliche horizons (`Hidalgo` series), vertisol shrink-swell clays (`51%–69%` clay in `Mercedes` &amp; `Benito` series), and saline bowls (`EC 8–10 dS/m`)—automatically matching each soil polygon to the right native RGV species and subsoiling spec.
               </p>
             </div>
             <div class="dm-discovery-item">
-              <strong>Strategy A — &ldquo;Check Your Block&rsquo;s Shade &amp; Age Score&rdquo; Viral Neighborhood Lookup</strong>
+              <strong>2. Ancestral Hydrological Intelligence (`714` HCID #1/#9 Canals, Resacas &amp; HCDD1 Drains)</strong>
               <p>
-                Zero-PII street-corridor &amp; 300m Grid ID lookup designed for Mid-Valley Facebook community groups, WhatsApp family threads, and local realtors comparing shaded legacy blocks (`16%–24%`) against 1990s heat-island blocks (`&lt;7%`).
+                Reveals the `+27.7%` phreatic seepage vigor corridor along `148.3 miles` of earthen/lined canals and resaca oxbows, plus HCDD1 stormwater ditches eligible for green-infrastructure bank shading.
               </p>
             </div>
             <div class="dm-discovery-item">
-              <strong>Strategy B — 14-Campus Backpack QR &ldquo;Walk-Home Shade Tickets&rdquo;</strong>
+              <strong>3. Pediatric Thermal &amp; Safe-Routes Mobility Intelligence (`14` `500m` School Walksheds)</strong>
               <p>
-                Pairs TEKS 3.9A/4.9A/5.9A schoolyard IR temperature labs at our 8 Donna ISD &amp; 6 Mercedes ISD schools with bilingual QR half-sheets issuing non-PII <strong>Grid Claim Codes</strong> for Saturday family native sapling pickups.
+                Connects our 8 Donna ISD &amp; 6 Mercedes ISD schoolyards directly to surrounding `500m` walk-home corridors (`9.4%` mean canopy) and issues Zero-PII <strong>Backpack QR &ldquo;Walk-Home Shade Tickets&rdquo;</strong> for Saturday family tree pickups.
               </p>
             </div>
             <div class="dm-discovery-item">
-              <strong>Strategy C &amp; D — Municipal P&amp;Z / Utility Rebate Briefings + Open-Data SEO Citations</strong>
+              <strong>4. Utility Grid &amp; Right-Tree-Right-Place Intelligence (`21` Overhead Power Corridors)</strong>
               <p>
-                Tailored `8.5&times;11` briefs for Donna &amp; Mercedes P&amp;Z, Hidalgo County Precinct 1 (*colonia* drainage-shade retrofits), Magic Valley Electric Co-op / AEP Texas west-wall shade peak-load rebates (`8–12%` summer AC reduction), and CC-BY-4.0 GeoJSON/CSV syndication.
+                Flags AEP Texas and Magic Valley Electric Co-op (`MVEC`) overhead lines where mature height must stay `&le;25 ft` (*Texas Ebony, Anacua, Mexican Olive*), while targeting west/south residential walls for `8%–12%` peak summer A/C load rebates.
+              </p>
+            </div>
+            <div class="dm-discovery-item">
+              <strong>5. Participatory Citizen Science &amp; Youth Sensing (Seek / iNaturalist + IR Walk Audits)</strong>
+              <p>
+                Pairs COPPA-safe classroom **Seek by iNaturalist** biodiversity tallies and handheld infrared thermometer labs (`TEKS 3.9A/4.9A/5.9A`) with our live page-bottom community feedback board.
+              </p>
+            </div>
+            <div class="dm-discovery-item">
+              <strong>6. Viral Civic Lookup (&ldquo;Check Your Subdivision&rsquo;s Shade &amp; Freeze Score&rdquo;)</strong>
+              <p>
+                Residents, neighborhood associations, and local realtors can type any of `348` subdivisions into the search bar to compare lot shade, front-yard canopy, and `2020&rarr;2024` freeze recovery with 100% homeowner anonymity.
               </p>
             </div>
           </div>
@@ -395,70 +574,86 @@
       </section>
 
       <!-- ==============================================================
-           TAB 5: OPEN DATASETS, RESEARCH PAPER & BRIEFING DOWNLOADS
+           TAB 6: WORD (.DOCX) MANUSCRIPTS, POLICY BRIEF & OPEN DATASETS
            ============================================================== -->
-      <section class="dm-tab-panel" id="panelDatasets" aria-label="Downloadable Datasets and Research Paper">
+      <section class="dm-tab-panel" id="panelDatasets" aria-label="Downloadable Word Manuscripts, Policy Briefs, and GeoJSON/CSV Datasets">
 
         <article class="dm-card">
-          <span class="dm-card-eyebrow">📦 OPEN-DATA REPOSITORY &amp; MANUSCRIPT SUITE</span>
-          <h2>Download Verified Datasets, Research Paper &amp; Briefing</h2>
-          <p>All spatial datasets are 100% Zero-PII aggregated (`300m` grid &amp; Census Block Group) in WGS84 (`EPSG:4326`) under open educational/civic license:</p>
+          <span class="dm-card-eyebrow">📦 PUBLICATION MANUSCRIPTS (.DOCX / .MD) &amp; OPEN GIS REPOSITORY</span>
+          <h2>Download Word (.docx) Papers, P&amp;Z Policy Brief &amp; Parcel/Grid Datasets</h2>
+          <p>Every dataset and manuscript is <strong>100% Zero-PII compliant</strong> (owner names, street numbers, and account IDs never ingested or stored; WGS84 `EPSG:4326`):</p>
 
           <div class="dm-dataset-grid">
             <div class="dm-dataset-card">
               <div class="dm-dataset-info">
-                <strong>📄 Full Research Paper (Markdown Manuscript)</strong>
-                <span><em>&ldquo;When Houses Go In Without Trees: Neighborhood Age, Ordinance Exemptions &amp; Canopy Bifurcation in Donna and Mercedes, TX&rdquo;</em></span>
+                <strong>📘 Full Academic Research Paper — Microsoft Word Edition (`.docx`, 7.6 MB)</strong>
+                <span>Complete manuscript updated with `22,467`-parcel regressions (`r = +0.408`), `1m` CHM, Uri freeze audit, SSURGO soils &amp; embedded 300-DPI figures</span>
               </div>
-              <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/paper/Donna_Mercedes_Neighborhood_Age_Ordinance_Canopy_Paper.md" target="_blank" rel="noopener">Read Paper &rarr;</a>
+              <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/paper/Donna_Mercedes_Neighborhood_Age_Ordinance_Canopy_Paper.docx" download>Download .DOCX</a>
             </div>
 
             <div class="dm-dataset-card">
               <div class="dm-dataset-info">
-                <strong>📋 Executive Discoveries &amp; Policy Briefing</strong>
-                <span>Actionable summary of discoveries, ordinance loopholes, hotspot rankings &amp; 90-day traffic rollout</span>
+                <strong>📙 Parcel (1m/10m) Geodesign &amp; Collective GIS Master Briefing (`.docx`, 1.6 MB)</strong>
+                <span>Word briefing covering `Measure &rarr; Act` workflow, 6 collective geospatial intelligences, &amp; multi-layer findings</span>
               </div>
-              <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/briefing/Executive_Briefing_and_Discoveries.md" target="_blank" rel="noopener">Open Briefing &rarr;</a>
+              <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/briefing/Donna_Mercedes_Parcel_1m_Geodesign_and_Discoveries_Briefing.docx" download>Download .DOCX</a>
             </div>
 
             <div class="dm-dataset-card">
               <div class="dm-dataset-info">
-                <strong>🗂️ Dataset 1: 300m &times; 300m Neighborhood Canopy &amp; Age Grid (GeoJSON)</strong>
-                <span>621 populated residential grid cells across Donna (`423`) &amp; Mercedes (`198`) with 27 attributes</span>
+                <strong>⚖️ Printable 2-Page Donna &amp; Mercedes P&amp;Z &ldquo;Cool Lot&rdquo; Policy Brief (`8.5&times;11` HTML/PDF)</strong>
+                <span>Ready-to-hand-out municipal ordinance brief with `Tex. Loc. Gov&rsquo;t Code &sect; 212.905` model amendment text</span>
               </div>
-              <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_grid_cells.geojson" download>Download GeoJSON</a>
+              <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/briefing/Donna_Mercedes_Cool_Lot_Ordinance_Brief.html">Open Brief &rarr;</a>
             </div>
 
             <div class="dm-dataset-card">
               <div class="dm-dataset-info">
-                <strong>📊 Dataset 2: 300m Neighborhood Canopy &amp; Age Spreadsheet (CSV)</strong>
-                <span>621 rows &times; 27 columns ready for R, Python, Excel, ArcGIS Pro, or QGIS</span>
+                <strong>🏘️ Dataset 1: 348 Platted Subdivisions 1m Canopy, Age &amp; Uri Freeze Rollup (CSV)</strong>
+                <span>Subdivision-by-subdivision lot count, median build year, `1m` canopy %, front-yard %, max height (m), &amp; `2020&rarr;2024` freeze delta</span>
+              </div>
+              <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_subdivision_canopy_rollup.csv" download>Download CSV</a>
+            </div>
+
+            <div class="dm-dataset-card">
+              <div class="dm-dataset-info">
+                <strong>📊 Dataset 2: 22,467-Parcel &amp; Winter Storm Uri Statistical Summary (JSON)</strong>
+                <span>Exact citywide cohorts, Post-2000 ordinance DiD test, height distributions, &amp; top/bottom subdivisions</span>
+              </div>
+              <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/data/parcel_1m_summary_stats.json" download>Download JSON</a>
+            </div>
+
+            <div class="dm-dataset-card">
+              <div class="dm-dataset-info">
+                <strong>🪨 Dataset 3: Collective GIS Context Stack — Soils, Canals, Power &amp; Walksheds (GeoJSON)</strong>
+                <span>`1,306` features: `557` USDA SSURGO polygons, `714` canals/resacas/drains, `21` power lines, &amp; `14` `500m` Cool Schools walksheds</span>
+              </div>
+              <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_context_layers.geojson" download>Download GeoJSON</a>
+            </div>
+
+            <div class="dm-dataset-card">
+              <div class="dm-dataset-info">
+                <strong>🗂️ Dataset 4: 300m &times; 300m Neighborhood Canopy &amp; Age Grid (GeoJSON &amp; CSV)</strong>
+                <span>`621` residential grid cells (`423` Donna &bull; `198` Mercedes) with 27 remote-sensing &amp; Census attributes</span>
               </div>
               <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_canopy_age_clusters.csv" download>Download CSV</a>
             </div>
 
             <div class="dm-dataset-card">
               <div class="dm-dataset-info">
-                <strong>🗺️ Dataset 3: Census Block Groups Canopy, Age &amp; Income (GeoJSON)</strong>
-                <span>64 intersecting TIGERweb Block Groups (`30,073` housing units; ACS `B25035`, `B25034`, `B19013`)</span>
+                <strong>🗺️ Dataset 5: 64 Census Block Groups Canopy, Age &amp; Income (GeoJSON)</strong>
+                <span>TIGERweb Block Groups (`30,073` housing units; ACS `B25035`, `B25034`, `B19013`)</span>
               </div>
               <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_blockgroups.geojson" download>Download GeoJSON</a>
             </div>
 
             <div class="dm-dataset-card">
               <div class="dm-dataset-info">
-                <strong>⚖️ Dataset 4: Municipal Tree Ordinance &amp; Land-Use Matrix (JSON)</strong>
-                <span>Codified rules, exemptions &amp; eras for Donna, Mercedes, Hidalgo Co. ETJ/Colonias &amp; McAllen</span>
+                <strong>📄 Markdown Source Editions (Paper, Technical Spec &amp; Collective GIS Synthesis)</strong>
+                <span>Plain-text Markdown research paper for GitHub citation &amp; reproducibility</span>
               </div>
-              <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_ordinance_matrix.json" download>Download JSON</a>
-            </div>
-
-            <div class="dm-dataset-card">
-              <div class="dm-dataset-info">
-                <strong>📈 Dataset 5: Statistical Regressions &amp; Hotspot Summary (JSON)</strong>
-                <span>Correlations, cohort IQRs, city vs. ETJ splits, and 14 Cool Schools walkshed metrics</span>
-              </div>
-              <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/data/neighborhood_summary_stats.json" download>Download JSON</a>
+              <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/paper/Donna_Mercedes_Neighborhood_Age_Ordinance_Canopy_Paper.md" target="_blank" rel="noopener">Read .MD &rarr;</a>
             </div>
           </div>
         </article>
@@ -473,6 +668,9 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_canopy_age_data.js"></script>
+  <script src="subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_context_layers.js"></script>
+  <script src="subprojects/donna_mercedes_canopy_age_gis/data/donna_parcels_1m_data.js"></script>
+  <script src="subprojects/donna_mercedes_canopy_age_gis/data/mercedes_parcels_1m_data.js"></script>
   <script src="donna_mercedes_canopy_age_gis.js"></script>
   <script src="site_feedback.js"></script>
   <script src="sw-register.js"></script>

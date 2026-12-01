@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="../../../assets/utrgv-agroecology.png" />
+  <title>Mid-Valley Cool Lot Standard — Municipal P&amp;Z Policy Brief (Donna &amp; Mercedes, TX)</title>
+  <meta name="description" content="2-page 8.5x11 US Letter Municipal Planning & Zoning Policy Brief for the City of Donna (R-1 Zoning) and City of Mercedes (Ord. No. 99-24 District A) detailing empirical Chronic Canopy Gap findings and the 3-Part Mid-Valley Cool Lot Standard." />
+  <meta name="author" content="UTRGV Agroecology & Texas Trees Foundation" />
+  <style>
+    @page {
+      size: letter portrait;
+      margin: 0.36in 0.42in;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    :root {
+      --navy: #0c2340;
+      --forest: #1b4d3e;
+      --forest-soft: #eef5f2;
+      --copper: #b45309;
+      --crimson-soft: #fef2f2;
+      --crimson-ink: #991b1b;
+      --slate: #334155;
+      --muted: #52606d;
+      --ink: #1a202c;
+      --border: #cbd5e1;
+      --paper-bg: #ebe7de;
+      --sheet-bg: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper-bg);
+      color: var(--ink);
+      font-family: Calibri, "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 8.9pt;
+      line-height: 1.3;
+    }
+
+    /* Screen-only Top Action Bar */
+    .screen-toolbar {
+      max-width: 8.5in;
+      margin: 14px auto 0 auto;
+      padding: 9px 14px;
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 7px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(12, 35, 64, 0.18);
+    }
+
+    .toolbar-brand {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tb-link,
+    .tb-btn {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 4px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      transition: background 0.15s ease;
+    }
+
+    .tb-link:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .tb-btn {
+      background: #1b4d3e;
+      border-color: #86efac;
+      color: #ffffff;
+    }
+
+    .tb-btn:hover {
+      background: #143d30;
+    }
+
+    /* 8.5" x 11" Letter Sheets */
+    main.brief-packet {
+      padding: 10px 0 28px 0;
+    }
+
+    .letter-sheet {
+      width: 8.5in;
+      min-height: 10.25in;
+      margin: 0 auto 18px auto;
+      background: var(--sheet-bg);
+      padding: 0.38in 0.44in;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet-page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    /* Executive Header */
+    .exec-banner {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 9px 13px;
+      border-top: 3.5px solid var(--forest);
+      border-bottom: 4px solid var(--forest);
+      border-radius: 3px;
+      margin-bottom: 7px;
+    }
+
+    .exec-kicker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #86efac;
+      margin-bottom: 3px;
+    }
+
+    .exec-banner h1 {
+      margin: 0 0 2px 0;
+      font-size: 13.4pt;
+      line-height: 1.15;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .exec-subtitle {
+      margin: 0;
+      font-size: 8.3pt;
+      color: #e2e8f0;
+    }
+
+    /* Audience & Purpose Strip */
+    .audience-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--forest-soft);
+      border-left: 4px solid var(--forest);
+      border-top: 1px solid #d1e2dc;
+      border-right: 1px solid #d1e2dc;
+      border-bottom: 1px solid #d1e2dc;
+      padding: 5px 9px;
+      margin-bottom: 7px;
+      font-size: 8.2pt;
+    }
+
+    /* 4-KPI Metric Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .kpi-card {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 3px;
+      padding: 5px 7px;
+      background: #f8fafc;
+    }
+
+    .kpi-card.alert {
+      border-top-color: var(--crimson-ink);
+      background: var(--crimson-soft);
+    }
+
+    .kpi-card.forest {
+      border-top-color: var(--forest);
+      background: var(--forest-soft);
+    }
+
+    .kpi-num {
+      font-size: 12pt;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .kpi-card.alert .kpi-num {
+      color: var(--crimson-ink);
+    }
+
+    .kpi-card.forest .kpi-num {
+      color: var(--forest);
+    }
+
+    .kpi-label {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin: 1px 0 2px 0;
+    }
+
+    .kpi-detail {
+      font-size: 7.5pt;
+      color: var(--muted);
+      line-height: 1.22;
+    }
+
+    /* Section Headings */
+    h2.sec-title {
+      margin: 6px 0 4px 0;
+      padding-bottom: 2px;
+      border-bottom: 1.5px solid var(--forest);
+      font-size: 9.8pt;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    /* Tables */
+    table.policy-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 7px;
+      font-size: 7.8pt;
+      line-height: 1.22;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    table.policy-tbl th {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 4px 6px;
+      border: 1px solid var(--navy);
+    }
+
+    table.policy-tbl td {
+      padding: 4px 6px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.policy-tbl tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    table.policy-tbl tr.benchmark-row td {
+      background: var(--forest-soft);
+    }
+
+    table.policy-tbl tr.excluded-row td {
+      background: var(--crimson-soft);
+      color: #7f1d1d;
+    }
+
+    .badge-zero {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 800;
+      font-size: 7.3pt;
+    }
+
+    .badge-ok {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 800;
+      font-size: 7.3pt;
+    }
+
+    /* Visual Evidence + Hotspots Split Row */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 8px;
+      margin-bottom: 5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .fig-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 5px;
+      background: #ffffff;
+    }
+
+    .fig-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #e2e8f0;
+      border-radius: 2px;
+    }
+
+    .fig-cap {
+      font-size: 7.1pt;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.18;
+    }
+
+    .hotspot-box {
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--copper);
+      border-radius: 3px;
+      padding: 5px 8px;
+      background: #fffbeb;
+    }
+
+    .hotspot-box h3 {
+      margin: 0 0 3px 0;
+      font-size: 8.4pt;
+      color: var(--navy);
+    }
+
+    .hotspot-list {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 7.6pt;
+      line-height: 1.24;
+    }
+
+    .hotspot-list li {
+      margin-bottom: 2.5px;
+    }
+
+    /* Page 2 Top Running Header */
+    .page2-running-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 4px;
+      margin-bottom: 7px;
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* 3-Part Cool Lot Standard Cards */
+    .standard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 7px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .std-card {
+      border: 1px solid #b7d4c8;
+      border-top: 3.5px solid var(--forest);
+      border-radius: 3px;
+      padding: 6px 8px;
+      background: #f9fcfa;
+    }
+
+    .std-step {
+      font-size: 7.3pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--forest);
+      letter-spacing: 0.03em;
+    }
+
+    .std-card h3 {
+      margin: 1px 0 3px 0;
+      font-size: 8.8pt;
+      color: var(--navy);
+    }
+
+    .std-card p {
+      margin: 0;
+      font-size: 7.7pt;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    /* Statutory Safe-Harbor Note */
+    .statute-note {
+      background: #f1f5f9;
+      border-left: 3.5px solid var(--navy);
+      padding: 4px 8px;
+      margin-bottom: 7px;
+      font-size: 7.7pt;
+      line-height: 1.24;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Adoption Pathways 2-Column Grid */
+    .pathway-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 6px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .pathway-card {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 3px;
+      padding: 5px 8px;
+      background: #ffffff;
+      font-size: 7.7pt;
+      line-height: 1.24;
+    }
+
+    .pathway-card.mercedes {
+      border-top-color: var(--forest);
+    }
+
+    .pathway-card h3 {
+      margin: 0 0 3px 0;
+      font-size: 8.5pt;
+      color: var(--navy);
+    }
+
+    .pathway-card ul {
+      margin: 0;
+      padding-left: 14px;
+    }
+
+    .pathway-card li {
+      margin-bottom: 2px;
+    }
+
+    .coinvest-strip {
+      background: var(--forest-soft);
+      border: 1px solid #b7d4c8;
+      border-radius: 3px;
+      padding: 5px 8px;
+      font-size: 7.6pt;
+      line-height: 1.23;
+      margin-bottom: 5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Sheet Footer */
+    .sheet-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 4px;
+      font-size: 7.2pt;
+      color: var(--muted);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .screen-toolbar {
+        display: none !important;
+      }
+
+      main.brief-packet {
+        padding: 0;
+      }
+
+      .letter-sheet {
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media screen and (max-width: 860px) {
+      .letter-sheet {
+        width: 96%;
+        padding: 16px;
+      }
+
+      .kpi-grid,
+      .evidence-grid,
+      .standard-grid,
+      .pathway-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SCREEN-ONLY NAVIGATION & PRINT ACTION BAR -->
+  <nav class="screen-toolbar" aria-label="Policy Brief Actions">
+    <div class="toolbar-brand">
+      🏛️ Municipal P&amp;Z Policy Brief (2-Page 8.5&quot; &times; 11&quot; US Letter) • Donna &amp; Mercedes, TX
+    </div>
+    <div class="toolbar-actions">
+      <a class="tb-link" href="../../../donna_mercedes_canopy_age_gis.html">⬅ Interactive GIS Map</a>
+      <a class="tb-link" href="../paper/Donna_Mercedes_Neighborhood_Age_Ordinance_Canopy_Paper.docx" download>📄 Academic Paper (.docx)</a>
+      <a class="tb-link" href="Donna_Mercedes_Parcel_1m_Geodesign_and_Discoveries_Briefing.docx" download>📘 Geodesign Briefing (.docx)</a>
+      <button type="button" class="tb-btn" data-action="print-brief">🖨️ Print 2-Page Policy Brief</button>
+    </div>
+  </nav>
+
+  <main class="brief-packet">
+
+    <!-- ======================================================================
+         PAGE 1 OF 2: EMPIRICAL DIAGNOSIS, ORDINANCE AUDIT & WALKSHED HOTSPOTS
+         ====================================================================== -->
+    <article class="letter-sheet sheet-page-break" aria-label="Page 1: Empirical Diagnosis and Municipal Ordinance Audit">
+      <div>
+        <header class="exec-banner">
+          <div class="exec-kicker-row">
+            <span>UTRGV Agroecology &amp; Resilient Food Systems &times; Texas Trees Foundation (Project Cool Schools)</span>
+            <span>Municipal P&amp;Z Policy Brief • Dec 2026</span>
+          </div>
+          <h1>Closing the Residential Shade Blind Spot: The &ldquo;Mid-Valley Cool Lot Standard&rdquo;</h1>
+          <p class="exec-subtitle">
+            Empirical 300m Remote-Sensing &amp; Statutory Brief for <strong>City of Donna (R-1 Zoning)</strong> &amp; <strong>City of Mercedes (Ord. No. 99-24 District A)</strong> Planning &amp; Zoning Commissions
+            <em>(Resumen Ejecutivo de Ordenanzas de Sombra Residencial — Condado de Hidalgo, TX)</em>
+          </p>
+        </header>
+
+        <div class="audience-bar">
+          <div>
+            <strong>Policy Question:</strong> Why do over one-quarter of 20-to-45-year-old subdivisions in Donna and Mercedes remain trapped below <strong>8% tree canopy</strong> while summer asphalt exceeds <strong>130&deg;F (54&deg;C)</strong>—and how can both cities fix new lots cleanly under Texas law?
+          </div>
+          <div style="white-space: nowrap; text-align: right;">
+            <strong>Study Scope:</strong> <code>621</code> Grids (300m)<br />
+            <code>61</code> Block Groups • <code>30,073</code> Homes
+          </div>
+        </div>
+
+        <!-- 4 EMPIRICAL KPI CARDS -->
+        <section class="kpi-grid" aria-label="Headline Empirical Metrics">
+          <div class="kpi-card alert">
+            <div class="kpi-num">0 Trees</div>
+            <div class="kpi-label">Single-Family Mandate</div>
+            <div class="kpi-detail">Required per new home in <strong>Donna (R-1)</strong> &amp; <strong>Mercedes (Ord. 99-24 Dist. A Exempt)</strong> vs. <strong>&ge;1 non-palm</strong> in McAllen.</div>
+          </div>
+          <div class="kpi-card alert">
+            <div class="kpi-num">25.9% (161)</div>
+            <div class="kpi-label">Chronic Canopy Gaps</div>
+            <div class="kpi-detail">Residential grids <strong>&ge;20 yrs old</strong> (mean <strong>34.7 yrs</strong>) stuck at <strong>3.91% canopy</strong>—outnumbering new-build lag <strong>3.93 : 1</strong>.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">37.8% Peak</div>
+            <div class="kpi-label">1991–2001 Boom Failure</div>
+            <div class="kpi-detail">Highest Chronic Gap cohort (<strong>49.1%</strong> Mercedes • <strong>33.1%</strong> Donna): <strong>&ge;95% Proctor</strong> caliche pads + 2021 palm freeze loss.</div>
+          </div>
+          <div class="kpi-card forest">
+            <div class="kpi-num">100% Valid</div>
+            <div class="kpi-label">TX &sect; 212.905 Authority</div>
+            <div class="kpi-detail"><code>Tex. Loc. Gov't Code &sect; 212.905</code> caps <em>removal fees</em>, <strong>NOT</strong> front-yard shade planting prior to new-build <code>C.O.</code></div>
+          </div>
+        </section>
+
+        <h2 class="sec-title">1. Comparative Municipal Tree Ordinance &amp; Statutory Audit (Hidalgo County, TX)</h2>
+        <table class="policy-tbl">
+          <thead>
+            <tr>
+              <th style="width: 17%;">Jurisdiction</th>
+              <th style="width: 22%;">Governing Code Citation</th>
+              <th style="width: 24%;">Single-Family Lot Mandate</th>
+              <th style="width: 19%;">Commercial / Multifamily</th>
+              <th style="width: 18%;">Soil &amp; C.O. Enforcement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>City of Donna</strong><br /><em>(9.61% In-City Canopy; 32.3% Chronic Gap)</em></td>
+              <td>Compiled Zoning Ord. (<code>Ord. Nos. 294–757</code>, Dist. <code>R-1</code>); <code>Ord. 2015-05</code> (IRC); <code>Ord. 2025-26</code></td>
+              <td><span class="badge-zero">0 TREES MANDATED</span><br /><code>R-1</code> regulates setbacks &amp; lot size only; relies on voluntary builder/HOA specs.</td>
+              <td>Ad hoc site-plan &amp; CUP review by P&amp;Z / Council; residential enforcement cites weeds only (<code>Ord. 2025-26</code>).</td>
+              <td><strong>None.</strong> Pads compacted to <code>&ge;95%</code> Proctor density; zero subsoiling or tree <code>C.O.</code> check.</td>
+            </tr>
+            <tr>
+              <td><strong>City of Mercedes</strong><br /><em>(13.57% In-City Canopy; 28.3% Chronic Gap)</em></td>
+              <td>Franklin Legal Code; <strong>Landscaping Ord. No. 99-24</strong> (1999); Zoning Dists. <code>A, A-1, A-2, N</code></td>
+              <td><span class="badge-zero">0 TREES (EXEMPT)</span><br />Single-family Dists. <code>A, A-1, A-2</code> &amp; <code>N</code> (Newly Annexed) explicitly exempt from <code>Ord. 99-24</code>.</td>
+              <td><strong>Strict C.O. Gate:</strong> Trees <code>&ge;6 ft</code> tall, <code>&gt;15 ft</code> RGV crown, <code>&ge;6 ft</code> trunk, <code>&ge;12 ft</code> from roadways + irrigation.</td>
+              <td><strong>Commercial Only.</strong> Zero District <code>A</code> single-family soil ripping or tree sign-off at <code>C.O.</code></td>
+            </tr>
+            <tr>
+              <td><strong>Hidalgo County ETJ &amp; <em>Colonias</em></strong></td>
+              <td><code>Tex. Loc. Gov't Code Ch. 232</code>; <code>31 TAC Ch. 364</code> (MSRs); <code>SB 2038</code> (2023)</td>
+              <td><span class="badge-zero">0 TREES (NO POWER)</span><br />Counties lack statutory landscaping authority; <code>SB 2038</code> allows 45-day ETJ opt-out.</td>
+              <td><strong>None.</strong> Post-1989 Model Subdivision Rules enforce water, sewer &amp; drainage only.</td>
+              <td><strong>None.</strong> 100% brush-cleared &amp; laser-graded pads unless tied to city utility agreements.</td>
+            </tr>
+            <tr class="benchmark-row">
+              <td><strong>Regional Proof: McAllen &amp; Edinburg</strong></td>
+              <td><strong>McAllen UDC Ch. 4, Art. 4.6</strong> (<code>Sec. 110-51</code>); <strong>Edinburg UDC App. B</strong></td>
+              <td><span class="badge-ok">&ge;1 NON-PALM TREE</span><br /><strong>1 non-palm shade tree per 50 ft frontage</strong> (+1 per add'l 25 ft) in front yard prior to <code>C.O.</code></td>
+              <td>10–20% landscape area, parking island ratios &amp; Protected Tree Permit schedule.</td>
+              <td><strong>Verified at C.O.</strong> Building Official inspects front-yard tree; palms barred from base credit.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 class="sec-title">2. Spatial Bifurcation After Year 20 &amp; Priority School-Walkshed Chronic Gaps</h2>
+        <div class="evidence-grid">
+          <div class="fig-pair">
+            <div class="fig-box">
+              <img src="../figures/fig3_bivariate_gap_hotspot_map.png" alt="Bivariate map of Donna and Mercedes showing 161 Type 3 Chronic Canopy Gap grid cells concentrated in 1990s subdivisions and school walksheds" />
+              <div class="fig-cap"><strong>Fig A. Bivariate Gap Map (4-Band 2.8m NAIP NIR):</strong> Crimson cells mark <code>161</code> Type 3 Chronic Gaps (&ge;20 yrs old, &lt;8% canopy); green marks <code>149</code> Mature Havens (22.8% mean canopy).</div>
+            </div>
+            <div class="fig-box">
+              <img src="../figures/fig4_canopy_vs_age_trajectory_chart.png" alt="Canopy versus neighborhood age trajectory chart showing bifurcation into Mature Havens and Chronic Gaps after year 20" />
+              <div class="fig-cap"><strong>Fig B. Post-20-Yr Bifurcation:</strong> Median canopy rises from <code>7.66%</code> (&lt;12 yrs) to <code>13.07%</code> (35+ yrs, <em>r</em> = +0.119, <em>p</em> = 0.0029), but unplanted compacted tracts stall at <code>3.91%</code>.</div>
+            </div>
+          </div>
+
+          <div class="hotspot-box">
+            <h3>Acute Walkshed Hotspots (&ldquo;What Fell In Between&rdquo;)</h3>
+            <ul class="hotspot-list">
+              <li><strong>West Mercedes / Expwy–Outlet Grids (n=28, ~1995):</strong> <strong>6.88% canopy</strong> (<code>19/28</code> grids in Chronic Gap).</li>
+              <li><strong>West Donna / Hutto Rd (<em>Caceres</em> &amp; <em>Rivas</em>, n=34, ~1997):</strong> <strong>7.95% canopy</strong> (<code>17/34</code> Chronic Gap; BG <code>0221073</code> at <code>4.81%</code>).</li>
+              <li><strong>Central Donna Core (<em>Solis</em> &amp; <em>Stainke</em>, n=63, ~1990):</strong> <strong>8.41% canopy</strong> (<code>27/63</code> Chronic Gap; <code>43.4%</code> impervious).</li>
+              <li><strong>North/East Mercedes Walksheds:</strong> <em>Sgt. Harrell Elem</em> (<strong>1.97%</strong> surrounding grid, ~1991) &amp; <em>Sgt. Chacon</em> (<strong>7.66%</strong>, ~1986).</li>
+              <li><strong>North Donna FM 493 Surge (<em>Garza</em>, <em>Singleterry</em>, <em>Salinas</em>):</strong> <strong>5.2%–7.6%</strong> new-build lag—intervene <em>now</em> before 30-yr lock-in!</li>
+              <li><strong>Soil Paradox Proof:</strong> Ungraded pre-1989 homesteads (<em>Midway S.</em> <code>23.3%</code>, <em>Heidelberg</em> <code>15.7%</code>) hold <strong>2–3&times;</strong> the shade of scraped 1990s pads.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="sheet-footer">
+        <span><strong>Data Provenance:</strong> U.S. Census ACS (B25035/B25034/B19013), Multi-Epoch USGS NLCD (2001–2021), 4-Band USGS NAIP NIR (calibrated within 0.55% of 14 Cool Schools parcels).</span>
+        <span><strong>Page 1 of 2</strong></span>
+      </footer>
+    </article>
+
+    <!-- ======================================================================
+         PAGE 2 OF 2: TURNKEY COOL LOT ORDINANCE, NATIVE TREE SCHEDULE & ACTION
+         ====================================================================== -->
+    <article class="letter-sheet" aria-label="Page 2: Mid-Valley Cool Lot Standard and Native RGV Shade Tree Schedule">
+      <div>
+        <div class="page2-running-hdr">
+          <span>MID-VALLEY COOL LOT STANDARD • TURNKEY P&amp;Z CODE AMENDMENT &amp; NATIVE RGV SHADE SCHEDULE</span>
+          <span>DONNA &amp; MERCEDES, TX • PAGE 2 OF 2</span>
+        </div>
+
+        <h2 class="sec-title">3. Turnkey Policy Solution: The 3-Part &ldquo;Mid-Valley Cool Lot Standard&rdquo;</h2>
+        <div class="standard-grid">
+          <div class="std-card">
+            <div class="std-step">Requirement A • Pre-Sod Grading</div>
+            <h3>Rhizosphere Decompaction</h3>
+            <p>
+              <em>After</em> slab/driveway compaction (<code>&ge;95%</code> Proctor) and <em>before</em> sodding, deep-rip/subsoil a minimum <strong>8 ft &times; 8 ft &times; 24 in.</strong> front-yard planting pocket below <strong>1.30 g/cm&sup3;</strong> bulk density, incorporate <code>2–3 in.</code> compost, and top with a <code>3-in.</code> hardwood mulch ring (~<strong>$150–$250/lot</strong>; prevents clay &ldquo;teacup&rdquo; root asphyxiation).
+            </p>
+          </div>
+          <div class="std-card">
+            <div class="std-step">Requirement B • Front-Yard Shade</div>
+            <h3>&ge;1 Native Non-Palm Tree / 50 ft</h3>
+            <p>
+              Install <strong>&ge;1 freeze- &amp; drought-hardy native RGV broadleaf tree</strong> (<code>&ge;6 ft</code> height, <code>&ge;1.5–2.0 in.</code> caliper, <code>&gt;15 ft</code> mature crown) per <strong>50 ft of lot frontage</strong> (+1 per add'l 25–50 ft), set <code>&ge;12 ft</code> from curbs/mains where root conflict exists. <strong>Ornamental palms barred from base shade credit.</strong>
+            </p>
+          </div>
+          <div class="std-card">
+            <div class="std-step">Requirement C • Zero-Delay C.O.</div>
+            <h3>30-Sec Geotagged C.O. Check</h3>
+            <p>
+              Require a single <strong>geotagged photo upload</strong> on the Residential Final / Certificate of Occupancy (<code>C.O.</code>) checklist—no costly landscape-architect stamp needed for single lots. In ETJs (post-<code>SB 2038</code>), condition voluntary city water/sewer taps, <code>MUD</code>, or <code>PID</code> pacts (<code>&sect; 212.172</code>) on Cool Lot compliance.
+            </p>
+          </div>
+        </div>
+
+        <div class="statute-note">
+          <strong>Statutory Safe Harbor (<code>Tex. Loc. Gov't Code &sect; 212.905</code> / HB 7, 2017):</strong> Section 212.905 prohibits tree-removal mitigation fees on existing 1- and 2-family homesteads for trees <code>&lt;10 in. DBH</code> and mandates <code>&ge;50%–100%</code> replanting fee offsets during clearing. It <strong>does not preempt</strong> municipal zoning or building-code landscaping rules requiring homebuilders to plant front-yard shade trees prior to residential <code>C.O.</code>—as proven continuously by <strong>McAllen UDC Ch. 4, Art. 4.6</strong>. Adding a <strong>2-for-1 credit</strong> for preserving multi-stem native thornscrub hedgerows rewards voluntary builder conservation without fees.
+        </div>
+
+        <h2 class="sec-title">4. Approved Mid-Valley Native Shade Tree Palette (&ldquo;Right Tree, Right Place&rdquo; for pH 7.8–8.4 &amp; 21&deg;F Freeze)</h2>
+        <table class="policy-tbl">
+          <thead>
+            <tr>
+              <th style="width: 23%;">Common / Spanish &amp; Botanical Name</th>
+              <th style="width: 14%;">Mature Crown &amp; Ht</th>
+              <th style="width: 22%;">Optimal Lot &amp; Utility Zone</th>
+              <th style="width: 20%;">Caliche / Alkaline / Drought</th>
+              <th style="width: 21%;">Uri 21&deg;F Freeze &amp; Cooling ROI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Southern Live Oak / Encino</strong><br /><em>Quercus virginiana</em></td>
+              <td><code>35–50 ft</code> spread<br /><code>35–45 ft</code> tall</td>
+              <td>Open Front Yard &amp; West AC Wall (<code>&ge;12 ft</code> from curb; keep clear of <code>28-ft</code> wires)</td>
+              <td>High tolerance to calcareous loam (<code>pH 7.8–8.2</code>) &amp; compacted soils</td>
+              <td><span class="badge-ok">SURVIVED 21&deg;F</span> Peak <code>-15&deg;C</code> <em>T<sub>mrt</sub></em> walk shade; <code>8–12%</code> AC savings</td>
+            </tr>
+            <tr>
+              <td><strong>Texas Ebony / &Eacute;bano</strong><br /><em>Ebenopsis ebano</em></td>
+              <td><code>20–30 ft</code> spread<br /><code>20–30 ft</code> tall</td>
+              <td>Small Lots, Narrow Setbacks &amp; Near Overhead Lines (<code>AEP / MVEC</code> compatible)</td>
+              <td>Extreme caliche, salinity (<code>ECe</code>) &amp; drought survival; nitrogen-fixing</td>
+              <td><span class="badge-ok">NATIVE CLIMAX</span> Dense evergreen dome; rapid post-freeze leaf recovery</td>
+            </tr>
+            <tr>
+              <td><strong>Anacua / Sandpaper Tree</strong><br /><em>Ehretia anacua</em></td>
+              <td><code>22–32 ft</code> spread<br /><code>25–35 ft</code> tall</td>
+              <td>Front Yards, School Walksheds &amp; Pollinator/Bird Corridors</td>
+              <td>Thrives in unamended <em>Hidalgo</em> &amp; <em>Raymondville</em> alkaline clays</td>
+              <td><span class="badge-ok">HARDY TO 15&deg;F</span> Heavy summer leaf density; vital native songbird fruit</td>
+            </tr>
+            <tr>
+              <td><strong>Cedar Elm / Olmo</strong><br /><em>Ulmus crassifolia</em></td>
+              <td><code>30–40 ft</code> spread<br /><code>35–50 ft</code> tall</td>
+              <td>Open Front Yards, Parkway Strips (<code>&ge;12 ft</code> setback) &amp; West Walls</td>
+              <td>High tolerance to heavy shrink-swell clay &amp; intermittent street flooding</td>
+              <td><span class="badge-ok">HARDY TO 5&deg;F</span> Zero freeze dieback; ideal deciduous winter solar pass-through</td>
+            </tr>
+            <tr>
+              <td><strong>Montezuma Bald Cypress / Sabino</strong><br /><em>Taxodium mucronatum</em></td>
+              <td><code>35–50 ft</code> spread<br /><code>45–65 ft</code> tall</td>
+              <td>Large Lots, <code>HCDD1</code> Detention Basins, Paleo-Resacas &amp; Canal Edges</td>
+              <td>Tolerates alkaline soils &amp; seasonal ponding; deep flood-sponge root system</td>
+              <td><span class="badge-ok">RIO GRANDE ICON</span> High stormwater interception + broad feathery canopy</td>
+            </tr>
+            <tr>
+              <td><strong>Mexican Olive / Anacahuita</strong><br /><em>Cordia boissieri</em></td>
+              <td><code>15–22 ft</code> spread<br /><code>15–24 ft</code> tall</td>
+              <td>Directly Under <code>25–30 ft</code> Overhead Distribution Wires &amp; Small-Lot Variances</td>
+              <td>Superb caliche &amp; reflective-heat resilience; minimal root infrastructure risk</td>
+              <td><span class="badge-ok">UTILITY SAFE</span> Pair 2 grouped crowns to meet <code>&gt;15 ft</code> Mercedes spread rule</td>
+            </tr>
+            <tr>
+              <td><strong>Honey Mesquite / Mezquite</strong><br /><em>Prosopis glandulosa</em> (Thornless)</td>
+              <td><code>25–35 ft</code> spread<br /><code>25–35 ft</code> tall</td>
+              <td>High-Salinity Fringes &amp; Unirrigated West/Rear Exposure</td>
+              <td>Deep taproot penetrates fractured caliche; ultra-low water demand</td>
+              <td><span class="badge-ok">HARDY TO 0&deg;F</span> Fast early canopy establishment on harsh scraped tracts</td>
+            </tr>
+            <tr class="excluded-row">
+              <td><strong>Ornamental Palms (EXCLUDED)</strong><br /><em>Washingtonia robusta</em>, etc.</td>
+              <td><code>&lt;8–12 ft</code> crown<br /><code>35–65 ft</code> tall</td>
+              <td><strong>Ineligible for Base Single-Family Shade Credit</strong> (cap optional extras at 3:1)</td>
+              <td>High vertical trunk; near-zero afternoon sidewalk or west-wall thermal shadow</td>
+              <td><span class="badge-zero">2021 FREEZE MORTALITY</span> Widespread crown death in Feb 2021 Winter Storm Uri</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 class="sec-title">5. Immediate Municipal Adoption Pathways &amp; Regional Co-Investment</h2>
+        <div class="pathway-grid">
+          <div class="pathway-card">
+            <h3>Pathway A: City of Donna (P&amp;Z &amp; City Council)</h3>
+            <ul>
+              <li><strong>Amend District <code>R-1</code> &amp; Subdivision Checklist:</strong> Insert the 3-Part Cool Lot Standard into <code>R-1</code> Building Permit / <code>C.O.</code> sign-off so tract subdivisions match McAllen's front-yard shade baseline.</li>
+              <li><strong>Small-Lot Variance Condition:</strong> Require <strong>2 native trees per lot</strong> whenever developers request reduced lot-width/area variances along <code>N. FM 493</code>, <code>Hutto Rd</code>, or <code>Victoria Rd</code>.</li>
+              <li><strong>Balance Code Enforcement:</strong> Pair <code>Ord. 2025-26</code> weed enforcement with affirmative canopy establishment.</li>
+            </ul>
+          </div>
+          <div class="pathway-card mercedes">
+            <h3>Pathway B: City of Mercedes (P&amp;Z &amp; City Commission)</h3>
+            <ul>
+              <li><strong>Targeted <code>Ord. No. 99-24</code> Amendment:</strong> Lift the single-family exemption in Districts <code>A, A-1, A-2</code> &amp; <code>N</code> <em>solely</em> for front-yard Cool Lot shade trees while keeping schematic plot-plan simplicity.</li>
+              <li><strong>Harmonize <code>12-ft</code> Root Setback:</strong> Retain <code>Ord. 99-24</code>'s <code>&ge;6 ft</code> height, <code>&gt;15 ft</code> crown, and <code>12-ft</code> curb-protection rule by siting trees in mid-front/west yards and allowing compact <em>Anacahuita / Ebony</em> on shallow lots.</li>
+              <li><strong>Extend <em>Queen City</em> Legacy:</strong> Replicate historic <code>16%–24%</code> townsite canopy across north <code>FM 491</code> &amp; west outlet subdivisions.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="coinvest-strip">
+          <strong>Existing Neighborhood &amp; Utility Co-Investment (Zero Municipal Budget Impact):</strong>
+          <strong>(1) Precision Sapling Routing:</strong> Direct <code>&ge;75%</code> of residential native trees from <em>Texas Trees Foundation</em>, <em>Texas A&amp;M Forest Service</em>, <em>American Forests</em>, and <em>USFWS</em> into the <code>161</code> verified Chronic Gap grids—prioritizing <code>500m</code> walksheds around all <strong>14 Donna ISD &amp; Mercedes ISD Cool Schools</strong>.
+          <strong>(2) County &amp; Drainage Basins:</strong> Partner with <em>Hidalgo County Pct. 1</em> &amp; <em>HCDD1</em> to reforest bare ETJ detention basins with <em>Montezuma Cypress</em>.
+          <strong>(3) Peak-Load Rebates:</strong> Co-sponsor west-wall shade-tree rebates with <em>MVEC</em> &amp; <em>AEP Texas</em> to shave 4–6 PM summer transformer peak demand by <code>8–12%</code>.
+        </div>
+      </div>
+
+      <footer class="sheet-footer">
+        <span><strong>UTRGV Agroecology &times; Texas Trees Foundation</strong> • Zero-PII COPPA/FERPA Verified • Pre-Publication Review Copy (MSA &sect;Miscellaneous)</span>
+        <span><strong>Page 2 of 2</strong></span>
+      </footer>
+    </article>
+
+  </main>
+
+  <script src="../../../sw-register.js" defer></script>
+  <script src="donna_mercedes_cool_lot_ordinance_brief.js" defer></script>
+</body>
+
+</html>
