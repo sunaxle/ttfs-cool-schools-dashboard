@@ -702,13 +702,15 @@
             },
             onEachFeature: function (feat, layer) {
               var p = feat.properties || {};
-              layer.on('click', function () {
+              layer.on('click', function (ev) {
                 updateInspectorParcel(p);
                 var ageYrs = Math.max(0, REF_YEAR - (Number(p.yr) || 2000));
                 var effCan = simulatedLotCanopy(p);
                 var dStr = (Number(p.dUri) >= 0 ? '+' : '') + Number(p.dUri || 0).toFixed(1) + ' pp';
+                var pt = (ev && ev.latlng) ? ev.latlng : (layer.getBounds ? layer.getBounds().getCenter() : { lat: 26.170, lng: -98.052 });
+                var svUrl = 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + pt.lat.toFixed(6) + ',' + pt.lng.toFixed(6) + '&pitch=5&fov=70';
                 var popHtml = [
-                  '<div style="font-size:12.5px; line-height:1.45; min-width:245px;">',
+                  '<div style="font-size:12.5px; line-height:1.45; min-width:250px;">',
                   '  <strong style="color:#0C2340; font-size:13.5px;">🏠 Zero-PII Parcel ' + p.id + ' (' + p._city + ')</strong><br/>',
                   '  <span style="font-weight:700; color:#1B4D3E;">Subdivision: ' + p._subName + '</span>',
                   '  <hr style="margin:6px 0; border:none; border-top:1px solid #CBD5E1;"/>',
@@ -719,7 +721,8 @@
                   '  <strong>Max 3D Tree Height (1m CHM):</strong> ' + Number(p.hMax || 0).toFixed(1) + ' m (' + Math.round((Number(p.hMax) || 0) * 3.28084) + ' ft)<br/>',
                   '  <strong>Winter Storm Uri Δ (2020→24):</strong> <span style="font-weight:700; color:' + (p.dUri <= -3 ? '#B91C1C' : p.dUri >= 3 ? '#15803D' : '#475569') + ';">' + dStr + '</span><br/>',
                   '  <strong>Lot Typology:</strong> ' + (TYPOLOGY_NAMES_LOT[p.typ] || p.typ) + '<br/>',
-                  '  <strong>Ordinance Regime:</strong> <span style="color:#9A3412;">' + describeOrdinanceRegime(p, true) + '</span>',
+                  '  <strong>Ordinance Regime:</strong> <span style="color:#9A3412;">' + describeOrdinanceRegime(p, true) + '</span><br/>',
+                  '  <a href="' + svUrl + '" target="_blank" rel="noopener" style="display:inline-block; margin-top:7px; padding:4px 9px; background:#0C2340; color:#FFFFFF; border-radius:6px; font-weight:700; font-size:11.5px; text-decoration:none;">🚐 Open Walk/Drive Street View (2008–2025) &nearr;</a>',
                   '</div>'
                 ].join('');
                 layer.bindPopup(popHtml).openPopup();
