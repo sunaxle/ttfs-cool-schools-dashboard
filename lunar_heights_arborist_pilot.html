@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="apple-touch-icon" href="assets/utrgv-agroecology.png" />
+  <link rel="icon" type="image/png" href="assets/utrgv-agroecology.png" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Lunar Heights (Donna, TX) — 0.60m Lot Tree Counts, Species Guilds &amp; Google/Gemini Visual Arborist</title>
+  <meta name="description" content="Single-neighborhood pilot in Lunar Heights (Donna, TX): 425 individual tree crowns segmented at 0.60m across 166 lots, 6-guild RGV species classification, 3D canopy twin, and Google Maps Street View / 3D / Solar + Gemini 4 Hydrogen visual arborist integration." />
+  <meta name="author" content="UTRGV Agroecology &amp; Urban Forestry Research Lab" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="lunar_heights_arborist_pilot.css" />
+  <link rel="stylesheet" href="site_feedback.css" />
+</head>
+
+<body class="lh-body">
+
+  <!-- STANDALONE RESEARCH SUBPROJECT HEADER -->
+  <header class="lh-header">
+    <div>
+      <span class="lh-kicker">🔬 SINGLE-NEIGHBORHOOD VISUAL INTELLIGENCE PILOT • CITY OF DONNA, TX (ZERO-PII)</span>
+      <h1>Lunar Heights: Lot-by-Lot Tree Counts, Species Guilds &amp; Google/Gemini Arborist</h1>
+      <span class="lh-subtitle">
+        166 Property Lots &bull; 425 Individual Trees Segmented at 0.60m &bull; 6 RGV Botanical Guilds + Google Maps 3D / Street View / Solar &amp; Gemini 4 Hydrogen
+      </span>
+    </div>
+    <div class="lh-header-actions">
+      <a class="lh-btn" href="donna_mercedes_canopy_age_gis.html">&larr; Donna-Mercedes 22,467-Lot GIS</a>
+      <a class="lh-btn" href="index.html">🏠 Cool Schools Hub</a>
+      <a class="lh-btn" href="subprojects/lunar_heights_visual_arborist/data/lunar_heights_lot_tree_counts.csv" download>📥 166-Lot Tree CSV</a>
+      <button type="button" class="lh-btn primary" id="lhPrintBtn">🖨️ Print 8.5&times;11 Pilot Brief</button>
+    </div>
+  </header>
+
+  <!-- 53 / 47 SPLIT-SCREEN WORKBENCH -->
+  <main class="lh-workbench">
+
+    <!-- ================================================================
+         LEFT RAIL: 0.60M CROWN GIS, ZERO-KEY 3D TWIN & GOOGLE 3D TILES
+         ================================================================ -->
+    <section class="lh-left-rail" aria-label="Lunar Heights 0.60m Individual Tree Crown and 3D Map">
+
+      <div class="lh-toolbar">
+        <div class="lh-toolbar-row">
+          <div class="lh-pill-group" role="group" aria-label="Viewport Mode">
+            <button type="button" class="lh-pill active" data-view="leaflet2d">🗺️ 1. 0.60m Crown &amp; Lot GIS</button>
+            <button type="button" class="lh-pill" data-view="iso3d">🌳 2. 3D Neighbourhood Twin (425 Trees)</button>
+            <button type="button" class="lh-pill" data-view="google3d">🌍 3. Google Photorealistic 3D</button>
+          </div>
+
+          <div class="lh-pill-group" role="group" aria-label="0.60m Spectral Basemap">
+            <button type="button" class="lh-pill active" data-img="truecolor">📸 0.60m True-Color</button>
+            <button type="button" class="lh-pill" data-img="cir">🔴 0.60m Color-Infrared (NIR)</button>
+            <button type="button" class="lh-pill" data-img="chm">🌲 1m Height Raster</button>
+          </div>
+        </div>
+
+        <div class="lh-toolbar-row">
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <label class="lh-check"><input type="checkbox" id="lhChkCrowns" checked /> 🎯 425 Tree Crowns</label>
+            <label class="lh-check"><input type="checkbox" id="lhChkLots" checked /> 📐 166 Lot Lines</label>
+            <select id="lhGuildFilter" style="padding:4px 8px; border:1.5px solid #CBD5E1; border-radius:6px; font-size:11.5px; font-weight:700;">
+              <option value="ALL">All 6 Tree Guilds (425 Stems)</option>
+              <option value="G1_EVERGREEN_SUBTROPICAL_OAK_EBONY">Evergreen Native: Live Oak / Ebony / Anacua (156)</option>
+              <option value="G2_DECIDUOUS_MESQUITE_ASH_ELM">Deciduous Shade: Mesquite / Ash / Cedar Elm (163)</option>
+              <option value="G3_ORNAMENTAL_PALM">Ornamental Palms: Washingtonia / Sabal (61)</option>
+              <option value="G5_SMALL_PATIO_ORNAMENTAL">Small Patio / Utility-Safe: Crape Myrtle / Olive (22)</option>
+              <option value="G6_POST_URI_NEW_SAPLING">Post-2021 New Saplings (19)</option>
+              <option value="G4_SUBTROPICAL_CITRUS_FRUIT">Backyard Surviving Citrus / Fruit (4)</option>
+            </select>
+          </div>
+
+          <input
+            type="search"
+            id="lhLotSearch"
+            placeholder="🔎 Find Lot ID or Species (e.g., D-061, Live Oak, Palm)..."
+            style="flex:1 1 170px; padding:5px 9px; border:1.5px solid #CBD5E1; border-radius:6px; font-size:11.5px;"
+            aria-label="Filter Lunar Heights lots or tree crowns"
+          />
+        </div>
+      </div>
+
+      <!-- Multi-Engine Stage -->
+      <div class="lh-stage-wrap">
+        <!-- View 1: 0.60m Leaflet Canvas -->
+        <div id="lhLeafletMap" class="lh-viewport"></div>
+
+        <!-- View 2: Zero-Key Interactive 3D Neighbourhood Crown Twin -->
+        <div id="lhIso3dWrap" class="lh-viewport hidden">
+          <canvas id="lhIso3dCanvas"></canvas>
+          <div style="position:absolute; top:12px; right:12px; background:rgba(15,23,42,0.82); color:#F8FAFC; padding:7px 11px; border-radius:8px; font-size:11.5px; pointer-events:none;">
+            🖱️ Drag horizontally to orbit 360&deg; &bull; Scroll to zoom &bull; True-scale 425 crowns (`0.60m` + `1m` CHM)
+          </div>
+        </div>
+
+        <!-- View 3: Google Maps Platform Photorealistic 3D Tiles (<gmp-map-3d>) -->
+        <div id="lhGoogle3dWrap" class="lh-viewport hidden">
+          <div id="lhGoogleMap3dHost" style="display:flex; align-items:center; justify-content:center; color:#E2E8F0; padding:24px; text-align:center; font-size:13px;">
+            <div>
+              <strong style="font-size:15px; color:#FDE047;">🌍 Google Photorealistic 3D Tiles Ready</strong>
+              <p style="max-width:420px; margin:8px auto; color:#CBD5E1;">
+                Open the <strong>🤖 Google &amp; Gemini Curb Lab</strong> tab on the right and paste a free <strong>Google Maps Demo Key</strong> or Cloud API key (`sessionStorage` only) to stream live Google 3D Tiles &amp; `AdvancedMarkerElement` pins over Lunar Heights.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Legend -->
+        <div class="lh-legend" id="lhLegend">
+          <h4>🌳 6 RGV Botanical Guilds (425 Trees)</h4>
+          <div class="lh-leg-row"><span class="lh-dot" style="background:#15803D;"></span>Evergreen Shade: Oak / Ebony / Anacua (156)</div>
+          <div class="lh-leg-row"><span class="lh-dot" style="background:#65A30D;"></span>Deciduous Shade: Mesquite / Ash / Elm (163)</div>
+          <div class="lh-leg-row"><span class="lh-dot" style="background:#F59E0B;"></span>Ornamental Palm: Fan / Sabal (61)</div>
+          <div class="lh-leg-row"><span class="lh-dot" style="background:#0284C7;"></span>Small Patio / Utility-Safe (22)</div>
+          <div class="lh-leg-row"><span class="lh-dot" style="background:#14B8A6;"></span>Post-2021 New Saplings (19)</div>
+          <div class="lh-leg-row"><span class="lh-dot" style="background:#EA580C;"></span>Surviving Backyard Citrus (4)</div>
+        </div>
+      </div>
+
+      <!-- Bottom Selected Tree / Lot Inspector -->
+      <div class="lh-inspector" aria-live="polite">
+        <div>
+          <h3 class="lh-insp-title" id="lhInspTitle">Click any of the 425 individual tree crowns or 166 Lunar Heights lots</h3>
+          <p class="lh-insp-sub" id="lhInspSub">Inspect crown diameter, 3D height, winter leaf retention, species candidates, and Google Street View curb heading</p>
+        </div>
+        <div class="lh-insp-kpis">
+          <div class="lh-mini-kpi">
+            <span>Species Guild</span>
+            <strong id="lhInspGuild">--</strong>
+          </div>
+          <div class="lh-mini-kpi">
+            <span>Height / Spread</span>
+            <strong id="lhInspDim">--</strong>
+          </div>
+          <div class="lh-mini-kpi">
+            <span>Winter NDVI Ratio</span>
+            <strong id="lhInspPhen">--</strong>
+          </div>
+          <div class="lh-mini-kpi">
+            <span>A/C &amp; Rain Benefit</span>
+            <strong id="lhInspEco">--</strong>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================================================================
+         RIGHT PANE: FINDINGS, GOOGLE/GEMINI CURB LAB, LOT LEDGER & DATA
+         ================================================================ -->
+    <div class="lh-right-pane">
+
+      <nav class="lh-tabs" aria-label="Pilot Sections">
+        <button type="button" class="lh-tab-btn active" data-tab="tabFindings">📊 1. Pilot Findings</button>
+        <button type="button" class="lh-tab-btn" data-tab="tabGoogleGemini">🤖 2. Google &amp; Gemini Curb Lab</button>
+        <button type="button" class="lh-tab-btn" data-tab="tabLotTable">🏡 3. 166-Lot Tree Ledger</button>
+        <button type="button" class="lh-tab-btn" data-tab="tabPlates">🖼️ 4. 300-DPI Plate &amp; Data</button>
+      </nav>
+
+      <!-- ==============================================================
+           TAB 1: PILOT FINDINGS (WHAT 1 NEIGHBORHOOD IN DONNA REVEALED)
+           ============================================================== -->
+      <section class="lh-panel active" id="tabFindings">
+
+        <article class="lh-card">
+          <span class="lh-eyebrow">🎯 PROOF OF CONCEPT • LUNAR HEIGHTS SUBDIVISION (DONNA, TX)</span>
+          <h2>Yes — We Counted &amp; Classified Every Tree Across All 166 Lots</h2>
+          <p>
+            Focusing full native <strong>`0.60m` (`60 cm`) 4-band USDA NAIP (`2020` &amp; `2024`)</strong>, <strong>`1m` 3D Canopy Height</strong>, <strong>Sentinel-2 Winter/Summer leaf-retention phenology (`Jan` vs. `Aug 2024`)</strong>, and an <strong>`8 km` Donna `iNaturalist` woody flora prior</strong> onto a single established Donna neighborhood (<em>Lunar Heights</em>, median built `1989`, `166` residential lots) segmented <strong>`425` individual tree stems</strong> (`2.56` trees/lot mean) and separated real shade trees from ornamental palms and freeze-hit citrus:
+          </p>
+
+          <div class="lh-kpi-grid">
+            <div class="lh-kpi-box">
+              <span class="lh-kpi-num">425 Individual Trees</span>
+              <span class="lh-kpi-lbl">264 Front-Yard/Curb (62%) &bull; 161 Rear/Side Yard (38%)</span>
+            </div>
+            <div class="lh-kpi-box">
+              <span class="lh-kpi-num">319 Mature Natives</span>
+              <span class="lh-kpi-lbl">156 Evergreen (Oak/Ebony/Anacua) + 163 Deciduous (Mesquite/Ash)</span>
+            </div>
+            <div class="lh-kpi-box amber">
+              <span class="lh-kpi-num">61 Palms = 0.97% Shade!</span>
+              <span class="lh-kpi-lbl">14.4% of all stems, yet only 4,030 sq ft crown vs. 409,230 sq ft for natives</span>
+            </div>
+            <div class="lh-kpi-box warn">
+              <span class="lh-kpi-num">16 Bare + 3 Palm-Only</span>
+              <span class="lh-kpi-lbl">19 lots lack any shade tree; 137 lots (82.5%) pass McAllen Cool-Lot rule</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="lh-card">
+          <span class="lh-eyebrow">🌿 6-GUILD TAXONOMIC BREAKDOWN (N = 425 TREES)</span>
+          <h2>How Multi-Sensor Allometry + Phenology Separates RGV Tree Types</h2>
+          <div class="lh-table-wrap">
+            <table class="lh-table">
+              <thead>
+                <tr>
+                  <th>RGV Botanical Guild &amp; Candidate Species</th>
+                  <th>Trees (%)</th>
+                  <th>Mean H &times; Spread</th>
+                  <th>Total Shade Area</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="lh-badge" style="background:#DCFCE7; color:#14532D;">G1 • Evergreen Shade</span><br/><em>Live Oak, Texas Ebony, Anacua</em></td>
+                  <td><strong>156</strong> (36.7%)</td>
+                  <td>7.4 m &times; 10.8 m</td>
+                  <td><strong>175,275 sq ft</strong></td>
+                </tr>
+                <tr>
+                  <td><span class="lh-badge" style="background:#ECFCCB; color:#365314;">G2 • Deciduous Shade</span><br/><em>Honey Mesquite, Mexican Ash, Cedar Elm</em></td>
+                  <td><strong>163</strong> (38.4%)</td>
+                  <td>8.0 m &times; 12.2 m</td>
+                  <td><strong>233,955 sq ft</strong></td>
+                </tr>
+                <tr>
+                  <td><span class="lh-badge" style="background:#FEF3C7; color:#92400E;">G3 • Ornamental Palm</span><br/><em>Washingtonia Fan Palm, Sabal Mexicana</em></td>
+                  <td><strong>61</strong> (14.4%)</td>
+                  <td>5.3 m &times; 2.7 m</td>
+                  <td>4,030 sq ft (0.97%)</td>
+                </tr>
+                <tr>
+                  <td><span class="lh-badge" style="background:#E0F2FE; color:#075985;">G5 • Patio / Utility-Safe</span><br/><em>Crape Myrtle, Mexican Olive, Mtn Laurel</em></td>
+                  <td><strong>22</strong> (5.2%)</td>
+                  <td>3.7 m &times; 3.2 m</td>
+                  <td>2,036 sq ft</td>
+                </tr>
+                <tr>
+                  <td><span class="lh-badge" style="background:#CCFBF1; color:#115E59;">G6 • Post-Uri Sapling</span><br/><em>2021–2024 Newly Planted Juvenile</em></td>
+                  <td><strong>19</strong> (4.5%)</td>
+                  <td>3.6 m &times; 2.9 m</td>
+                  <td>1,456 sq ft</td>
+                </tr>
+                <tr>
+                  <td><span class="lh-badge" style="background:#FFEDD5; color:#9A3412;">G4 • Backyard Citrus</span><br/><em>Surviving Grapefruit / Sweet Orange</em></td>
+                  <td><strong>4</strong> (0.9%)</td>
+                  <td>4.2 m &times; 3.6 m</td>
+                  <td>468 sq ft</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:10px; font-size:12px; color:#475569;">
+            <strong>Key Policy Insight:</strong> One mature Lunar Heights native shade tree (*Live Oak, Ebony, Mesquite,* or *Ash*) casts <strong>`19&times;` more cooling shade (`~1,283 sq ft`) than an ornamental palm (`66 sq ft`)</strong>—empirically validating why Donna and Mercedes must cap palm credits in any residential `C.O.` ordinance. Together, Lunar Heights' `425` trees save an estimated <strong>`180,121 kWh/yr` (`~\$25.6K/yr`)</strong> in summer A/C load and intercept <strong>`931,113 gallons/yr`</strong> of stormwater.
+          </p>
+        </article>
+
+        <article class="lh-card">
+          <span class="lh-eyebrow">📈 STEMS PER LOT CHART</span>
+          <h2>Tree Count Distribution Across All 166 Lunar Heights Lots</h2>
+          <div style="height: 220px; position: relative;">
+            <canvas id="lhGuildChart"></canvas>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- ==============================================================
+           TAB 2: GOOGLE MAPS (STREET VIEW / 3D / SOLAR) + GEMINI 4 HYDROGEN
+           ============================================================== -->
+      <section class="lh-panel" id="tabGoogleGemini">
+
+        <article class="lh-card">
+          <span class="lh-eyebrow">🔑 ZERO-LOCK-IN RUNTIME CREDENTIALS (`SESSIONSTORAGE` ONLY)</span>
+          <h2>Connect Live Google Maps Platform &amp; Gemini `gemini-4-hydrogen`</h2>
+          <p>
+            Every one of the `264` front-yard/curb trees in Lunar Heights already has a precomputed <strong>Curb Camera Vector (`lat, lng, heading, pitch`)</strong>. Paste a free <a href="https://mapsplatform.google.com/maps-demo-key?utm_campaign=gmp_git_agentskills_v1" target="_blank" rel="noopener">Google Maps Demo Key</a> (or GCP key) and/or a <strong>Gemini API Key</strong> below—stored strictly in browser `sessionStorage` and cleared when you close the tab:
+          </p>
+
+          <div class="lh-key-box">
+            <div class="lh-input-row">
+              <input type="password" id="lhInputGmpKey" class="lh-input" placeholder="GOOGLE_MAPS_API_KEY (Maps JS, 3D, Street View, Solar)" autocomplete="off" />
+              <input type="password" id="lhInputGeminiKey" class="lh-input" placeholder="GEMINI_API_KEY (gemini-4-hydrogen Vision)" autocomplete="off" />
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="lh-pill active" id="lhBtnSaveKeys">⚡ Activate Live Google &amp; Gemini Engines</button>
+                <button type="button" class="lh-pill" id="lhBtnClearKeys">Clear Session Keys</button>
+              </div>
+              <span id="lhKeyStatusBadge" style="font-size:11.5px; font-weight:700; color:#475569;">Mode: Local 0.60m + 3D Twin Active</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="lh-card">
+          <span class="lh-eyebrow">🚐 CURB-TO-CROWN GOOGLE STREET VIEW &amp; SOLAR FLUX INSPECTOR</span>
+          <h2 id="lhCurbTargetTitle">Selected Crown: LH-T0001 (Click Any Front-Yard Tree on Map)</h2>
+          <p id="lhCurbTargetMeta">
+            Curb Camera Vector ready — click any green/gold crown on the map to aim Google Street View directly from the public street toward that tree and query Google Solar roof shade flux.
+          </p>
+
+          <div class="lh-sv-box" id="lhStreetViewContainer">
+            <div>
+              <strong>🚐 Interactive Google Street View Panorama</strong><br/>
+              <span>Activate `GOOGLE_MAPS_API_KEY` above, then click any of the `425` tree crowns to pivot the curb panorama directly onto that tree (`heading` + `pitch` auto-locked).</span>
+            </div>
+          </div>
+
+          <div id="lhSolarResultBox" style="margin-top:10px; padding:9px 12px; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; font-size:12px;">
+            ☀️ <strong>Roof &amp; Yard Solar Shade Audit:</strong> Local i-Tree Eco estimate shown in inspector; when a Solar-enabled Google Cloud key is active, clicking a lot queries `solar.googleapis.com/v1/buildingInsights:findClosest` for roof area &amp; annual sunshine hours.
+          </div>
+        </article>
+
+        <article class="lh-card">
+          <span class="lh-eyebrow">🧠 GEMINI `gemini-4-hydrogen` MULTIMODAL ARBORIST + HUMAN SIGN-OFF</span>
+          <h2>Classify Tree Species from Curb View or Field Photo</h2>
+          <p>
+            Run <strong>Gemini `gemini-4-hydrogen`</strong> (`@google/genai` `interactions.create`, `store: false`, structured JSON schema) on either a local/phone tree photo or the active Street View Static curb frame—then verify as a human arborist (`UTRGV AI Rule 3`):
+          </p>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+            <input type="file" id="lhPhotoUpload" accept="image/*" style="font-size:12px;" />
+            <button type="button" class="lh-pill active" id="lhBtnRunGeminiCurb">🔬 Classify Selected Curb Tree (`gemini-4-hydrogen`)</button>
+          </div>
+
+          <div class="lh-gemini-out" id="lhGeminiOutputBox">
+            <strong>Awaiting Gemini Visual Inspection:</strong> Select any front-yard tree on the map (or choose a local tree photo) and click <em>Classify Selected Curb Tree</em> after entering `GEMINI_API_KEY`. Overhead `0.60m` + phenology prior is already active for all `425` trees!
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center;">
+            <button type="button" class="lh-pill" id="lhBtnHumanApprove">✅ UTRGV Arborist: Confirm Species Call</button>
+            <select id="lhHumanOverrideSelect" style="padding:5px 8px; border:1.5px solid #CBD5E1; border-radius:6px; font-size:11.5px;">
+              <option value="">-- Or Override Species Manually --</option>
+              <option value="Southern Live Oak (Quercus virginiana)">Southern Live Oak (Quercus virginiana)</option>
+              <option value="Texas Ebony (Ebenopsis ebano)">Texas Ebony (Ebenopsis ebano)</option>
+              <option value="Anacua (Ehretia anacua)">Anacua (Ehretia anacua)</option>
+              <option value="Honey Mesquite (Neltuma glandulosa)">Honey Mesquite (Neltuma glandulosa)</option>
+              <option value="Mexican Ash (Fraxinus berlandieriana)">Mexican Ash (Fraxinus berlandieriana)</option>
+              <option value="Cedar Elm (Ulmus crassifolia)">Cedar Elm (Ulmus crassifolia)</option>
+              <option value="Mexican Fan Palm (Washingtonia robusta)">Mexican Fan Palm (Washingtonia robusta)</option>
+              <option value="Sabal Mexicana (Sabal mexicana)">Sabal Mexicana (Sabal mexicana)</option>
+              <option value="Crape Myrtle (Lagerstroemia indica)">Crape Myrtle (Lagerstroemia indica)</option>
+              <option value="Citrus (Grapefruit / Orange)">Citrus (Grapefruit / Orange)</option>
+            </select>
+            <span id="lhHumanVerifyBadge" style="font-size:11.5px; font-weight:700; color:#14532D;"></span>
+          </div>
+        </article>
+
+        <div class="lh-tos-note">
+          <strong>Google Maps Platform &amp; UTRGV AI Compliance Notice:</strong> Live map, 3D, Street View, and Solar features integrate Google Maps Platform services subject to the <a href="https://maps.google.com/help/terms_maps/?utm_campaign=gmp_git_agentskills_v1" target="_blank" rel="noopener">Google Maps End User Additional Terms of Service</a> and <a href="https://policies.google.com/privacy?utm_campaign=gmp_git_agentskills_v1" target="_blank" rel="noopener">Google Privacy Policy</a>. Google Maps Content is never cached &gt;30 days, scraped in bulk, or used to train ML models. All lot IDs (`D-xxxxx`) are 100% Zero-PII anonymized.
+        </div>
+
+      </section>
+
+      <!-- ==============================================================
+           TAB 3: LOT-BY-LOT TREE COUNT & SPECIES LEDGER (ALL 166 LOTS)
+           ============================================================== -->
+      <section class="lh-panel" id="tabLotTable">
+
+        <article class="lh-card">
+          <span class="lh-eyebrow">🏡 CLICK ANY LOT ROW TO ZOOM &amp; HIGHLIGHT ITS TREES</span>
+          <h2>All 166 Lunar Heights Property Lots — Tree Counts &amp; Guilds</h2>
+          <p>Sorted from highest tree count (`14` trees) to unshaded `0`-tree retrofit candidates (`16` bare lots):</p>
+          <div class="lh-table-wrap" style="max-height: 520px;">
+            <table class="lh-table">
+              <thead>
+                <tr>
+                  <th>Zero-PII Lot</th>
+                  <th>Built / Area</th>
+                  <th>Total Trees</th>
+                  <th>Shade vs. Palm</th>
+                  <th>Dominant Guild</th>
+                </tr>
+              </thead>
+              <tbody id="lhLotsTbody">
+                <!-- Populated by lunar_heights_arborist_pilot.js -->
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- ==============================================================
+           TAB 4: 300-DPI PUBLICATION PLATE & REPRODUCIBLE DATASETS
+           ============================================================== -->
+      <section class="lh-panel" id="tabPlates">
+
+        <article class="lh-card">
+          <span class="lh-eyebrow">🖼️ 300-DPI 4-PANEL SCIENTIFIC AUDIT PLATE</span>
+          <h2>Lunar Heights `0.60m` Crown Segmentation &amp; Species Guild Plate</h2>
+          <a href="subprojects/lunar_heights_visual_arborist/figures/lunar_heights_4panel_species_audit.png" target="_blank" rel="noopener">
+            <img class="lh-fig-img" src="subprojects/lunar_heights_visual_arborist/figures/lunar_heights_4panel_species_audit.png" alt="Lunar Heights 4-Panel 0.60m Tree Crown Segmentation and Species Guild Map" loading="lazy" />
+          </a>
+        </article>
+
+        <article class="lh-card">
+          <span class="lh-eyebrow">📦 OPEN DATASETS &amp; PYTHON PIPELINES</span>
+          <h2>Download Lunar Heights Tree Crown &amp; Lot Datasets</h2>
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px;">
+            <div>📊 <a href="subprojects/lunar_heights_visual_arborist/data/lunar_heights_lot_tree_counts.csv" download><strong>lunar_heights_lot_tree_counts.csv</strong></a> — `166` lots &times; `24` columns (exact per-lot counts of Evergreen Oaks/Ebony, Deciduous Mesquite/Ash, Palms, Citrus, Saplings, `kWh`, &amp; `gallons`).</div>
+            <div>🗺️ <a href="subprojects/lunar_heights_visual_arborist/data/lunar_heights_individual_crowns.geojson" download><strong>lunar_heights_individual_crowns.geojson</strong></a> — `425` individual `0.60m` watershed tree crown polygons with `heightM`, `crownDiamM`, `winterRetention`, &amp; `curbCam` Street View vectors.</div>
+            <div>📈 <a href="subprojects/lunar_heights_visual_arborist/data/lunar_heights_summary.json" download><strong>lunar_heights_summary.json</strong></a> — Neighborhood guild totals + `8 km` Donna `iNaturalist` woody flora prior.</div>
+            <div>🐍 <a href="subprojects/lunar_heights_visual_arborist/scripts/run_google_gemini_curb_inspector.py" target="_blank" rel="noopener"><strong>run_google_gemini_curb_inspector.py</strong></a> — Batch CLI script calling Street View Static API + `gemini-4-hydrogen` structured JSON output.</div>
+          </div>
+        </article>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <script src="config.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="subprojects/lunar_heights_visual_arborist/data/lunar_heights_arborist_data.js"></script>
+  <script src="lunar_heights_arborist_pilot.js"></script>
+  <script src="site_feedback.js"></script>
+  <script src="sw-register.js"></script>
+</body>
+
+</html>

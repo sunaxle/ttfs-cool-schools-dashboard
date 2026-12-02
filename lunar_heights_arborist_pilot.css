@@ -1,0 +1,550 @@
+/* ==========================================================================
+   Lunar Heights (Donna, TX) — 0.60m Tree Crown, Species Guild & Google/Gemini
+   Visual Arborist Workbench Stylesheet (lunar_heights_arborist_pilot.css)
+   Human-Analog Split-Screen • Zero AI Slop • 8.5" x 11" Print Ready
+   ========================================================================== */
+
+:root {
+  --lh-paper: #FBFBF9;
+  --lh-card: #FFFFFF;
+  --lh-forest: #1B4D3E;
+  --lh-navy: #0C2340;
+  --lh-orange: #F05023;
+  --lh-amber: #D97706;
+  --lh-border: #CBD5E1;
+  --lh-border-strong: #94A3B8;
+  --lh-ink: #0F172A;
+  --lh-muted: #475569;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.lh-body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--lh-paper);
+  color: var(--lh-ink);
+  line-height: 1.5;
+}
+
+.lh-header {
+  background: var(--lh-navy);
+  color: #FFFFFF;
+  border-bottom: 4px solid var(--lh-orange);
+  padding: 14px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lh-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FDE047;
+  margin-bottom: 2px;
+}
+
+.lh-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.lh-subtitle {
+  display: block;
+  font-size: 12.5px;
+  color: #E2E8F0;
+  margin-top: 2px;
+}
+
+.lh-header-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 7px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lh-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.lh-btn.primary {
+  background: var(--lh-orange);
+  border-color: var(--lh-orange);
+}
+
+/* Split-Screen Workbench */
+.lh-workbench {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  min-height: calc(100vh - 76px);
+}
+
+.lh-left-rail {
+  position: sticky;
+  top: 0;
+  height: calc(100vh - 76px);
+  display: flex;
+  flex-direction: column;
+  border-right: 2px solid var(--lh-border-strong);
+  background: #0F172A;
+}
+
+.lh-toolbar {
+  background: var(--lh-paper);
+  border-bottom: 1.5px solid var(--lh-border);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lh-toolbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lh-pill-group {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.lh-pill {
+  background: #FFFFFF;
+  color: var(--lh-ink);
+  border: 1.5px solid var(--lh-border);
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lh-pill.active {
+  background: var(--lh-forest);
+  color: #FFFFFF;
+  border-color: var(--lh-forest);
+}
+
+.lh-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--lh-navy);
+  cursor: pointer;
+}
+
+/* Viewport Stage (Leaflet 0.60m / Isometric 3D Canvas / Google 3D Map) */
+.lh-stage-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 320px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.lh-viewport {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lh-viewport.hidden {
+  display: none;
+}
+
+#lhGoogleMap3dHost {
+  width: 100%;
+  height: 100%;
+}
+
+#lhIso3dCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: radial-gradient(circle at center, #1E293B 0%, #0F172A 100%);
+  cursor: grab;
+}
+
+.lh-legend {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 600;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid var(--lh-border-strong);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 11px;
+  max-width: 265px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+}
+
+.lh-legend h4 {
+  margin: 0 0 5px 0;
+  font-size: 11.5px;
+  color: var(--lh-navy);
+}
+
+.lh-leg-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.lh-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.35);
+  flex-shrink: 0;
+}
+
+/* Bottom Selected Crown / Lot Inspector */
+.lh-inspector {
+  background: var(--lh-paper);
+  border-top: 2px solid var(--lh-border-strong);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lh-insp-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--lh-navy);
+}
+
+.lh-insp-sub {
+  margin: 2px 0 0 0;
+  font-size: 11.5px;
+  color: var(--lh-muted);
+}
+
+.lh-insp-kpis {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lh-mini-kpi {
+  background: #FFFFFF;
+  border: 1.5px solid var(--lh-border);
+  border-radius: 7px;
+  padding: 4px 8px;
+  text-align: center;
+}
+
+.lh-mini-kpi span {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748B;
+}
+
+.lh-mini-kpi strong {
+  font-size: 12.5px;
+  color: var(--lh-forest);
+}
+
+/* Right Dossier Pane */
+.lh-right-pane {
+  padding: 18px 20px 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lh-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: #FFFFFF;
+  border: 1.5px solid var(--lh-border);
+  border-radius: 10px;
+  padding: 7px;
+  position: sticky;
+  top: 8px;
+  z-index: 400;
+}
+
+.lh-tab-btn {
+  flex: 1 1 auto;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--lh-muted);
+  cursor: pointer;
+}
+
+.lh-tab-btn.active {
+  background: var(--lh-forest);
+  color: #FFFFFF;
+}
+
+.lh-panel {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lh-panel.active {
+  display: flex;
+}
+
+.lh-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--lh-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.lh-eyebrow {
+  display: inline-block;
+  background: #DCFCE7;
+  color: #14532D;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 5px;
+  margin-bottom: 6px;
+}
+
+.lh-card h2 {
+  margin: 0 0 6px 0;
+  font-size: 17px;
+  color: var(--lh-navy);
+}
+
+.lh-card p {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  color: #334155;
+}
+
+.lh-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.lh-kpi-box {
+  background: var(--lh-paper);
+  border: 1.5px solid var(--lh-border);
+  border-left: 4px solid var(--lh-forest);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+
+.lh-kpi-box.amber {
+  border-left-color: var(--lh-amber);
+}
+
+.lh-kpi-box.warn {
+  border-left-color: #DC2626;
+}
+
+.lh-kpi-num {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--lh-navy);
+}
+
+.lh-kpi-lbl {
+  display: block;
+  font-size: 11px;
+  color: var(--lh-muted);
+}
+
+/* Google + Gemini Live Key & Curb Cam Studio */
+.lh-key-box {
+  background: #F8FAFC;
+  border: 1.5px dashed var(--lh-border-strong);
+  border-radius: 9px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lh-input-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lh-input {
+  flex: 1 1 180px;
+  padding: 7px 10px;
+  border: 1.5px solid var(--lh-border);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.lh-sv-box {
+  width: 100%;
+  height: 270px;
+  background: #0F172A;
+  border-radius: 9px;
+  border: 1.5px solid var(--lh-border-strong);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #E2E8F0;
+  font-size: 12.5px;
+  text-align: center;
+  padding: 14px;
+}
+
+.lh-gemini-out {
+  background: #F0FDF4;
+  border: 1.5px solid #86EFAC;
+  border-radius: 9px;
+  padding: 12px;
+  font-size: 12.5px;
+}
+
+.lh-table-wrap {
+  max-height: 340px;
+  overflow-y: auto;
+  border: 1px solid var(--lh-border);
+  border-radius: 8px;
+}
+
+.lh-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.lh-table th {
+  position: sticky;
+  top: 0;
+  background: #F1F5F9;
+  color: var(--lh-navy);
+  text-align: left;
+  padding: 7px 9px;
+  border-bottom: 1.5px solid var(--lh-border);
+}
+
+.lh-table td {
+  padding: 6px 9px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.lh-table tr:hover {
+  background: #F0FDF4;
+}
+
+.lh-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.lh-fig-img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--lh-border);
+}
+
+.lh-tos-note {
+  font-size: 11px;
+  color: var(--lh-muted);
+  background: #F8FAFC;
+  border-top: 2px solid var(--lh-border);
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+@media (max-width: 1024px) {
+  .lh-workbench {
+    grid-template-columns: 1fr;
+  }
+  .lh-left-rail {
+    position: static;
+    height: 520px;
+  }
+  .lh-tabs {
+    position: static;
+  }
+}
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.45in;
+  }
+  .lh-header-actions,
+  .lh-toolbar,
+  .lh-tabs,
+  .lh-key-box {
+    display: none !important;
+  }
+  .lh-workbench {
+    display: block !important;
+  }
+  .lh-left-rail {
+    position: static !important;
+    height: 330px !important;
+    margin-bottom: 12px !important;
+  }
+  .lh-panel {
+    display: flex !important;
+  }
+  .lh-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #333 !important;
+    margin-bottom: 10px !important;
+  }
+}

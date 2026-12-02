@@ -1,0 +1,164 @@
+{
+  "neighborhood": "Lunar Heights",
+  "city": "Donna, TX (Hidalgo County)",
+  "inCityLimits": true,
+  "medianYearBuilt": 1989,
+  "boundsSwNe": [
+    [
+      26.16795,
+      -98.07265
+    ],
+    [
+      26.17265,
+      -98.06765
+    ]
+  ],
+  "centerLatLng": [
+    26.1703,
+    -98.0701
+  ],
+  "resolutionMeters": 0.6,
+  "totalParcels": 166,
+  "totalSegmentedTrees": 425,
+  "meanTreesPerLot": 2.56,
+  "medianTreesPerLot": 2.0,
+  "maxTreesOnSingleLot": 14,
+  "frontYardAndCurbTrees": 264,
+  "rearAndSideYardTrees": 161,
+  "trueShadeTreesCount": 360,
+  "ornamentalPalmsCount": 61,
+  "citrusFruitCount": 4,
+  "treelessLotsCount": 16,
+  "palmOnlyNoShadeLotsCount": 3,
+  "lotsMeetingCoolLotStandardCount": 137,
+  "lotsMeetingCoolLotStandardPct": 82.5,
+  "totalAnnualKwhSaved": 180121.0,
+  "totalAnnualStormwaterGal": 931113,
+  "totalAnnualCo2Lbs": 78642.0,
+  "guildBreakdown": {
+    "G1_EVERGREEN_SUBTROPICAL_OAK_EBONY": {
+      "short": "Evergreen Native Shade",
+      "candidates": "Southern Live Oak / Texas Ebony / Anacua",
+      "scientific": "Quercus virginiana \u2022 Ebenopsis ebano \u2022 Ehretia anacua",
+      "color": "#15803D",
+      "isShadeTree": true,
+      "treeCount": 156,
+      "shareOfStemsPct": 36.7,
+      "totalCrownAreaSqFt": 175275.0,
+      "meanHeightM": 7.44,
+      "meanDiamM": 10.76
+    },
+    "G2_DECIDUOUS_MESQUITE_ASH_ELM": {
+      "short": "Deciduous Native Shade",
+      "candidates": "Honey Mesquite / Mexican Ash / Cedar Elm",
+      "scientific": "Neltuma glandulosa \u2022 Fraxinus berlandieriana \u2022 Ulmus crassifolia",
+      "color": "#65A30D",
+      "isShadeTree": true,
+      "treeCount": 163,
+      "shareOfStemsPct": 38.4,
+      "totalCrownAreaSqFt": 233955.0,
+      "meanHeightM": 8.02,
+      "meanDiamM": 12.21
+    },
+    "G3_ORNAMENTAL_PALM": {
+      "short": "Ornamental Palm",
+      "candidates": "Mexican Fan Palm / Sabal Mexicana / Queen Palm",
+      "scientific": "Washingtonia robusta \u2022 Sabal mexicana \u2022 Syagrus romanzoffiana",
+      "color": "#F59E0B",
+      "isShadeTree": false,
+      "treeCount": 61,
+      "shareOfStemsPct": 14.4,
+      "totalCrownAreaSqFt": 4030.0,
+      "meanHeightM": 5.33,
+      "meanDiamM": 2.67
+    },
+    "G4_SUBTROPICAL_CITRUS_FRUIT": {
+      "short": "Backyard Citrus / Fruit",
+      "candidates": "Rio Red Grapefruit / Sweet Orange / Avocado",
+      "scientific": "Citrus \u00d7 paradisi \u2022 Citrus \u00d7 sinensis \u2022 Persea americana",
+      "color": "#EA580C",
+      "isShadeTree": false,
+      "treeCount": 4,
+      "shareOfStemsPct": 0.9,
+      "totalCrownAreaSqFt": 468.0,
+      "meanHeightM": 4.24,
+      "meanDiamM": 3.58
+    },
+    "G5_SMALL_PATIO_ORNAMENTAL": {
+      "short": "Small Patio / Utility-Safe",
+      "candidates": "Crape Myrtle / Mexican Olive / Texas Mountain Laurel",
+      "scientific": "Lagerstroemia indica \u2022 Cordia boissieri \u2022 Dermatophyllum secundiflorum",
+      "color": "#0284C7",
+      "isShadeTree": true,
+      "treeCount": 22,
+      "shareOfStemsPct": 5.2,
+      "totalCrownAreaSqFt": 2036.0,
+      "meanHeightM": 3.73,
+      "meanDiamM": 3.22
+    },
+    "G6_POST_URI_NEW_SAPLING": {
+      "short": "Post-2021 New Sapling",
+      "candidates": "Newly Planted Sapling (2021\u20132024 Cohort)",
+      "scientific": "Juvenile Native / Residential Replanting",
+      "color": "#14B8A6",
+      "isShadeTree": true,
+      "treeCount": 19,
+      "shareOfStemsPct": 4.5,
+      "totalCrownAreaSqFt": 1456.0,
+      "meanHeightM": 3.61,
+      "meanDiamM": 2.88
+    }
+  },
+  "donnaInaturalistWoodyPrior": [
+    {
+      "commonName": "honey mesquite",
+      "scientificName": "Neltuma glandulosa",
+      "count": 31
+    },
+    {
+      "commonName": "spiny hackberry",
+      "scientificName": "Celtis pallida",
+      "count": 27
+    },
+    {
+      "commonName": "Anacua",
+      "scientificName": "Ehretia anacua",
+      "count": 26
+    },
+    {
+      "commonName": "Mexican Fan Palm",
+      "scientificName": "Washingtonia robusta",
+      "count": 23
+    },
+    {
+      "commonName": "Texas Ebony",
+      "scientificName": "Ebenopsis ebano",
+      "count": 23
+    },
+    {
+      "commonName": "wild crapemyrtle",
+      "scientificName": "Malpighia glabra",
+      "count": 23
+    },
+    {
+      "commonName": "Brasil",
+      "scientificName": "Condalia hookeri",
+      "count": 19
+    },
+    {
+      "commonName": "Texas mountain laurel",
+      "scientificName": "Dermatophyllum secundiflorum",
+      "count": 19
+    },
+    {
+      "commonName": "Palmleaf Mistflower",
+      "scientificName": "Conoclinium dissectum",
+      "count": 16
+    },
+    {
+      "commonName": "Mexican Ash",
+      "scientificName": "Fraxinus berlandieriana",
+      "count": 12
+    }
+  ]
+}
