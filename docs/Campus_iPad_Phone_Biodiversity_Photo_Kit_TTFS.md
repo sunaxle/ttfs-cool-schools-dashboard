@@ -64,3 +64,15 @@ For campuses running an after-school Birding Club, Gifted/STEAM rotation, or sho
   > *"📸 COOL SCHOOLS CAMERA RULE: Point lenses at Leaves, Bark, Bugs & Birds ONLY — Zero Student Faces, Zero Name Badges! Release every bug gently at the exact spot you found it within 60 seconds."*
 - **Live Interactive Spec Sheet & PO CSV Calculator:**  
   `https://sunaxle.github.io/ttfs-cool-schools-dashboard/print_media/Campus_iPad_Phone_Nature_Photo_Kit.html`
+- **Live Per-Package Sourcing & Direct Purchase Links Portal (Amazon ASINs, B&H Edu, Carolina Biological):**  
+  `https://sunaxle.github.io/ttfs-cool-schools-dashboard/campus_photo_kit_sourcing.html`
+
+---
+
+## 7. Quick Reference: Verified Product Models & Amazon ASINs
+- **Wireless Wi-Fi `50x–1000x` Microscope Wand:** *Skybasic Wireless Digital Microscope* (`https://www.amazon.com/dp/B07DVFBVPF`)
+- **Deep-Jaw Screw-Clamp `15x` Macro + Wide Set:** *Apexel Screw-Clamp Lens Kit* (`https://www.amazon.com/dp/B075R7MBQN`) or *Xenvo Pro `15x` Kit* (`https://www.amazon.com/dp/B01A6D2JVI`)
+- **`18x–22x` Optical Telephoto Monocular Lens:** *Apexel `22x` / `18x` Telephoto Monocular Kit* (`https://www.amazon.com/dp/B07KXCZJFG` or `https://www.amazon.com/dp/B079MJQ2SP`)
+- **Flexible Fence Tripod + Bluetooth Clicker + Heavy-Duty OtterBox iPad Clamp:** *UBeesize Flexible Remote Tripod* (`https://www.amazon.com/dp/B06Y2VP3C7`, \$15) **+** *Universal Heavy-Duty Tablet Tripod Mount* (`https://www.amazon.com/dp/B07Z2MTJ97`, \$10)
+- **Bug Viewer Cups & Lens Wipes:** *Clear Vented `5 mm`-Grid Bug Viewers (6-Pack)* / *Carson BugView* (`https://www.amazon.com/dp/B000JQ5AZK`) + *ZEISS Pre-Moistened Lens Wipes* (`https://www.amazon.com/dp/B00GL64QG6`)
+- **Tier 3 Deluxe Upgrades:** *Celestron Outland X `8x42` Waterproof Binoculars #71346* (`https://www.amazon.com/dp/B004KM82IQ`) + *Celestron NexYZ 3-Axis Adapter #81055* (`https://www.amazon.com/dp/B07D7V3B8M`) + *BOYA BY-MM1 USB-C Mini Shotgun Mic* (`BH #BOBYMM1`)

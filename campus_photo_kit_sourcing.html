@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="assets/utrgv-agroecology.png" />
+  <title>Sourcing &amp; Purchase Links Per Package — Campus iPad &amp; Phone Photo Kit | Project Cool Schools</title>
+  <meta name="description" content="Direct vendor sourcing and purchase links per kit package (Amazon Business, B&H Photo Edu, Carolina Biological) for Donna ISD and Mercedes ISD Campus iPad & Phone Nature Photography Kits." />
+  <meta name="author" content="UTRGV Agroecology &amp; Texas Trees Foundation" />
+  <link rel="stylesheet" href="campus_photo_kit_sourcing.css" />
+  <link rel="stylesheet" href="site_feedback.css" />
+</head>
+
+<body>
+
+  <!-- TOP HEADER BAR -->
+  <header class="sourcing-topbar">
+    <div class="sourcing-topbar-brand">
+      <img src="assets/texas-trees-foundation.png" alt="Texas Trees Foundation" />
+      <img src="assets/utrgv-agroecology.png" alt="UTRGV Agroecology" />
+      <div>
+        <span class="sourcing-topbar-kicker">TTFS &times; UTRGV COOL SCHOOLS • VENDOR SOURCING &amp; BUYING GUIDE</span>
+        <h1>Campus iPad &amp; Phone Photo Kit — Purchase Links Per Package</h1>
+      </div>
+    </div>
+
+    <nav class="sourcing-topbar-nav" aria-label="Sourcing Navigation">
+      <a class="top-pill" href="index.html">&larr; Dashboard Hub</a>
+      <a class="top-pill" href="biodiversity.html">🦋 Biodiversity Feed</a>
+      <a class="top-pill" href="print_media/Campus_iPad_Phone_Nature_Photo_Kit.html">📄 8.5&times;11 Spec Sheet</a>
+      <a class="top-pill solid" href="docs/Campus_iPad_Phone_Biodiversity_Photo_Kit_TTFS.docx" download>📥 Word Guide (.docx)</a>
+    </nav>
+  </header>
+
+  <!-- SPLIT-SCREEN WORKSPACE -->
+  <main class="sourcing-split">
+
+    <!-- LEFT STICKY RAIL: PACKAGE SELECTOR + CAMPUS RECEIPT + PO EXPORT -->
+    <aside class="left-rail" aria-label="Package Selector and Order Summary">
+
+      <section class="rail-card">
+        <h2>1. Choose Kit Package</h2>
+        <div class="pkg-selector-list" role="tablist" aria-label="Kit Package Tiers">
+          <button type="button" class="pkg-select-btn" data-pkg="starter" role="tab" aria-selected="false">
+            <div class="pkg-select-top">
+              <span class="pkg-select-name">Package 1: Tier 1 Starter Pod</span>
+              <span class="pkg-select-price">$148 / school</span>
+            </div>
+            <span class="pkg-select-sub">6 sourced items • 1 Teacher + 2 Student Stations</span>
+          </button>
+
+          <button type="button" class="pkg-select-btn active" data-pkg="standard" role="tab" aria-selected="true">
+            <div class="pkg-select-top">
+              <span class="pkg-select-name">⭐ Package 2: Tier 2 Classroom Kit</span>
+              <span class="pkg-select-price">$289 / school</span>
+            </div>
+            <span class="pkg-select-sub">Recommended • 20–25 Kids in 5 Pods (7 sourced links)</span>
+          </button>
+
+          <button type="button" class="pkg-select-btn" data-pkg="deluxe" role="tab" aria-selected="false">
+            <div class="pkg-select-top">
+              <span class="pkg-select-name">Package 3: Tier 3 Deluxe Birding Lab</span>
+              <span class="pkg-select-price">$465 / school</span>
+            </div>
+            <span class="pkg-select-sub">Adds 8&times;42 Binocular Digiscoping, Mic &amp; Bird Bath</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="rail-card">
+        <h2>2. Campus Quantity &amp; Order Tools</h2>
+        <div class="campus-row">
+          <label for="sourcingCampusSelect">Order Quantity:</label>
+          <select id="sourcingCampusSelect">
+            <option value="1">1 Single Campus</option>
+            <option value="6">6 Campuses (Mercedes ISD)</option>
+            <option value="8">8 Campuses (Donna ISD)</option>
+            <option value="14" selected>All 14 Cool Schools</option>
+          </select>
+        </div>
+
+        <div class="receipt-box">
+          <div class="receipt-line">
+            <span>Selected Package:</span>
+            <strong id="rcptPkgName">Tier 2 Classroom Kit</strong>
+          </div>
+          <div class="receipt-line">
+            <span>Est. Cost Per School:</span>
+            <strong id="rcptPerSchool">$289</strong>
+          </div>
+          <div class="receipt-line">
+            <span>Number of Campuses:</span>
+            <strong id="rcptCampuses">14 Schools</strong>
+          </div>
+          <div class="receipt-line total">
+            <span>Estimated Order Total:</span>
+            <span id="rcptGrandTotal">$4,046</span>
+          </div>
+        </div>
+
+        <div class="progress-strip">
+          <span id="sourcedProgressText">Cart Checklist: 0 / 7 items checked</span>
+          <button type="button" id="btnResetChecks" style="background:none; border:none; color:#475569; text-decoration:underline; font-size:11.5px; cursor:pointer; padding:0;">Reset</button>
+        </div>
+
+        <div class="action-stack">
+          <button type="button" class="action-btn orange" id="btnCopyOrderList">📋 Copy Links &amp; Quantities for Email / PO</button>
+          <button type="button" class="action-btn" id="btnDownloadSourcingCsv">📥 Download Vendor Links PO (.csv)</button>
+          <button type="button" class="action-btn secondary" id="btnPrintSourcing">🖨️ Print 8.5&times;11 Sourcing Sheet</button>
+        </div>
+        <div class="copy-toast" id="copyToast" role="status" aria-live="polite">✅ Copied full shopping list + URLs to clipboard!</div>
+      </section>
+
+      <section class="rail-card">
+        <h2>3. School ISD &amp; Grant Buying Tips</h2>
+        <ul class="vendor-notes-list">
+          <li><strong>3 Links Per Item:</strong> Every card below gives (1) the <strong>Direct Amazon ASIN Listing</strong>, (2) a <strong>Spec-Filtered Amazon Business Search</strong> (in case a seller runs low on stock), and (3) a <strong>Tax-Exempt School PO Vendor</strong> (<em>B&amp;H Photo Edu</em>, <em>Carolina Biological</em>, or <em>Brand Direct</em>).</li>
+          <li><strong>Why Tripod + Tablet Mount Are Split Into 2 Links:</strong> Standard phone tripods only open 3.5&Prime; wide. Ordering the $15 flexible remote tripod <em>plus</em> the $10 heavy-duty iPad clamp ($25 total) guarantees school iPads in OtterBox cases lock in rock-solid!</li>
+          <li><strong>Zero Recurring Subscriptions:</strong> Both classroom apps (<em>Seek by iNaturalist</em> &amp; <em>Merlin Bird ID</em>) are <strong>100% free ($0)</strong> and COPPA/FERPA safe.</li>
+        </ul>
+      </section>
+
+    </aside>
+
+    <!-- RIGHT SCROLLABLE WORKBENCH: SOURCING CARDS PER SELECTED PACKAGE -->
+    <section aria-label="Package Item Sourcing Cards">
+
+      <div class="workbench-header">
+        <div class="workbench-header-top">
+          <div>
+            <span class="workbench-kicker" id="wbKicker">RECOMMENDED PACKAGE • TIER 2 CLASSROOM 5-TEAM FIELD KIT</span>
+            <h2 id="wbTitle">Package 2: Classroom 5-Team Kit — Direct Sourcing Links ($289 / School)</h2>
+            <p id="wbDesc">Equips 20–25 students working in 5 field teams to photograph leaves, bark, insects, and canopy birds on rugged-cased district iPads and teacher phones.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC ITEM SOURCING CARDS -->
+      <div class="items-stack" id="sourcingCardsContainer">
+        <!-- Populated immediately by campus_photo_kit_sourcing.js -->
+      </div>
+
+      <!-- FREE PRE-INSTALLED IPAD / PHONE APPS ($0) -->
+      <div class="apps-card">
+        <h3>📲 Free ($0) Pre-Installed Apps to Request from District IT / Teachers</h3>
+        <p style="margin:0; font-size:12.5px; color:#334155;">Have Donna ISD &amp; Mercedes ISD IT push these two free, ad-free apps via Apple School Manager (MDM) before the kits arrive:</p>
+        <div class="apps-links-grid">
+          <div class="app-box">
+            <strong>1. Seek by iNaturalist (Student iPads — Zero Login / Zero PII)</strong><br/>
+            Instant offline camera ID for RGV leaves, bugs, and birds with zero student accounts.
+            <div>
+              <a href="https://apps.apple.com/us/app/seek-by-inaturalist/id1353224144" target="_blank" rel="noopener noreferrer">Apple App Store (iPad/iPhone) &nearr;</a>
+              <a href="https://play.google.com/store/apps/details?id=org.inaturalist.seek" target="_blank" rel="noopener noreferrer">Google Play &nearr;</a>
+            </div>
+          </div>
+          <div class="app-box">
+            <strong>2. Merlin Bird ID by Cornell Lab (Install Free &ldquo;US: Texas&rdquo; Pack)</strong><br/>
+            Identifies Rio Grande Valley canopy birds from student photos and live bird song!
+            <div>
+              <a href="https://apps.apple.com/us/app/merlin-bird-id-by-cornell-lab/id773457673" target="_blank" rel="noopener noreferrer">Apple App Store (iPad/iPhone) &nearr;</a>
+              <a href="https://play.google.com/store/apps/details?id=com.labs.merlinbirdid.app" target="_blank" rel="noopener noreferrer">Google Play &nearr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="config.js"></script>
+  <script src="campus_photo_kit_sourcing.js"></script>
+  <script src="site_feedback.js"></script>
+  <script src="sw-register.js"></script>
+</body>
+
+</html>
