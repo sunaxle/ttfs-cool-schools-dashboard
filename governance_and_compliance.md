@@ -328,3 +328,11 @@ This document tracks all privacy, compliance, and governance audits to ensure st
 *   **Scope**: `arcgis_bootcamp_donna_mercedes.html`, `arcgis_bootcamp_donna_mercedes.css`, `arcgis_bootcamp_donna_mercedes.js`, `subprojects/arcgis_starter_pack/`, `subprojects/donna_mercedes_canopy_age_gis/scripts/build_census_health_lst_enrichment.py`, `donna_mercedes_canopy_age_gis.html/js`, `sw.js`
 *   **Status**: **APPROVED — 100% ZERO-PII AGGREGATE DEMOGRAPHICS & PORTABLE OGC/SHAPEFILE VAULT**
 *   **Zero-PII & Open-Standard Portability (Global Rules 1 & 2)**: Enriches all `64` Donna & Mercedes Census Block Groups (`93,918` residents) strictly with aggregate U.S. Census ACS 5-Year (`B01001`, `B03003`, `B25003`, `B25024`, `C17002`, `C16002`, `B08201`, `C24030`), `CDC PLACES` tract health rates, and USGS Landsat 8/9 peak-summer Surface Temperature (`°F`), packaged into open OGC GeoPackage (`Donna_Mercedes_CoolSchools_Master.gpkg`) and ESRI Shapefile `.zip` archives alongside a dual-screen, zero-PII `localStorage` ArcGIS training portal.
+
+---
+
+#### [2026-12-03] Campus iPad & Phone Nature Photography Field Kit Procurement Spec & PO Calculator (TTFS / 14 Campuses)
+*   **Auditor**: `pedagogy-teks-trainer`, `print-dossier-publisher`, `privacy-compliance-auditor`, `cto-handoff-architect` + Human Oversight
+*   **Scope**: `print_media/Campus_iPad_Phone_Nature_Photo_Kit.html`, `print_media/campus_photo_kit.js`, `docs/Campus_iPad_Phone_Biodiversity_Photo_Kit_TTFS.md`, `docs/Campus_iPad_Phone_Biodiversity_Photo_Kit_TTFS.docx`, `print_media/iNaturalist_Campus_Activation_One_Pager.html`, `biodiversity.html`, `teks_lesson_plans.html`, `sw.js`
+*   **Status**: **APPROVED — 100% COPPA/FERPA ZERO-PII & PORTABLE STATIC PRINT/PO MODULE**
+*   **Zero-PII Classroom Camera Protocol & Portability (Global Rules 1 & 2)**: Specifies rugged-case-safe optical hardware (local Wi-Fi microscope wands requiring zero internet/student accounts, screw-tension macro clamps, fence-mounted bird telephotos, and 5 mm grid bug cups) paired strictly with zero-login *Seek by iNaturalist* + *Merlin Bird ID* and a mandatory laminated lid rule prohibiting student faces or name badges. Delivered as a self-contained `8.5" × 11"` printable HTML/ES6 module with client-side Purchase-Order CSV export and downloadable `.docx` procurement memo.

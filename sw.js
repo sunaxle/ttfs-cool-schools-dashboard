@@ -8,7 +8,7 @@
 
 'use strict';
 
-const CACHE_VERSION = 'ttfs-cool-schools-v3.6.0-20261203';
+const CACHE_VERSION = 'ttfs-cool-schools-v3.6.1-20261203';
 const RUNTIME_CACHE = `ttfs-runtime-${CACHE_VERSION}`;
 
 const PRECACHED_ASSETS = [
@@ -50,7 +50,9 @@ const PRECACHED_ASSETS = [
   'data/donna_greenspace_10_to_17.geojson',
   'data/living_tree_twins_data.js',
   'print_media/donna_10_to_17_greenspace_atlas.html',
-  'print_media/donna_10_to_17_greenspace_atlas.js'
+  'print_media/donna_10_to_17_greenspace_atlas.js',
+  'print_media/Campus_iPad_Phone_Nature_Photo_Kit.html',
+  'print_media/campus_photo_kit.js'
 ];
 
 self.addEventListener('install', (event) => {

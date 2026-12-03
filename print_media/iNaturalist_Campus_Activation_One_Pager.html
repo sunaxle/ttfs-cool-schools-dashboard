@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="../assets/utrgv-agroecology.png" />
+  <title>iNaturalist &amp; Seek Campus Activation One-Pager | Project Cool Schools</title>
+  <meta name="description" content="One-page district and TTFS brief on zero-backend iNaturalist & Seek activation across 14 Donna ISD and Mercedes ISD campuses." />
+  <meta name="author" content="UTRGV Agroecology &amp; Texas Trees Foundation" />
+  <style>
+    @page {
+      size: letter portrait;
+      margin: 0.4in 0.5in;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #efeadd;
+      color: #181816;
+      font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 9.3pt;
+      line-height: 1.34;
+    }
+
+    .toolbar {
+      max-width: 8.5in;
+      margin: 14px auto 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      background: #173f30;
+      color: #fcfbf8;
+      font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 11px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      appearance: none;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border: 1px solid #fcfbf8;
+      background: #fcfbf8;
+      color: #173f30;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .toolbar a.ghost {
+      background: transparent;
+      color: #fcfbf8;
+    }
+
+    .sheet {
+      width: 8.5in;
+      min-height: 10.6in;
+      margin: 12px auto 28px auto;
+      background: #fcfbf8;
+      padding: 0.42in 0.52in;
+      border: 1px solid #c9c3b4;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .masthead-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #181816;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .logo-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-strip img {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .logo-sep {
+      width: 1px;
+      height: 22px;
+      background: #c9c3b4;
+    }
+
+    .kicker {
+      font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #173f30;
+      font-weight: 700;
+      display: block;
+    }
+
+    h1 {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 15pt;
+      line-height: 1.15;
+      margin: 2px 0 0 0;
+      color: #181816;
+    }
+
+    .doc-meta {
+      text-align: right;
+      font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 7.8pt;
+      color: #4a4943;
+      line-height: 1.35;
+    }
+
+    .exemplar-banner {
+      background: #e4ece7;
+      border-top: 1.5px solid #173f30;
+      border-bottom: 1.5px solid #173f30;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+    }
+
+    .exemplar-banner strong {
+      color: #173f30;
+    }
+
+    .section-head {
+      font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 8.3pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #181816;
+      border-top: 1.5px solid #181816;
+      border-bottom: 1px solid #c9c3b4;
+      padding: 3.5px 0;
+      margin: 9px 0 6px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.6pt;
+      margin-bottom: 6px;
+    }
+
+    th {
+      text-align: left;
+      font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #4a4943;
+      padding: 4px 6px;
+      border-bottom: 1.2px solid #181816;
+      background: #f6f3ec;
+    }
+
+    td {
+      padding: 5px 6px;
+      border-bottom: 1px solid #d8d2c3;
+      vertical-align: top;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 56% 44%;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .steps-list {
+      margin: 0;
+      padding-left: 17px;
+    }
+
+    .steps-list li {
+      margin-bottom: 4.5px;
+    }
+
+    .rule-callout {
+      border: 1px solid #181816;
+      background: #f6f3ec;
+      padding: 8px 10px;
+      font-size: 8.5pt;
+    }
+
+    .rule-callout h3 {
+      margin: 0 0 4px 0;
+      font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #b83a1b;
+    }
+
+    .materials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+      font-size: 8.3pt;
+    }
+
+    .mat-item {
+      padding-bottom: 3px;
+      border-bottom: 1px dotted #c9c3b4;
+    }
+
+    .mat-item a {
+      color: #173f30;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .mat-url {
+      display: block;
+      font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 7.2pt;
+      color: #4a4943;
+      word-break: break-all;
+    }
+
+    .footer-bar {
+      margin-top: 9px;
+      padding-top: 6px;
+      border-top: 1.5px solid #181816;
+      display: flex;
+      justify-content: space-between;
+      font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 7.6pt;
+      color: #4a4943;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .sheet {
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        background: #ffffff;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="toolbar">
+    <span>DISTRICT &amp; TTFS BRIEF — ZERO-BACKEND INATURALIST &amp; SEEK ACTIVATION (8.5" × 11")</span>
+    <div class="toolbar-actions">
+      <a class="ghost" href="../biodiversity.html">← Biodiversity Page</a>
+      <a class="ghost" href="Campus_iPad_Phone_Nature_Photo_Kit.html">📸 Campus iPad/Phone Photo Kit →</a>
+      <button type="button" id="printOnePagerBtn">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="masthead-row">
+      <div class="logo-strip">
+        <img src="../assets/utrgv-agroecology.png" alt="UTRGV Agroecology" />
+        <div class="logo-sep"></div>
+        <img src="../assets/texas-trees-foundation.png" alt="Texas Trees Foundation" />
+        <div class="logo-sep"></div>
+        <div>
+          <span class="kicker">Project Cool Schools · Donna ISD &amp; Mercedes ISD Field Brief</span>
+          <h1>Activating Campus Biodiversity with iNaturalist &amp; Seek</h1>
+        </div>
+      </div>
+      <div class="doc-meta">
+        TFS Grant #25065<br />
+        Zero-Backend / Zero-PII Architecture<br />
+        14 Participating Campuses
+      </div>
+    </header>
+
+    <section class="exemplar-banner">
+      <strong>The UTRGV Zero-Backend Exemplar:</strong> Across the UTRGV Edinburg Quad, Hub of Prosperity, and Brownsville Resaca Campus, hundreds of Research-Grade bird, butterfly, and reptile observations appear publicly on iNaturalist with <strong>zero university IT servers or backend integration</strong>. People simply snap wildlife on campus, and Cool Schools reads the public campus GPS boundary via <code>api.inaturalist.org/v1</code>—zero software cost, zero API keys, and zero student PII.
+    </section>
+
+    <div class="section-head">
+      <span>1. Two-Tier K–12 District Workflow (100% COPPA &amp; FERPA Safe)</span>
+      <span>Zero Student Accounts Required</span>
+    </div>
+
+    <table aria-label="K-12 COPPA and FERPA safe iNaturalist and Seek workflow">
+      <thead>
+        <tr>
+          <th style="width: 22%;">Campus Group</th>
+          <th style="width: 20%;">Free App</th>
+          <th style="width: 22%;">Account / PII Policy</th>
+          <th style="width: 36%;">Outdoor TEKS Field Workflow</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pre-K – Grade 8 Students</strong><br /><span style="color:#4a4943;font-size:7.8pt;">(Under Age 13)</span></td>
+          <td><strong>Seek by iNaturalist</strong><br /><span style="color:#4a4943;font-size:7.8pt;">iPad / iOS / Android</span></td>
+          <td><strong>ZERO LOGIN / ZERO PII</strong><br />No email, no name, no cloud location tracking.</td>
+          <td>Students scan leaves, insects, and birds on shared classroom tablets for instant camera AI identification + offline TEKS 3.9A–5.9A field sheets.</td>
+        </tr>
+        <tr>
+          <td><strong>Campus Eco-Steward</strong><br /><span style="color:#4a4943;font-size:7.8pt;">(1 Adult per Class/School)</span></td>
+          <td><strong>iNaturalist</strong><br /><span style="color:#4a4943;font-size:7.8pt;">Mobile App or Web</span></td>
+          <td><strong>1 Adult Staff Account</strong><br />Campus nickname handle (no student names/faces).</td>
+          <td>Lead teacher, librarian, UTRGV intern, or Master Naturalist uploads <strong>3–5 curated photos of wild species</strong> per lab to populate the live Campus Map.</td>
+        </tr>
+        <tr>
+          <td><strong>High School (13+) &amp; BioBlitz Days</strong></td>
+          <td><strong>iNaturalist</strong></td>
+          <td><strong>13+ Account or Teacher Class Account</strong></td>
+          <td>Optional direct logging at Mercedes High School, community BioBlitz events, and the annual <em>Lower RGV City Nature Challenge</em>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-head">
+      <span>2. Five-Minute Checklist: Activating a Campus Eco-Steward Account</span>
+      <span>One Adult Account Per Campus</span>
+    </div>
+
+    <div class="two-col">
+      <ol class="steps-list">
+        <li><strong>Install the Free Apps:</strong> Put <strong>iNaturalist</strong> on 1 adult teacher device (or open <code>inaturalist.org/signup</code> on desktop). Put <strong>Seek by iNaturalist</strong> on student tablets (zero login required).</li>
+        <li><strong>Create a Campus-Named Handle:</strong> Register using an official adult staff email and a schoolyard username (e.g., <code>caceres_canopy_lab</code> or <code>hinojosa_eco_steward</code>). Confirm the email link.</li>
+        <li><strong>Check Time Zone &amp; Photo License:</strong> In <em>Account Settings</em>, select <strong>Central Time (US &amp; Canada)</strong> and keep Creative Commons (<code>CC BY-NC</code>) photo sharing so verified images render on the Cool Schools dashboard.</li>
+        <li><strong>Capture Clear Multi-Angle Photos on Campus:</strong> Turn on device GPS while outdoors (or place the pin inside the schoolyard on web upload). Take 2–3 sharp close-ups (leaf + bark, or insect top + side).</li>
+        <li><strong>Upload &amp; Auto-Sync:</strong> Tap <em>Share / Submit</em>. Because our dashboard queries each school's exact GPS radius directly, <strong>no 50-observation "Custom Place" setup is needed</strong>—sightings appear automatically!</li>
+      </ol>
+
+      <div class="rule-callout">
+        <h3>Golden Data Rule: Wild vs. Cultivated</h3>
+        <p style="margin: 0 0 6px 0;">
+          <strong>Leave "Captive / Cultivated" UNCHECKED for all wild visitors:</strong> songbirds (Great Kiskadee, Green Jay), butterflies, bees, beetles, lizards, and fungi using the trees. Scientists verify Wild sightings to <strong>Research Grade</strong>!
+        </p>
+        <p style="margin: 0 0 6px 0;">
+          <strong>Check "Captive / Cultivated" ONLY if photographing a newly planted nursery tree itself:</strong> Human-planted saplings are cultivated organisms; marking them accurately follows iNaturalist etiquette.
+        </p>
+        <p style="margin: 0; padding-top: 5px; border-top: 1px solid #c9c3b4; font-size: 8pt; color: #4a4943;">
+          <strong>Privacy Guardrail:</strong> Photograph organisms, bark, and leaves only—never include student faces, name badges, or individual student names in notes.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <span>3. Ready-Made Educator Guides &amp; Cool Schools Field Kits (Available Today)</span>
+      <span>Zero New Curriculum Needed</span>
+    </div>
+
+    <div class="materials-grid">
+      <div class="mat-item">
+        <a href="https://help.inaturalist.org/en/support/solutions/articles/151000171225" target="_blank" rel="noopener">Official iNaturalist Educator's Guide ↗</a>
+        <span class="mat-url">help.inaturalist.org/en/support/solutions/articles/151000171225</span>
+      </div>
+      <div class="mat-item">
+        <a href="https://static.inaturalist.org/wiki_page_attachments/SeekUserGuide2020.pdf" target="_blank" rel="noopener">Seek by iNaturalist Printable Classroom PDF ↗</a>
+        <span class="mat-url">static.inaturalist.org/wiki_page_attachments/SeekUserGuide2020.pdf</span>
+      </div>
+      <div class="mat-item">
+        <a href="https://www.inaturalist.org/pages/video+tutorials" target="_blank" rel="noopener">1-Minute Video Tutorials (Mobile &amp; Web Upload) ↗</a>
+        <span class="mat-url">inaturalist.org/pages/video+tutorials</span>
+      </div>
+      <div class="mat-item">
+        <a href="https://www.citynaturechallenge.org/education-toolkit" target="_blank" rel="noopener">City Nature Challenge K–12 Toolkit ("iNat vs. iNot") ↗</a>
+        <span class="mat-url">citynaturechallenge.org/education-toolkit</span>
+      </div>
+      <div class="mat-item">
+        <a href="educator_outdoor_lab_field_guide.html">Cool Schools 8.5"×11" Outdoor Lab Field Sheet →</a>
+        <span class="mat-url">print_media/educator_outdoor_lab_field_guide.html (Station 4 Wildlife Tally)</span>
+      </div>
+      <div class="mat-item">
+        <a href="../birding_biodiversity_bulletin.html">Cool Schools 14-Campus Birding &amp; Tree Corkboard →</a>
+        <span class="mat-url">birding_biodiversity_bulletin.html (Audio Calls + Classroom Tally)</span>
+      </div>
+    </div>
+
+    <footer class="footer-bar">
+      <span>UTRGV Agroecology (`agroecology@utrgv.edu`) · Texas Trees Foundation (`education@texastrees.org`)</span>
+      <span>COPPA / FERPA Certified · No Student PII Stored</span>
+    </footer>
+  </main>
+
+  <script src="inaturalist_one_pager.js"></script>
+  <script src="../sw-register.js"></script>
+</body>
+
+</html>

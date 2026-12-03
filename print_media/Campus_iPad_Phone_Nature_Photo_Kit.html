@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="../assets/utrgv-agroecology.png" />
+  <title>Campus iPad &amp; Phone Nature Photography Field Kit (Birds, Leaves &amp; Bugs) | Project Cool Schools</title>
+  <meta name="description" content="Recommended school purchasing list and per-campus kit tiers for Donna ISD and Mercedes ISD iPads and phones to photograph birds, leaves, bark, and insects with Seek by iNaturalist." />
+  <meta name="author" content="UTRGV Agroecology &amp; Texas Trees Foundation" />
+  <link rel="stylesheet" href="../site_feedback.css" />
+  <style>
+    @page {
+      size: letter portrait;
+      margin: 0.4in 0.48in;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #efeadd;
+      color: #181816;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 9.6pt;
+      line-height: 1.42;
+    }
+
+    .toolbar {
+      max-width: 8.6in;
+      margin: 14px auto 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 9px 15px;
+      background: #173f30;
+      color: #fcfbf8;
+      border-radius: 8px 8px 0 0;
+      font-size: 12px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      appearance: none;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 5px;
+      border: 1px solid #fcfbf8;
+      background: #fcfbf8;
+      color: #173f30;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .toolbar a.ghost {
+      background: transparent;
+      color: #fcfbf8;
+    }
+
+    .toolbar button.orange {
+      background: #F05023;
+      border-color: #F05023;
+      color: #ffffff;
+    }
+
+    .sheet {
+      max-width: 8.6in;
+      margin: 0 auto 28px auto;
+      background: #fcfbf8;
+      padding: 0.42in 0.5in;
+      border: 1px solid #c9c3b4;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      border-bottom: 2.5px solid #173f30;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #F05023;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-size: 18pt;
+      color: #0C2340;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 4px 0 0 0;
+      font-size: 9.8pt;
+      color: #475569;
+    }
+
+    .badge-box {
+      text-align: right;
+      font-size: 8.5pt;
+      color: #173f30;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Interactive Tier & Campus Calculator Bar (Screen Only) */
+    .calc-bar {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 9px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tier-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tier-btn {
+      background: #ffffff;
+      color: #0C2340;
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tier-btn.active {
+      background: #173f30;
+      color: #ffffff;
+      border-color: #173f30;
+    }
+
+    .calc-totals {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .calc-kpi strong {
+      display: block;
+      font-size: 15px;
+      color: #0C2340;
+    }
+
+    .calc-kpi span {
+      font-size: 10.5px;
+      color: #475569;
+      font-weight: 700;
+    }
+
+    /* 3-Subject Visual Strip: Leaves, Bugs, Birds */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .subject-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-top: 3.5px solid #173f30;
+      border-radius: 8px;
+      padding: 10px 12px;
+      break-inside: avoid;
+    }
+
+    .subject-card.bugs {
+      border-top-color: #D97706;
+    }
+
+    .subject-card.birds {
+      border-top-color: #0284C7;
+    }
+
+    .subject-card h3 {
+      margin: 0 0 4px 0;
+      font-size: 10.5pt;
+      color: #0C2340;
+    }
+
+    .subject-card p {
+      margin: 0;
+      font-size: 8.8pt;
+      color: #334155;
+    }
+
+    /* Master Equipment Table */
+    h2.sec-title {
+      margin: 14px 0 6px 0;
+      font-size: 11.5pt;
+      color: #173f30;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    table.kit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.9pt;
+      margin-bottom: 14px;
+    }
+
+    .kit-table th {
+      background: #173f30;
+      color: #ffffff;
+      text-align: left;
+      padding: 6px 8px;
+      font-size: 8.3pt;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kit-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid #dcd7c9;
+      vertical-align: top;
+    }
+
+    .kit-table tr:nth-child(even) td {
+      background: #f7f5ee;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 7.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .tag.leaves { background: #dcfce7; color: #14532d; }
+    .tag.bugs { background: #fef3c7; color: #92400e; }
+    .tag.birds { background: #e0f2fe; color: #075985; }
+    .tag.safety { background: #f1f5f9; color: #334155; }
+
+    /* Two-Column Tips & COPPA Box */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .info-box {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      break-inside: avoid;
+    }
+
+    .info-box.warn {
+      border-left: 4px solid #F05023;
+    }
+
+    .info-box.coppa {
+      border-left: 4px solid #173f30;
+    }
+
+    .info-box h3 {
+      margin: 0 0 5px 0;
+      font-size: 10pt;
+      color: #0C2340;
+    }
+
+    .info-box ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 8.7pt;
+      color: #334155;
+    }
+
+    .info-box li {
+      margin-bottom: 4px;
+    }
+
+    /* Tier Summary Comparison Table */
+    .tier-summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.8pt;
+      margin-top: 6px;
+    }
+
+    .tier-summary-table th,
+    .tier-summary-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    .tier-summary-table th {
+      background: #f1f5f9;
+      color: #0C2340;
+    }
+
+    @media (max-width: 760px) {
+      .subject-grid,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+      .sheet {
+        padding: 16px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .toolbar,
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        border: none;
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        max-width: 100%;
+      }
+      tr, .subject-card, .info-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP SCREEN TOOLBAR -->
+  <div class="toolbar">
+    <div>
+      <strong>📸 TTFS &times; UTRGV — Campus iPad &amp; Phone Nature Photo Kit Spec</strong>
+    </div>
+    <div class="toolbar-actions">
+      <a class="ghost" href="../index.html">&larr; Hub</a>
+      <a class="ghost" href="iNaturalist_Campus_Activation_One_Pager.html">🦋 Seek / iNat Brief</a>
+      <a href="../docs/Campus_iPad_Phone_Biodiversity_Photo_Kit_TTFS.docx" download>📄 Download Word (.docx)</a>
+      <button type="button" id="btnExportPoCsv">📥 Export PO CSV</button>
+      <button type="button" class="orange" id="btnPrintKit">🖨️ Print 8.5&times;11 Sheet</button>
+    </div>
+  </div>
+
+  <!-- 8.5 x 11 PRINTABLE SPEC SHEET -->
+  <main class="sheet">
+
+    <header class="masthead">
+      <div>
+        <span class="kicker">TEXAS TREES FOUNDATION &times; UTRGV PROJECT COOL SCHOOLS • PROCUREMENT GUIDE</span>
+        <h1>Campus iPad &amp; Phone Nature Photography Kit</h1>
+        <p class="subtitle">
+          Turnkey &ldquo;Grab-and-Go&rdquo; Schoolyard Kit for Capturing Sharp Photos of <strong>Leaves, Bark, Insects &amp; RGV Birds</strong> (Donna ISD &amp; Mercedes ISD)
+        </p>
+      </div>
+      <div class="badge-box">
+        TFS Grant #25065<br/>
+        TEKS 3.9A &bull; 4.9A &bull; 5.9A<br/>
+        100% COPPA / Seek Ready
+      </div>
+    </header>
+
+    <!-- INTERACTIVE TIER & CAMPUS MULTIPLIER BAR -->
+    <section class="calc-bar no-print" aria-label="Interactive Campus Kit Budget Calculator">
+      <div>
+        <strong style="font-size:12px; color:#173f30; display:block; margin-bottom:5px;">Select Recommended Kit Tier &amp; Number of Campuses:</strong>
+        <div class="tier-pills" role="group" aria-label="Kit Tier Selector">
+          <button type="button" class="tier-btn" data-tier="starter">Tier 1: Starter Pod ($148 / school)</button>
+          <button type="button" class="tier-btn active" data-tier="standard">⭐ Tier 2: Classroom 5-Team Kit ($289 / school)</button>
+          <button type="button" class="tier-btn" data-tier="deluxe">Tier 3: Deluxe Birding + STEAM ($465 / school)</button>
+        </div>
+      </div>
+
+      <div class="calc-totals">
+        <div>
+          <label for="campusCountSelect" style="font-size:11px; font-weight:700; color:#475569; display:block;">Campuses:</label>
+          <select id="campusCountSelect" style="padding:5px 8px; border-radius:6px; border:1.5px solid #94a3b8; font-weight:800;">
+            <option value="1">1 Single Campus</option>
+            <option value="6">6 Campuses (Mercedes ISD)</option>
+            <option value="8">8 Campuses (Donna ISD)</option>
+            <option value="14" selected>All 14 Cool Schools</option>
+          </select>
+        </div>
+        <div class="calc-kpi">
+          <span>Per-Campus Kit</span>
+          <strong id="kpiPerSchool">$289</strong>
+        </div>
+        <div class="calc-kpi">
+          <span>Total District / Grant Est.</span>
+          <strong id="kpiGrandTotal" style="color:#173f30;">$4,046</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY 3 LENS TOOLS ARE NEEDED FOR LEAVES, BUGS & BIRDS -->
+    <div class="subject-grid">
+      <div class="subject-card">
+        <h3>🍃 1. Leaves, Buds &amp; Bark</h3>
+        <p>
+          <strong>Challenge:</strong> Bare iPads blur closer than 4 inches and struggle to focus on narrow <em>Mesquite</em>/<em>Ebony</em> leaflets against grass.<br/>
+          <strong>Fix:</strong> Screw-clamp 15&times; Macro lens + matte gray 15 cm backing card locks focus on leaf veins, galls, and chlorosis.
+        </p>
+      </div>
+      <div class="subject-card bugs">
+        <h3>🐞 2. Bugs &amp; Pollinators</h3>
+        <p>
+          <strong>Challenge:</strong> Thick OtterBox school iPad cases block cheap clip lenses, and live beetles/ants crawl out of frame.<br/>
+          <strong>Fix:</strong> Wireless Wi-Fi 50&times;&ndash;1000&times; wand (streams to 4 iPads, ignores cases!) + clear 5 mm-grid bug viewing cups.
+        </p>
+      </div>
+      <div class="subject-card birds">
+        <h3>🦜 3. RGV Birds in Canopy</h3>
+        <p>
+          <strong>Challenge:</strong> Digital zoom on a <em>Green Jay</em> or <em>Kiskadee</em> 50 ft up turns into blurry pixels <em>Seek</em> cannot identify.<br/>
+          <strong>Fix:</strong> 18&times; optical telephoto lens (or 8&times;42 binocular adapter) stabilized on a fence-wrapped mini tripod + Bluetooth clicker!
+        </p>
+      </div>
+    </div>
+
+    <!-- ITEMIZED SHOPPING LIST (DEFAULT = RECOMMENDED TIER 2 CLASSROOM 5-TEAM KIT) -->
+    <h2 class="sec-title" id="tableTitle">Recommended Shopping List Per School — Tier 2: Classroom 5-Team Field Kit</h2>
+    <table class="kit-table">
+      <thead>
+        <tr>
+          <th style="width:27%;">Item &amp; School-Proof Spec</th>
+          <th style="width:11%;">Target</th>
+          <th style="width:40%;">Why It Works on School iPads &amp; Phones</th>
+          <th style="width:7%;">Qty</th>
+          <th style="width:7%;">Unit</th>
+          <th style="width:8%;">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody id="kitTableBody">
+        <!-- Populated dynamically by campus_photo_kit.js (with static fallback rows for instant print) -->
+        <tr>
+          <td><strong>1. Wireless Wi-Fi / USB-C Pocket Microscope Wand (50&times;&ndash;1000&times;, 8 LEDs)</strong></td>
+          <td><span class="tag bugs">Bugs</span> <span class="tag leaves">Leaves</span></td>
+          <td>Zero clip needed—bypasses bulky OtterBox iPad cases completely! Streams live HD macro video to 1–4 iPads/phones via built-in local Wi-Fi (no internet/login).</td>
+          <td><strong>2</strong></td>
+          <td>$34</td>
+          <td><strong>$68</strong></td>
+        </tr>
+        <tr>
+          <td><strong>2. Deep-Jaw Screw-Clamp 15&times; Macro + 0.6&times; Wide Lens Set (&ge;15 mm Jaw)</strong></td>
+          <td><span class="tag leaves">Leaves</span> <span class="tag bugs">Bugs</span></td>
+          <td>Must use <em>screw-tightened EVA pad clamp</em> (Apexel/Xenvo style, NOT spring clothespins) so it fits over thick district iPad cases &amp; multi-lens phones.</td>
+          <td><strong>4</strong></td>
+          <td>$22</td>
+          <td><strong>$88</strong></td>
+        </tr>
+        <tr>
+          <td><strong>3. 18&times;&ndash;22&times; Optical Telephoto Phone/iPad Monocular Lens + Eyecup</strong></td>
+          <td><span class="tag birds">Birds</span></td>
+          <td>Brings canopy birds (<em>Green Jay, Kiskadee, Chachalaca</em>) 40–80 ft away into optical range for <em>Seek</em> &amp; <em>Merlin Bird ID</em>; doubles as handheld monocular.</td>
+          <td><strong>2</strong></td>
+          <td>$36</td>
+          <td><strong>$72</strong></td>
+        </tr>
+        <tr>
+          <td><strong>4. Flexible Wrap Tripod + Universal Tablet/Phone Mount + Bluetooth Clicker</strong></td>
+          <td><span class="tag birds">Birds</span> <span class="tag safety">Steady</span></td>
+          <td>Wraps onto chain-link fences or benches; eliminates hand-shake at 18&times; bird zoom and lets kids snap bug/bird photos from 10 ft away via thumb remote.</td>
+          <td><strong>1</strong></td>
+          <td>$25</td>
+          <td><strong>$25</strong></td>
+        </tr>
+        <tr>
+          <td><strong>5. Clear Vented Bug-Viewer Cups (3&times; Magnifier Lid + 5 mm Scale Grid, 6-Pack)</strong></td>
+          <td><span class="tag bugs">Bugs</span></td>
+          <td>Holds ground beetles, ants, or fallen leaves steady for 30 seconds over a 5 mm grid so iPads get tack-sharp photos before gentle release.</td>
+          <td><strong>1 pk</strong></td>
+          <td>$14</td>
+          <td><strong>$14</strong></td>
+        </tr>
+        <tr>
+          <td><strong>6. Matte 15 cm Leaf Backing/Scale Cards + Lens Wipes + Latching Field Tote</strong></td>
+          <td><span class="tag leaves">Leaves</span> <span class="tag safety">Care</span></td>
+          <td>Matte card stops iPad autofocus from jumping to grass behind a leaf; microfiber + Zeiss wipes clear dusty fingerprints; IP65 box organizes all 5 pods.</td>
+          <td><strong>1 kit</strong></td>
+          <td>$22</td>
+          <td><strong>$22</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 3-TIER BUDGET OPTIONS SUMMARY FOR JORGE / PRINCIPALS -->
+    <h2 class="sec-title">3 Turnkey Per-Campus Budget Options (Amazon Business / B&amp;H / Carolina Biological)</h2>
+    <table class="tier-summary-table">
+      <thead>
+        <tr>
+          <th>Kit Option</th>
+          <th>What&rsquo;s Inside Per School Box</th>
+          <th>Per School</th>
+          <th>8 Donna ISD</th>
+          <th>6 Mercedes ISD</th>
+          <th>All 14 Schools</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tier 1: Starter Eco-Steward Pod</strong><br/><span style="font-size:8pt; color:#475569;">1 Teacher + 2 Student Stations</span></td>
+          <td>1 Wi-Fi Microscope Wand, 2 Screw-Clamp Macro Lenses, 1 18&times; Bird Telephoto + Mini Tripod/Clicker, 6 Bug Cups, Tote &amp; Lens Wipes</td>
+          <td><strong>$148</strong></td>
+          <td>$1,184</td>
+          <td>$888</td>
+          <td><strong>$2,072</strong></td>
+        </tr>
+        <tr style="background:#f0fdf4;">
+          <td><strong>⭐ Tier 2: Classroom 5-Team Kit</strong><br/><span style="font-size:8pt; color:#14532d; font-weight:700;">Recommended (20–25 Students in 5 Pods)</span></td>
+          <td>2 Wi-Fi Microscope Wands, 4 Screw-Clamp Macro Sets, 2 18&times; Bird Telephotos, 1 Fence Tripod + Tablet Clamp + Clicker, 6 Bug Cups, Scale Cards &amp; Tote</td>
+          <td><strong>$289</strong></td>
+          <td>$2,312</td>
+          <td>$1,734</td>
+          <td><strong>$4,046</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Tier 3: Deluxe Birding &amp; STEAM Lab</strong><br/><span style="font-size:8pt; color:#475569;">Adds 8&times;42 Binocular Digiscoping + Audio</span></td>
+          <td>Everything in Tier 2 + 8&times;42 Waterproof Binoculars with Universal Digiscoping Phone Adapter, 2nd Fence Tripod, Directional Mini Mic (<em>Merlin Sound ID</em>) &amp; Window/Post Bird Water Dish</td>
+          <td><strong>$465</strong></td>
+          <td>$3,720</td>
+          <td>$2,790</td>
+          <td><strong>$6,510</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- CRITICAL BUYING & COPPA RULES -->
+    <div class="bottom-grid">
+      <div class="info-box warn">
+        <h3>⚠️ 3 Purchasing Traps to Avoid for School iPads</h3>
+        <ul>
+          <li><strong>Avoid spring &ldquo;clothespin&rdquo; clip lenses:</strong> District iPads sit in 12–15 mm thick OtterBox/Rugged cases. Only buy <strong>screw-tension universal clamps</strong> (&ge;15 mm throat) + wireless Wi-Fi wands so cases never come off!</li>
+          <li><strong>Skip 100&times;&ndash;200&times; clip-on phone microscopes for kids:</strong> They require touching the iPad camera 1 mm from the bug and block light. The $34 wireless LED wand is 10&times; easier for Grades K–8.</li>
+          <li><strong>Always pair bird telephoto lenses with a tripod/fence mount:</strong> Handheld 18&times;&ndash;22&times; zoom blurs in elementary hands; clamping to a fence rail + Bluetooth clicker produces crisp IDs.</li>
+        </ul>
+      </div>
+
+      <div class="info-box coppa">
+        <h3>🛡️ Free Apps &amp; Zero-PII Classroom Protocol</h3>
+        <ul>
+          <li><strong>Pre-Install 2 Free Apps on School iPads ($0):</strong> (1) <strong>Seek by iNaturalist</strong> (instant offline leaf/bug/bird camera ID—zero login, zero student data!) and (2) <strong>Cornell Lab Merlin Bird ID</strong> (with <em>US: Texas</em> pack for live bird song + photo ID).</li>
+          <li><strong>COPPA / FERPA Rule Inside Every Lid:</strong> Tape our laminated rule card inside the tote lid: <em>&ldquo;Cameras Point at Leaves, Bark, Bugs &amp; Birds ONLY — Zero Student Faces or Name Tags!&rdquo;</em></li>
+          <li><strong>Direct Curriculum Tie-In:</strong> Powers TTFS Lesson 1 (<em>Quincea&ntilde;era of a Tree</em> leaf/bark checks) &amp; Lesson 2 (<em>10 RGV Bird Tally &amp; Biodiversity Bulletin</em>).</li>
+        </ul>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="../config.js"></script>
+  <script src="campus_photo_kit.js"></script>
+  <script src="../site_feedback.js"></script>
+  <script src="../sw-register.js"></script>
+</body>
+
+</html>
