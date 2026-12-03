@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="apple-touch-icon" href="assets/utrgv-agroecology.png" />
+  <link rel="icon" type="image/png" href="assets/utrgv-agroecology.png" />
+  <link rel="manifest" href="manifest.json" />
+  <title>ArcGIS Pro &amp; ArcGIS Online Dual-Screen Bootcamp &amp; Data Vault — Donna &amp; Mercedes Cool Schools</title>
+  <meta name="description" content="Dual-screen step-by-step ArcGIS Pro and ArcGIS Online learning bootcamp, 4-week growth game plan, and ready-to-import GeoPackage, Shapefile ZIP, and CSV datasets for Donna and Mercedes, Texas." />
+  <meta name="author" content="UTRGV Agroecology &amp; Texas Trees Foundation" />
+  <link rel="stylesheet" href="arcgis_bootcamp_donna_mercedes.css" />
+  <link rel="stylesheet" href="site_feedback.css" />
+</head>
+
+<body class="ag-body mode-pro">
+
+  <!-- HEADER -->
+  <header class="ag-header">
+    <div>
+      <span class="ag-kicker">🧭 DUAL-SCREEN ARCGIS WORKBENCH • SCREEN 1 = THIS GUIDE &amp; DATA VAULT • SCREEN 2 = YOUR WORK ARCGIS</span>
+      <h1>ArcGIS Bootcamp &amp; Ready-to-Import Data Vault (Donna &amp; Mercedes)</h1>
+      <span class="ag-subtitle">
+        Zero Prior GIS Experience Required &bull; No Built-In ArcGIS AI Needed &bull; Plug-and-Play Shapefiles, Master GeoPackage &amp; 6 Hands-On Lessons
+      </span>
+    </div>
+    <div class="ag-header-actions">
+      <a class="ag-btn" href="index.html">🏠 Cool Schools Hub</a>
+      <a class="ag-btn" href="donna_mercedes_canopy_age_gis.html">🔬 Donna-Mercedes GIS</a>
+      <a class="ag-btn" href="lunar_heights_arborist_pilot.html">🌳 Lunar Heights Pilot</a>
+      <button type="button" class="ag-btn primary" id="agPrintBtn">🖨️ Print 8.5&times;11 Field Manual</button>
+    </div>
+  </header>
+
+  <!-- 42 / 58 DUAL-SCREEN SPLIT WORKBENCH -->
+  <main class="ag-workbench">
+
+    <!-- ================================================================
+         LEFT STICKY RAIL: IMPORTABLE ARCGIS FILES VAULT & PROGRESS TRACKER
+         ================================================================ -->
+    <aside class="ag-vault-rail" aria-label="Ready-to-Import ArcGIS Files and Progress Tracker">
+
+      <article class="ag-card featured">
+        <span class="ag-eyebrow">📦 ONE-CLICK WORK COMPUTER IMPORT VAULT</span>
+        <h2>Download &amp; Drag Straight Into ArcGIS</h2>
+        <p>
+          Open this link on your work computer. Every file below is pre-projected (`WGS84 EPSG:4326`), `100%` Zero-PII compliant, and tested for <strong>ArcGIS Pro (Desktop)</strong> and <strong>ArcGIS Online (Web Browser)</strong>:
+        </p>
+
+        <div class="ag-file-list">
+          <div class="ag-file-item master">
+            <div class="ag-file-meta">
+              <strong>⭐ Master All-in-One GeoPackage (`.gpkg`)</strong>
+              <span><strong>Best for ArcGIS Pro Desktop!</strong> Contains all 8 Donna, Mercedes &amp; Cool Schools layers in 1 file with full column names.</span>
+            </div>
+            <a class="ag-dl-btn orange" href="subprojects/arcgis_starter_pack/downloads/Donna_Mercedes_CoolSchools_Master.gpkg" download>📥 Download .GPKG</a>
+          </div>
+
+          <div class="ag-file-item">
+            <div class="ag-file-meta">
+              <strong>01 • 14 Cool Schools Campuses (`Point .zip`)</strong>
+              <span>8 Donna ISD + 6 Mercedes ISD schools (`CANOPY_PCT`, `WALK_CAN`)</span>
+            </div>
+            <a class="ag-dl-btn" href="subprojects/arcgis_starter_pack/downloads/01_CoolSchools_14_Campuses_Shapefile.zip" download>Shapefile .ZIP</a>
+          </div>
+
+          <div class="ag-file-item">
+            <div class="ag-file-meta">
+              <strong>02 • 64 Census, Health &amp; Summer Heat BGs (`.zip`)</strong>
+              <span>ACS Kids `0–14`, Poverty, Renters, Spanish %, CDC Asthma &amp; Landsat `°F`!</span>
+            </div>
+            <a class="ag-dl-btn" href="subprojects/arcgis_starter_pack/downloads/02_Census_Health_SummerHeat_64BGs_Shapefile.zip" download>Shapefile .ZIP</a>
+          </div>
+
+          <div class="ag-file-item">
+            <div class="ag-file-meta">
+              <strong>03 • 621 Neighborhood Age &amp; Canopy Grids (`.zip`)</strong>
+              <span>`300m &times; 300m` grids (`YR_BUILT`, `CANOPY_PCT`, `SUM_LST_F`, `TYPE_CODE`)</span>
+            </div>
+            <a class="ag-dl-btn" href="subprojects/arcgis_starter_pack/downloads/03_Neighborhood_Canopy_Age_621Grids_Shapefile.zip" download>Shapefile .ZIP</a>
+          </div>
+
+          <div class="ag-file-item">
+            <div class="ag-file-meta">
+              <strong>04 • 14 School 500m Walkshed Buffers (`.zip`)</strong>
+              <span>Safe-Routes-to-School rings + SSURGO soil `pH` &amp; tree prescriptions</span>
+            </div>
+            <a class="ag-dl-btn" href="subprojects/arcgis_starter_pack/downloads/04_School_Walksheds_500m_Shapefile.zip" download>Shapefile .ZIP</a>
+          </div>
+
+          <div class="ag-file-item">
+            <div class="ag-file-meta">
+              <strong>05 • Rivas Corridor 298 Lots &amp; Plantable Lawns (`.zip`)</strong>
+              <span>Lunar Heights (`28%`) vs. Cedar Park (`5%`), `3:30 PM` shade &amp; `LAWN_SQFT`</span>
+            </div>
+            <a class="ag-dl-btn" href="subprojects/arcgis_starter_pack/downloads/05_TwinCorridor_298_Lots_Plantability_Shapefile.zip" download>Shapefile .ZIP</a>
+          </div>
+
+          <div class="ag-file-item">
+            <div class="ag-file-meta">
+              <strong>06 • 557 Segmented 0.60m Tree Crowns (`.zip`)</strong>
+              <span>Individual tree polygons (`GUILD`, `SPECIES_ID`, `HEIGHT_FT`, `KWH_YR`)</span>
+            </div>
+            <a class="ag-dl-btn" href="subprojects/arcgis_starter_pack/downloads/06_TwinCorridor_557_Tree_Crowns_Shapefile.zip" download>Shapefile .ZIP</a>
+          </div>
+
+          <div class="ag-file-item">
+            <div class="ag-file-meta">
+              <strong>07 • 14 Campuses Lat/Lon Spreadsheet (`.csv`)</strong>
+              <span>For practicing ArcGIS <em>XY Table To Point</em> + Excel joins</span>
+            </div>
+            <a class="ag-dl-btn" href="subprojects/arcgis_starter_pack/downloads/07_CoolSchools_14_Campuses_XY_Table.csv" download>Download .CSV</a>
+          </div>
+
+          <div class="ag-file-item">
+            <div class="ag-file-meta">
+              <strong>08 • Full Census, Health &amp; Thermal Table (`.csv`)</strong>
+              <span>All 64 Donna &amp; Mercedes Block Groups (`65+` columns for Excel/R)</span>
+            </div>
+            <a class="ag-dl-btn" href="subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_census_health_thermal_blockgroups.csv" download>Download .CSV</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ag-card">
+        <span class="ag-eyebrow">✅ YOUR DUAL-SCREEN PROGRESS TRACKER</span>
+        <h2>Completed Steps: <span id="agDoneCount">0</span> / <span id="agTotalCount">24</span></h2>
+        <p style="margin-bottom:6px;">Check off each step on the right as you click it on your work computer (saved privately in this browser):</p>
+        <div class="ag-progress-wrap">
+          <div class="ag-progress-fill" id="agProgressFill"></div>
+        </div>
+        <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+          <span id="agProgressPct" style="font-size:12px; font-weight:800; color:#1B4D3E;">0% Complete</span>
+          <button type="button" class="ag-pill" id="agResetProgressBtn" style="padding:4px 9px; font-size:11px;">Reset Checkboxes</button>
+        </div>
+      </article>
+
+      <article class="ag-card">
+        <span class="ag-eyebrow">🔤 SHAPEFILE COLUMN DECODER (`02_Census...zip`)</span>
+        <h2>Quick Field Name Dictionary</h2>
+        <p style="font-size:11.5px;">Shapefiles limit column names to 10 letters (`.gpkg` keeps full names). Use these in Lesson 2 &amp; Lesson 3:</p>
+        <table class="ag-field-table">
+          <thead>
+            <tr>
+              <th>Shapefile Field</th>
+              <th>Meaning &amp; Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>CANOPY_PCT</code></td><td>Woody Tree Canopy Cover (%)</td></tr>
+            <tr><td><code>SUM_LST_F</code></td><td>Landsat 8/9 Peak Summer Surface Temp (&deg;F)</td></tr>
+            <tr><td><code>KIDS_0_14</code> / <code>KIDS_PCT</code></td><td>Children Ages 0–14 Count &amp; Share (ACS `B01001`)</td></tr>
+            <tr><td><code>MED_INC</code> / <code>POV_PCT</code></td><td>Median Income (\$) &amp; Poverty &lt;100% FPL (%)</td></tr>
+            <tr><td><code>RENTER_PCT</code></td><td>Renter-Occupied Homes % (ACS `B25003`)</td></tr>
+            <tr><td><code>NO_CAR_PCT</code></td><td>Zero-Vehicle Walk-Dependent Households %</td></tr>
+            <tr><td><code>ASTHMA_PCT</code></td><td>CDC PLACES Asthma Prevalence (%)</td></tr>
+            <tr><td><code>ELEC_BURD</code></td><td>Est. Household Electricity / A/C Burden (%)</td></tr>
+            <tr><td><code>EQUITY_SCR</code></td><td>Composite Heat-Equity Priority Score (0–100)</td></tr>
+            <tr><td><code>LAWN_SQFT</code></td><td>Open Plantable Front-Yard Soil (`sq ft`, Layer 05)</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+    </aside>
+
+    <!-- ================================================================
+         RIGHT SCROLLABLE PANE: GAME PLAN + 6 STEP-BY-STEP LESSONS
+         ================================================================ -->
+    <div class="ag-lessons-pane">
+
+      <!-- Sticky Switcher: ArcGIS Pro Desktop vs ArcGIS Online Browser -->
+      <div class="ag-mode-bar">
+        <div>
+          <strong style="font-size:13px; color:#0C2340;">Which ArcGIS is on your work computer?</strong>
+          <span style="display:block; font-size:11.5px; color:#475569;">Switch button labels below to match your screen:</span>
+        </div>
+        <div class="ag-pill-group" role="group" aria-label="Select ArcGIS Edition">
+          <button type="button" class="ag-pill active" data-agmode="pro">🖥️ ArcGIS Pro (Windows Desktop App)</button>
+          <button type="button" class="ag-pill" data-agmode="online">☁️ ArcGIS Online (Web Map Viewer)</button>
+        </div>
+      </div>
+
+      <!-- 4-WEEK GROWTH GAME PLAN -->
+      <article class="ag-card">
+        <span class="ag-eyebrow">🚀 YOUR 4-WEEK LEARNING &amp; GROWTH GAME PLAN</span>
+        <h2>How to Master ArcGIS Fast — Even Without Built-In AI</h2>
+        <p>
+          <strong>Good news:</strong> Having plain ArcGIS <em>without</em> built-in AI is actually the best way to learn real GIS—and whenever you want a custom formula, filter query, or Python script, you already have an external copilot on Screen 1! Follow this **4-Week Steinitz Geodesign Progression** (`30–40 mins` per session) using our real Donna &amp; Mercedes datasets:
+        </p>
+
+        <div class="ag-roadmap-grid">
+          <div class="ag-week-box">
+            <strong>Week 1 — Measure &amp; Visualize (Lessons 0–2)</strong>
+            Learn the 3 core panels (*Map*, *Contents*, *Catalog*), coordinate projections (`UTM Zone 14N` for South Texas), importing `.gpkg`/`.zip`/`.csv` layers, and styling heat/canopy/Census maps.
+          </div>
+          <div class="ag-week-box">
+            <strong>Week 2 — Analyze &amp; Filter (Lessons 3–4)</strong>
+            Master *Attribute Tables*, SQL *Select By Attributes* (`SUM_LST_F &gt;= 109 AND CANOPY_PCT &lt; 8`), *Buffer* (`500m` walksheds), and *Spatial Join* (counting trees &amp; children per school zone).
+          </div>
+          <div class="ag-week-box">
+            <strong>Week 3 — Design &amp; Evaluate (Lesson 5)</strong>
+            Create new feature classes (*Edit &rarr; Create*) to sketch proposed tree plantings on bare Cedar Park lawns, calculate new canopy %, and build `8.5&times;11` `300-DPI` PDF print layouts.
+          </div>
+          <div class="ag-week-box">
+            <strong>Week 4 — Act &amp; Publish (Lesson 6 + Automation)</strong>
+            Publish interactive web layers to **ArcGIS Online / StoryMaps** for UTRGV &amp; TTFS stakeholders, and run copy-paste `arcpy` / Arcade snippets from Screen 1!
+          </div>
+        </div>
+      </article>
+
+      <!-- ==============================================================
+           LESSON 0: FIRST LAUNCH & ORIENTATION (10 MINS)
+           ============================================================== -->
+      <article class="ag-card">
+        <span class="ag-eyebrow">⏱️ LESSON 0 (10 MINS) • ZERO TO FIRST MAP</span>
+        <h2>Open ArcGIS, Create Your Project &amp; Know the 3 Panels</h2>
+
+        <div class="ag-pro-only">
+          <p><strong>On Screen 2 (ArcGIS Pro Windows App):</strong></p>
+          <div class="ag-step-list">
+            <label class="ag-step-row">
+              <input type="checkbox" data-step="L0-1" />
+              <span>Open <strong>ArcGIS Pro</strong> &rarr; Under <em>New Project</em>, click the <strong>Map</strong> tile &rarr; Name it <code>CoolSchools_Donna_Mercedes</code> &rarr; Click <strong>OK</strong>.</span>
+            </label>
+            <label class="ag-step-row">
+              <input type="checkbox" data-step="L0-2" />
+              <span>Spot your <strong>3 Home Base Areas</strong>: (1) <strong>Contents Pane</strong> on the far left (your layer stack, just like Photoshop/PowerPoint), (2) <strong>Center Map Canvas</strong>, and (3) <strong>Catalog Pane</strong> on the far right (your folders, databases, and `.gpkg` files). *(If Contents or Catalog is ever closed, click top ribbon <span class="ag-kbd">View</span> &rarr; <span class="ag-kbd">Contents</span> or <span class="ag-kbd">Catalog Pane</span>!)*</span>
+            </label>
+            <label class="ag-step-row">
+              <input type="checkbox" data-step="L0-3" />
+              <span>Switch to Satellite Aerial Imagery: Click top ribbon <span class="ag-kbd">Map</span> &rarr; <span class="ag-kbd">Basemap</span> &rarr; select <strong>Imagery Hybrid</strong>.</span>
+            </label>
+            <label class="ag-step-row">
+              <input type="checkbox" data-step="L0-4" />
+              <span>Set South Texas Metric Projection (so distances are in real meters/feet instead of degrees): Right-click <strong>Map</strong> at the top of the left <em>Contents</em> pane &rarr; <span class="ag-kbd">Properties</span> &rarr; <span class="ag-kbd">Coordinate Systems</span> &rarr; search <code>26914</code> &rarr; click <strong>NAD 1983 UTM Zone 14N</strong> &rarr; <strong>OK</strong>.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="ag-online-only">
+          <p><strong>On Screen 2 (ArcGIS Online Web Browser):</strong></p>
+          <div class="ag-step-list">
+            <label class="ag-step-row">
+              <input type="checkbox" data-step="L0-1" />
+              <span>Sign into your organization&rsquo;s <strong>ArcGIS Online</strong> portal &rarr; Click <strong>Map</strong> in the top navigation bar to open modern <em>Map Viewer</em>.</span>
+            </label>
+            <label class="ag-step-row">
+              <input type="checkbox" data-step="L0-2" />
+              <span>Spot the <strong>2 Vertical Toolbars</strong>: Left dark toolbar = data &amp; layers (<span class="ag-kbd">Layers</span>, <span class="ag-kbd">Basemap</span>, <span class="ag-kbd">Save</span>); Right light toolbar = styling &amp; analysis (<span class="ag-kbd">Styles</span>, <span class="ag-kbd">Filter</span>, <span class="ag-kbd">Pop-ups</span>, <span class="ag-kbd">Analysis</span>).</span>
+            </label>
+            <label class="ag-step-row">
+              <input type="checkbox" data-step="L0-3" />
+              <span>Click <span class="ag-kbd">Basemap</span> on the left dark bar &rarr; select <strong>Imagery Hybrid</strong>, then pan to Donna &amp; Mercedes, TX.</span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==============================================================
+           LESSON 1: IMPORT YOUR DONNA & MERCEDES FILES (15 MINS)
+           ============================================================== -->
+      <article class="ag-card">
+        <span class="ag-eyebrow">⏱️ LESSON 1 (15 MINS) • MEASURE &amp; LOAD LAYERS</span>
+        <h2>Import the Cool Schools &amp; Donna–Mercedes Layers Into Your Map</h2>
+
+        <div class="ag-pro-only">
+          <div class="ag-step-list">
+            <label class="ag-step-row">
+              <input type="checkbox" data-step="L1-1" />
+              <span>From the <strong>Left Vault on this page</strong>, click <strong>📥 Download .GPKG</strong> (<code>Donna_Mercedes_CoolSchools_Master.gpkg</code>) and <strong>Download .CSV</strong> (<code>07_CoolSchools_14_Campuses_XY_Table.csv</code>) into a folder on your work PC (e.g., <code>Documents\CoolSchools_GIS</code>).</span>
+            </label>
+            <label class="ag-step-row">
+              <input type="checkbox" data-step="L1-2" />
+              <span>In ArcGIS Pro, look at the right <strong>Catalog Pane</strong> &rarr; Right-click <strong>Folders</strong> &rarr; <span class="ag-kbd">Add Folder Connection</span> &rarr; pick your <code>CoolSchools_GIS</code> folder.</span>
+            </label>
+            <label class="ag-step-row">
+              <input type="checkbox" data-step="L1-3" />
+              <span>Expand your folder in Catalog &rarr; click the little arrow next to <code>main.Donna_Mercedes_CoolSchools_Master.gpkg</code>! You will see all <strong>8 spatial layers</strong> inside. Drag <code>L03_Census_Health_Heat_64BGs</code>, <code>L02_School_Walksheds_500m</code>, <code>L07_TwinCorridor_298_Lots</code>, and <code>L08_TwinCorridor_557_TreeCrowns</code> straight onto the center Map!</span>
+            </label>
+            <label class="ag-step-row">
+              <input type="checkbox" data-step="L1-4" />
+              <span><strong>Bonus Skill — Plot Points from Any Spreadsheet:</strong> Click top ribbon <span class="ag-kbd">Map</span> &rarr; <span class="ag-kbd">Add Data</span> dropdown &rarr; <span class="ag-kbd">XY Point Data</span> &rarr; Input Table: <code>07_CoolSchools_14_Campuses_XY_Table.csv</code>, X Field = <code>lon</code>, Y Field = <code>lat</code> &rarr; click <strong>Run</strong>. All 14 Donna &amp; Mercedes schools pop onto the map!</span>
+            </label>
+            <label class="ag-step-row">
+              <input type="checkbox" data-step="L1-5" />
+              <span><strong>Golden Rule of Layer Order:</strong> In the left <em>Contents</em> pane, drag <strong>Points</strong> (14 Schools) to the very top, <strong>Lines / Walksheds / Tree Crowns</strong> in the middle, and <strong>Large Polygons</strong> (64 Census Block Groups) to the bottom so polygons don&rsquo;t cover up your schools!</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="ag-online-only">
+          <div class="ag-step-list">
+            <label class="ag-step-row">
+              <input type="checkbox" data-step="L1-1" />
+              <span>From the <strong>Left Vault on this page</strong>, download the Zipped Shapefiles <strong>01</strong>, <strong>02</strong>, <strong>04</strong>, <strong>05</strong>, and <strong>06</strong> (keep them as `.zip`—do NOT unzip them!).</span>
+            </label>
+            <label class="ag-step-row">
+              <input type="checkbox" data-step="L1-2" />
+              <span>In ArcGIS Online <em>Map Viewer</em>, click <span class="ag-kbd">+ Add</span> (top of Layers pane) &rarr; <span class="ag-kbd">Add layer from file</span> &rarr; drag in <code>02_Census_Health_SummerHeat_64BGs_Shapefile.zip</code> &rarr; choose <em>Keep original features</em> or publish hosted layer. Repeat for <code>01</code> (14 Schools) and <code>06</code> (557 Tree Crowns)!</span>
+            </label>
+            <label class="ag-step-row">
+              <input type="checkbox" data-step="L1-3" />
+              <span>Drag the <strong>01 Cool Schools</strong> layer above the <strong>02 Census BGs</strong> layer in the left Layers list, then click <span class="ag-kbd">Save and open</span> &rarr; <span class="ag-kbd">Save as</span> to save your first web map.</span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==============================================================
+           LESSON 2: CHOROPLETH SYMBOLOGY & ARCADE LABELS (20 MINS)
+           ============================================================== -->
+      <article class="ag-card">
+        <span class="ag-eyebrow">⏱️ LESSON 2 (20 MINS) • VISUALIZE HEAT, CENSUS &amp; CANOPY</span>
+        <h2>Color Block Groups by Summer Heat (`&deg;F`), Children (`0–14`) &amp; Canopy</h2>
+
+        <div class="ag-step-list">
+          <label class="ag-step-row">
+            <input type="checkbox" data-step="L2-1" />
+            <span>Right-click the <strong>64 Census Block Groups</strong> layer in <em>Contents</em> &rarr; click <span class="ag-kbd">Symbology</span> (or click <span class="ag-kbd">Styles</span> on the right bar in ArcGIS Online).</span>
+          </label>
+          <label class="ag-step-row">
+            <input type="checkbox" data-step="L2-2" />
+            <span>Change <em>Primary Symbology</em> from <em>Single Symbol</em> to <strong>Graduated Colors</strong> &rarr; Set <strong>Field</strong> to <code>summerLandSurfaceTempF</code> (or <code>SUM_LST_F</code> in Shapefile) &rarr; Pick the <strong>Yellow-Orange-Red</strong> color scheme. Instantly see which Donna &amp; Mercedes neighborhoods bake hottest in July/August!</span>
+          </label>
+          <label class="ag-step-row">
+            <input type="checkbox" data-step="L2-3" />
+            <span>Set Layer Transparency to <strong>35%</strong> (top ribbon <span class="ag-kbd">Feature Layer</span> &rarr; <em>Transparency</em> slider) so you can see streets and roofs underneath the heat colors.</span>
+          </label>
+          <label class="ag-step-row">
+            <input type="checkbox" data-step="L2-4" />
+            <span>Now switch the <strong>Field</strong> dropdown to <code>children0to14Pct</code> (<code>KIDS_PCT</code>), then <code>asthmaPrevalencePct</code> (<code>ASTHMA_PCT</code>), then <code>estElectricityBurdenPct</code> (<code>ELEC_BURD</code>) to compare demographic &amp; health layers!</span>
+          </label>
+          <label class="ag-step-row">
+            <input type="checkbox" data-step="L2-5" />
+            <span><strong>Copy-Paste Custom Arcade Label Formula (No AI Needed!):</strong> Right-click the 14 Cool Schools layer &rarr; <span class="ag-kbd">Label</span> (turn labels ON), then right-click &rarr; <span class="ag-kbd">Labeling Properties</span> &rarr; paste this Arcade expression to show School Name + Baseline Canopy %:</span>
+          </label>
+        </div>
+
+        <div class="ag-code-box">
+          <code id="codeArcadeLabel">$feature.campus + " (" + Round($feature.baselineCanopyPct, 1) + "% Canopy)"</code>
+          <button type="button" class="ag-copy-btn" data-copy="codeArcadeLabel">Copy Arcade</button>
+        </div>
+      </article>
+
+      <!-- ==============================================================
+           LESSON 3: ATTRIBUTE QUERIES — FINDING "TRIPLE-WIN" EQUITY BLOCKS
+           ============================================================== -->
+      <article class="ag-card">
+        <span class="ag-eyebrow">⏱️ LESSON 3 (20 MINS) • ANALYZE WITH ATTRIBUTE QUERIES</span>
+        <h2>Isolate High-Heat, High-Child, Low-Canopy Neighborhoods with SQL</h2>
+        <p>This is the exact workflow urban forestry grant writers use to prove need for EPA, USFS, and TxDOT Safe-Routes grants:</p>
+
+        <div class="ag-step-list">
+          <label class="ag-step-row">
+            <input type="checkbox" data-step="L3-1" />
+            <span>Right-click <code>L03_Census_Health_Heat_64BGs</code> &rarr; <span class="ag-kbd">Attribute Table</span>. Click any column header (like <code>heatEquityPriorityScore</code> or <code>EQUITY_SCR</code>) &rarr; <em>Sort Descending</em> to rank all 64 Donna &amp; Mercedes neighborhoods!</span>
+          </label>
+          <label class="ag-step-row">
+            <input type="checkbox" data-step="L3-2" />
+            <span>Click top ribbon <span class="ag-kbd">Map</span> &rarr; <span class="ag-kbd">Select By Attributes</span> &rarr; Input Rows: <code>L03_Census_Health_Heat_64BGs</code> &rarr; toggle the little <strong>SQL</strong> switch (or build clauses) and paste this exact query:</span>
+          </label>
+        </div>
+
+        <div class="ag-code-box">
+          <code id="codeSqlTripleWin">canopyPct &lt; 10 AND povertyBelow100FplPct &gt;= 28 AND children0to14Pct &gt;= 22</code>
+          <button type="button" class="ag-copy-btn" data-copy="codeSqlTripleWin">Copy SQL (.GPKG)</button>
+        </div>
+        <div class="ag-code-box">
+          <code id="codeSqlShp">CANOPY_PCT &lt; 10 AND POV_PCT &gt;= 28 AND KIDS_PCT &gt;= 22</code>
+          <button type="button" class="ag-copy-btn" data-copy="codeSqlShp">Copy SQL (Shapefile)</button>
+        </div>
+
+        <div class="ag-step-list">
+          <label class="ag-step-row">
+            <input type="checkbox" data-step="L3-3" />
+            <span>Click <strong>Apply</strong>! Cyan highlights appear on the exact Donna &amp; Mercedes neighborhoods with low shade, high poverty, and high child populations. Right-click the layer &rarr; <span class="ag-kbd">Selection</span> &rarr; <span class="ag-kbd">Make Layer From Selected Features</span> to save them as your grant priority target layer!</span>
+          </label>
+        </div>
+      </article>
+
+      <!-- ==============================================================
+           LESSON 4: GEOPROCESSING — BUFFER & SPATIAL JOIN (25 MINS)
+           ============================================================== -->
+      <article class="ag-card">
+        <span class="ag-eyebrow">⏱️ LESSON 4 (25 MINS) • GEOPROCESSING SUPERPOWERS</span>
+        <h2>Run `Buffer` (`500m`) &amp; `Spatial Join` Around the 14 Cool Schools</h2>
+
+        <div class="ag-step-list">
+          <label class="ag-step-row">
+            <input type="checkbox" data-step="L4-1" />
+            <span>Click top ribbon <span class="ag-kbd">Analysis</span> &rarr; <span class="ag-kbd">Tools</span> (opens the <em>Geoprocessing</em> search box on the right—this single search bar holds 1,000+ GIS tools!).</span>
+          </label>
+          <label class="ag-step-row">
+            <input type="checkbox" data-step="L4-2" />
+            <span>Type <code>Buffer</code> &rarr; open <strong>Buffer (Analysis Tools)</strong> &rarr; Input Features: <code>L01_CoolSchools_14_Campuses</code>, Distance: <code>500</code> <strong>Meters</strong>, Method: <code>Geodesic</code> &rarr; click <strong>Run</strong>. You just generated 6-minute pediatric walk rings from scratch!</span>
+          </label>
+          <label class="ag-step-row">
+            <input type="checkbox" data-step="L4-3" />
+            <span>Now type <code>Spatial Join</code> in Geoprocessing &rarr; Target Features: <code>L07_TwinCorridor_298_Lots</code>, Join Features: <code>L08_TwinCorridor_557_TreeCrowns</code>, Match Option: <code>Intersects</code> &rarr; click <strong>Run</strong>. Look at the output Attribute Table: `Join_Count` automatically counted how many `0.60m` tree crowns sit inside every property line!</span>
+          </label>
+        </div>
+      </article>
+
+      <!-- ==============================================================
+           LESSON 5: 8.5x11 PRINT LAYOUT, STORYMAPS & ARCPY AUTOMATION
+           ============================================================== -->
+      <article class="ag-card">
+        <span class="ag-eyebrow">⏱️ LESSON 5 (25 MINS) • DESIGN, PUBLISH &amp; AUTOMATE</span>
+        <h2>Export a 300-DPI Grant Map &amp; Run Your First Python `arcpy` Snippet</h2>
+
+        <div class="ag-step-list">
+          <label class="ag-step-row">
+            <input type="checkbox" data-step="L5-1" />
+            <span><strong>Create a Publication Map Sheet:</strong> Click top ribbon <span class="ag-kbd">Insert</span> &rarr; <span class="ag-kbd">New Layout</span> &rarr; choose <strong>ANSI Letter (8.5&Prime; &times; 11&Prime; Landscape)</strong>.</span>
+          </label>
+          <label class="ag-step-row">
+            <input type="checkbox" data-step="L5-2" />
+            <span>Click <span class="ag-kbd">Map Frame</span> &rarr; choose your Map and draw a rectangle across the page. Then add <span class="ag-kbd">North Arrow</span>, <span class="ag-kbd">Scale Bar</span>, and <span class="ag-kbd">Legend</span> from the Insert ribbon!</span>
+          </label>
+          <label class="ag-step-row">
+            <input type="checkbox" data-step="L5-3" />
+            <span>Click <span class="ag-kbd">Share</span> &rarr; <span class="ag-kbd">Export Layout</span> &rarr; Format: <strong>PDF</strong>, Resolution: <code>300 DPI</code> &rarr; <strong>Export</strong>!</span>
+          </label>
+          <label class="ag-step-row">
+            <input type="checkbox" data-step="L5-4" />
+            <span><strong>Secret Weapon (Using Antigravity as Your External ArcGIS AI):</strong> Even though your work ArcGIS has no AI button, ArcGIS Pro has a built-in <strong>Python Window</strong> (<span class="ag-kbd">Analysis</span> &rarr; <span class="ag-kbd">Python</span> &rarr; <span class="ag-kbd">Python Window</span>). Anytime you tell me what map task you want automated, I will hand you a 5-line `arcpy` snippet you can paste straight in—like this summary counter:</span>
+          </label>
+        </div>
+
+        <div class="ag-code-box">
+          <code id="codeArcpyDemo">import arcpy; print("Turnkey Bare Lawns:", len([r for r in arcpy.da.SearchCursor("L07_TwinCorridor_298_Lots", ["plantingCode"]) if r[0]=="PLANTABLE_READY"]))</code>
+          <button type="button" class="ag-copy-btn" data-copy="codeArcpyDemo">Copy Python</button>
+        </div>
+      </article>
+
+    </div>
+
+  </main>
+
+  <script src="config.js"></script>
+  <script src="arcgis_bootcamp_donna_mercedes.js"></script>
+  <script src="site_feedback.js"></script>
+  <script src="sw-register.js"></script>
+</body>
+
+</html>

@@ -209,6 +209,7 @@
 
     // Layer Groups (ordered bottom to top)
     var soilsGroup = L.layerGroup();
+    var rasterLstGroup = L.layerGroup();
     var rasterCanopyGroup = L.layerGroup();
     var rasterFreezeGroup = L.layerGroup();
     var thematicLayerGroup = L.layerGroup().addTo(map);
@@ -251,6 +252,13 @@
     function initImageOverlays() {
       var donnaBounds = [[26.135, -98.095], [26.228, -98.018]];
       var mercedesBounds = [[26.122, -97.948], [26.190, -97.876]];
+      var regionalBounds = [[26.075, -98.125], [26.265, -97.855]];
+
+      L.imageOverlay(
+        'subprojects/donna_mercedes_canopy_age_gis/data/overlays/donna_mercedes_landsat_summer_lst.png',
+        regionalBounds,
+        { opacity: 0.72, interactive: false }
+      ).addTo(rasterLstGroup);
 
       L.imageOverlay(
         'subprojects/donna_mercedes_canopy_age_gis/data/overlays/donna_1m_canopy_height.png',
@@ -602,6 +610,22 @@
           '<div class="dm-legend-item"><span class="dm-swatch" style="background:#22C55E;"></span>+3 to +8 pp Crown Growth</div>',
           '<div class="dm-legend-item"><span class="dm-swatch" style="background:#15803D;"></span>+8 pp+ Vigorous Native Expansion</div>'
         ].join('');
+      } else if (activeLayerMode === 'lst_f') {
+        html = [
+          '<h4>🌡️ Peak Summer Surface Temp (Landsat 8/9)</h4>',
+          '<div class="dm-legend-item"><span class="dm-swatch" style="background:#991B1B;"></span>118 °F+ Extreme Heat Island</div>',
+          '<div class="dm-legend-item"><span class="dm-swatch" style="background:#EA580C;"></span>115 – 118 °F High Solar Heat</div>',
+          '<div class="dm-legend-item"><span class="dm-swatch" style="background:#F59E0B;"></span>112 – 115 °F Warm Residential</div>',
+          '<div class="dm-legend-item"><span class="dm-swatch" style="background:#38BDF8;"></span>&lt;112 °F Tree/Canal Cooled Zone</div>'
+        ].join('');
+      } else if (activeLayerMode === 'equity') {
+        html = [
+          '<h4>👨‍👩‍👧 Census Heat-Equity Priority (64 BGs)</h4>',
+          '<div class="dm-legend-item"><span class="dm-swatch" style="background:#991B1B;"></span>65+ Tier 1 Priority (High Kids/Pov/Heat)</div>',
+          '<div class="dm-legend-item"><span class="dm-swatch" style="background:#EA580C;"></span>52 – 65 High Priority Block Group</div>',
+          '<div class="dm-legend-item"><span class="dm-swatch" style="background:#F59E0B;"></span>40 – 52 Moderate Need</div>',
+          '<div class="dm-legend-item"><span class="dm-swatch" style="background:#15803D;"></span>&lt;40 Lower Vulnerability / Shaded</div>'
+        ].join('');
       } else if (isParcel) {
         html = [
           '<h4>🏡 Front-Yard Street-Zone Canopy (%)</h4>',
@@ -666,6 +690,14 @@
       if (activeLayerMode === 'freeze') {
         var estD = props.cityStudyArea === 'Mercedes' ? -2.9 : 0.7;
         return getFreezeColor(estD);
+      }
+      if (activeLayerMode === 'lst_f') {
+        var tf = Number(props.summerLandSurfaceTempF) || 114;
+        return tf >= 118 ? '#991B1B' : (tf >= 115 ? '#EA580C' : (tf >= 112 ? '#F59E0B' : '#38BDF8'));
+      }
+      if (activeLayerMode === 'equity') {
+        var eq = Number(props.heatEquityPriorityScore) || 48;
+        return eq >= 65 ? '#991B1B' : (eq >= 52 ? '#EA580C' : (eq >= 40 ? '#F59E0B' : '#15803D'));
       }
       return getImpGrowthColor(props);
     }
@@ -787,17 +819,29 @@
 
             var idStr = isBg ? ('Block Group ' + p.GEOID) : ('300m Grid ' + p.cellId);
             var ordStr = describeOrdinanceRegime(p, false);
+            var censusExtra = '';
+            if (isBg && p.totalPop !== undefined) {
+              censusExtra = [
+                '  <hr style="margin:5px 0; border:none; border-top:1px dashed #CBD5E1;"/>',
+                '  <strong>Census Pop &amp; Kids (0–14):</strong> ' + Number(p.totalPop).toLocaleString() + ' pop • <strong>' + Number(p.children0to14).toLocaleString() + ' kids (' + p.children0to14Pct + '%)</strong><br/>',
+                '  <strong>Seniors 65+ / Spanish HH:</strong> ' + p.seniors65PlusPct + '% / ' + p.spanishSpeakingHhPct + '%<br/>',
+                '  <strong>Income / Poverty (&lt;100% FPL):</strong> $' + Number(p.medianHouseholdIncome || 0).toLocaleString() + ' • <strong>' + p.povertyBelow100FplPct + '% pov</strong><br/>',
+                '  <strong>Renters / Zero-Car HH:</strong> ' + p.renterOccupiedPct + '% / ' + p.zeroVehicleHhPct + '%<br/>',
+                '  <strong>CDC Asthma / Diabetes:</strong> ' + p.asthmaPrevalencePct + '% / ' + p.diabetesPrevalencePct + '%<br/>',
+                '  <strong>Electricity Burden / Equity Score:</strong> <strong>' + p.estElectricityBurdenPct + '% income</strong> • Score <strong>' + p.heatEquityPriorityScore + '</strong><br/>'
+              ].join('');
+            }
+            var lstLine = p.summerLandSurfaceTempF ? ('  <strong>Landsat Peak Summer Surface Temp:</strong> <strong style="color:#B91C1C;">' + p.summerLandSurfaceTempF + ' °F</strong><br/>') : '';
             var pop = [
-              '<div style="font-size:12.5px; line-height:1.45; min-width:235px;">',
+              '<div style="font-size:12px; line-height:1.45; min-width:255px;">',
               '  <strong style="color:#0C2340; font-size:13.5px;">' + idStr + '</strong><br/>',
               '  <span style="font-weight:700; color:#1B4D3E;">' + (p.neighborhoodLabel || p.cityStudyArea) + '</span>',
               '  <hr style="margin:6px 0; border:none; border-top:1px solid #CBD5E1;"/>',
               '  <strong>Estimated Built Year:</strong> ~' + Math.round(p.effectiveYearBuilt) + ' (' + Number(p.buildingAgeYears).toFixed(1) + ' yrs old)<br/>',
-              '  <strong>Age Cohort:</strong> ' + p.ageCohort + '<br/>',
               '  <strong>Woody Tree Canopy (NAIP NIR):</strong> <strong>' + Number(p.canopyPct).toFixed(2) + '%</strong><br/>',
-              '  <strong>30m Federal NLCD TCC:</strong> ' + Number(p.nlcdTcc2021Pct || 0).toFixed(1) + '%<br/>',
+              lstLine,
               '  <strong>Impervious Surface (2021):</strong> ' + Number(p.imperviousPct).toFixed(1) + '%<br/>',
-              '  <strong>Typology:</strong> ' + p.bivariateTypology + '<br/>',
+              censusExtra,
               '  <strong>Ordinance Regime:</strong> <span style="color:#9A3412;">' + ordStr + '</span>',
               '</div>'
             ].join('');
@@ -1122,6 +1166,15 @@
           layerBtns[j].classList.remove('active');
         }
         this.classList.add('active');
+        if (activeLayerMode === 'equity' && activeScale !== 'bg') {
+          activeScale = 'bg';
+          var sb = document.querySelectorAll('.dm-city-btn[data-scale]');
+          for (var x = 0; x < sb.length; x++) sb[x].classList.toggle('active', sb[x].getAttribute('data-scale') === 'bg');
+        } else if (activeLayerMode === 'lst_f' && activeScale === 'parcels') {
+          activeScale = 'grid';
+          var sb2 = document.querySelectorAll('.dm-city-btn[data-scale]');
+          for (var y = 0; y < sb2.length; y++) sb2[y].classList.toggle('active', sb2[y].getAttribute('data-scale') === 'grid');
+        }
         renderThematicLayer();
       });
     }
@@ -1191,6 +1244,49 @@
       });
     }
 
+    function populateCensusTable() {
+      var tbody = document.getElementById('dmCensusTbody');
+      if (!tbody || !DATA.blockGroups || !DATA.blockGroups.features) return;
+      tbody.innerHTML = '';
+
+      var sortedBgs = DATA.blockGroups.features.slice().sort(function (a, b) {
+        return (Number(b.properties.heatEquityPriorityScore) || 0) - (Number(a.properties.heatEquityPriorityScore) || 0);
+      });
+
+      sortedBgs.slice(0, 32).forEach(function (f) {
+        var p = f.properties || {};
+        var tr = document.createElement('tr');
+        tr.style.cursor = 'pointer';
+        tr.title = 'Click to switch to Block Groups (64) & fly to ' + p.GEOID;
+        var eq = Number(p.heatEquityPriorityScore) || 0;
+        var eqCls = eq >= 62 ? 'dm-badge gap' : (eq >= 48 ? 'dm-badge lag' : 'dm-badge haven');
+
+        tr.innerHTML = [
+          '<td><strong>BG ' + p.GEOID.slice(-5) + '</strong><br/><span style="font-size:11px; color:#64748B;">' + p.cityStudyArea + ' • ' + (p.neighborhoodLabel || '') + '</span></td>',
+          '<td><strong>' + Number(p.children0to14 || 0).toLocaleString() + ' kids</strong> (' + (p.children0to14Pct || 0) + '%)<br/><span style="font-size:11px; color:#64748B;">Pov: ' + (p.povertyBelow100FplPct || 0) + '%</span></td>',
+          '<td><strong style="color:#B91C1C;">' + (p.summerLandSurfaceTempF || '--') + ' °F</strong><br/><span style="font-size:11px; color:#14532D;">Canopy: ' + Number(p.canopyPct || 0).toFixed(1) + '%</span></td>',
+          '<td>Asthma ' + (p.asthmaPrevalencePct || '--') + '%<br/><span style="font-size:11px; color:#64748B;">Elec: ' + (p.estElectricityBurdenPct || '--') + '% inc</span></td>',
+          '<td><span class="' + eqCls + '">' + eq.toFixed(1) + '</span></td>'
+        ].join('');
+
+        tr.addEventListener('click', function () {
+          activeScale = 'bg';
+          activeLayerMode = 'equity';
+          var sb = document.querySelectorAll('.dm-city-btn[data-scale]');
+          for (var x = 0; x < sb.length; x++) sb[x].classList.toggle('active', sb[x].getAttribute('data-scale') === 'bg');
+          var lb = document.querySelectorAll('.dm-layer-btn[data-layer]');
+          for (var y = 0; y < lb.length; y++) lb[y].classList.toggle('active', lb[y].getAttribute('data-layer') === 'equity');
+          renderThematicLayer();
+          if (p.centroidLat && p.centroidLon) {
+            map.setView([Number(p.centroidLat), Number(p.centroidLon)], 14);
+          }
+          updateInspectorGrid(p, true);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    bindLayerCheckbox('dmChkLstRaster', rasterLstGroup);
     bindLayerCheckbox('dmChkCanopyRaster', rasterCanopyGroup);
     bindLayerCheckbox('dmChkFreezeRaster', rasterFreezeGroup);
     bindLayerCheckbox('dmChkWalksheds', walkshedsGroup);
@@ -1301,6 +1397,7 @@
     renderThematicLayer();
     populateSubdivisionsTable();
     populateHotspotsTable();
+    populateCensusTable();
     renderTrajectoryChart();
     updateGeodesignSimulator();
 

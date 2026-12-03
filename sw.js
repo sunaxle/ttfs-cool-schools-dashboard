@@ -8,7 +8,7 @@
 
 'use strict';
 
-const CACHE_VERSION = 'ttfs-cool-schools-v3.5.0-20261201';
+const CACHE_VERSION = 'ttfs-cool-schools-v3.6.0-20261203';
 const RUNTIME_CACHE = `ttfs-runtime-${CACHE_VERSION}`;
 
 const PRECACHED_ASSETS = [
@@ -35,6 +35,9 @@ const PRECACHED_ASSETS = [
   'lunar_heights_arborist_pilot.html',
   'lunar_heights_arborist_pilot.css',
   'lunar_heights_arborist_pilot.js',
+  'arcgis_bootcamp_donna_mercedes.html',
+  'arcgis_bootcamp_donna_mercedes.css',
+  'arcgis_bootcamp_donna_mercedes.js',
   'subprojects/lunar_heights_visual_arborist/data/lunar_heights_arborist_data.js',
   'subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_canopy_age_data.js',
   'subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_context_layers.js',

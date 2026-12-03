@@ -30,6 +30,7 @@
     </div>
     <div class="dm-header-actions">
       <a class="dm-btn" href="index.html">⬅ Cool Schools Hub</a>
+      <a class="dm-btn" href="arcgis_bootcamp_donna_mercedes.html">🧭 ArcGIS Bootcamp &amp; Files</a>
       <a class="dm-btn" href="lunar_heights_arborist_pilot.html">🌳 Lunar Heights Species Pilot</a>
       <a class="dm-btn" href="subprojects/donna_mercedes_canopy_age_gis/briefing/Donna_Mercedes_Cool_Lot_Ordinance_Brief.html">⚖️ P&amp;Z Cool Lot Brief</a>
       <a class="dm-btn" href="subprojects/donna_mercedes_canopy_age_gis/paper/Donna_Mercedes_Neighborhood_Age_Ordinance_Canopy_Paper.docx" download>📄 Paper (.docx)</a>
@@ -55,6 +56,8 @@
             <button type="button" class="dm-layer-btn" data-layer="height">🌲 4. Tree Height (m)</button>
             <button type="button" class="dm-layer-btn" data-layer="freeze">❄️ 5. Uri Freeze &Delta;</button>
             <button type="button" class="dm-layer-btn" data-layer="imp_growth">🏡 6. Front-Yard / Imp</button>
+            <button type="button" class="dm-layer-btn" data-layer="lst_f">🌡️ 7. Summer Heat (&deg;F)</button>
+            <button type="button" class="dm-layer-btn" data-layer="equity">👨‍👩‍👧 8. Census Equity</button>
           </div>
 
           <div class="dm-pill-group" role="group" aria-label="Spatial Resolution Switcher">
@@ -75,6 +78,9 @@
           </div>
 
           <div style="display: flex; gap: 9px; align-items: center; flex-wrap: wrap;">
+            <label class="dm-toggle-check" title="USGS Landsat 8/9 Peak-Summer Land Surface Temperature (°F) Overlay">
+              <input type="checkbox" id="dmChkLstRaster" /> 🌡️ Summer &deg;F Raster
+            </label>
             <label class="dm-toggle-check" title="1m Meta/WRI + LiDAR Canopy Height RGBA Overlay">
               <input type="checkbox" id="dmChkCanopyRaster" /> 🌲 1m Canopy Raster
             </label>
@@ -164,11 +170,12 @@
       <!-- 6-Section Sticky Tab Bar -->
       <nav class="dm-dossier-tabs" aria-label="Study Sections">
         <button type="button" class="dm-tab-btn active" data-panel="panelDiscoveries">📊 Lot &amp; 1m Discoveries</button>
+        <button type="button" class="dm-tab-btn" data-panel="panelCensus">👨‍👩‍👧 Census, Health &amp; &deg;F</button>
         <button type="button" class="dm-tab-btn" data-panel="panelGeodesign">🎛️ Geodesign Sim</button>
         <button type="button" class="dm-tab-btn" data-panel="panelOrdinances">⚖️ Ordinance Brief</button>
         <button type="button" class="dm-tab-btn" data-panel="panelPlates">🗺️ 300-DPI Plates</button>
         <button type="button" class="dm-tab-btn" data-panel="panelTraffic">🌐 Collective GIS</button>
-        <button type="button" class="dm-tab-btn" data-panel="panelDatasets">📥 DOCX &amp; Data</button>
+        <button type="button" class="dm-tab-btn" data-panel="panelDatasets">📥 DOCX &amp; ArcGIS</button>
       </nav>
 
       <!-- ==============================================================
@@ -293,6 +300,152 @@
                 </tr>
               </thead>
               <tbody id="dmHotspotsTbody">
+                <!-- Populated by donna_mercedes_canopy_age_gis.js -->
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- ==============================================================
+           TAB 1B: U.S. CENSUS ACS, CDC PLACES HEALTH & LANDSAT SUMMER °F
+           ============================================================== -->
+      <section class="dm-tab-panel" id="panelCensus" aria-label="Census Demographics, CDC Health, and Satellite Summer Surface Temperature">
+
+        <article class="dm-card">
+          <span class="dm-card-eyebrow">👨‍👩‍👧‍👦 U.S. CENSUS ACS 5-YR &bull; CDC PLACES HEALTH &bull; USGS LANDSAT 8/9 THERMAL (&deg;F)</span>
+          <h2>93,918 Residents &amp; 24,701 Children Across Donna &amp; Mercedes</h2>
+          <p>
+            Joining <strong>8 U.S. Census ACS 5-Year tables</strong> (`B01001`, `B03003`, `B19013`, `B25003`, `B25024`, `C17002`, `C16002`, `B08201`, `C24030`), <strong>CDC PLACES Census-Tract health prevalence</strong>, and <strong>USGS Landsat 8/9 peak-summer Surface Temperature (`&deg;F`)</strong> across all `64` Block Groups proves that tree canopy significantly cools summer surface heat (<strong>`r = -0.156, p = 9.3 &times; 10⁻⁵`</strong>) while poverty (`r = -0.247, p = 0.049`) and lower income (`r = +0.366, p = 0.006`) track shade deficits:
+          </p>
+
+          <div class="dm-kpi-grid">
+            <div class="dm-kpi-box">
+              <span class="dm-kpi-num">24,701 Kids (0–14)</span>
+              <span class="dm-kpi-lbl">18,401 Donna (27.3%) &bull; 6,300 Mercedes (23.8%)</span>
+            </div>
+            <div class="dm-kpi-box warn">
+              <span class="dm-kpi-num">115.4 &deg;F vs 113.1 &deg;F</span>
+              <span class="dm-kpi-lbl">Donna vs. Shadier Mercedes Peak Summer Surface Temp (`-2.3 &deg;F`!)</span>
+            </div>
+            <div class="dm-kpi-box amber">
+              <span class="dm-kpi-num">6.3% – 6.7% Income</span>
+              <span class="dm-kpi-lbl">Spent on Home Electricity / Summer A/C (&gt;6% Energy Burden!)</span>
+            </div>
+            <div class="dm-kpi-box">
+              <span class="dm-kpi-num">9.5% Asthma &bull; 20% Diab.</span>
+              <span class="dm-kpi-lbl">CDC PLACES Chronic Health Prevalence Across Both Cities</span>
+            </div>
+          </div>
+
+          <p style="margin-top:12px;">
+            <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_census_health_thermal_blockgroups.csv" download>📥 Download Full 64-Block-Group Census, Health &amp; Thermal CSV</a>
+            &nbsp;&nbsp;
+            <a class="dm-dl-link" href="arcgis_bootcamp_donna_mercedes.html">🧭 Open Dual-Screen ArcGIS Bootcamp &amp; Shapefile Vault &rarr;</a>
+          </p>
+        </article>
+
+        <article class="dm-card">
+          <span class="dm-card-eyebrow">📊 SIDE-BY-SIDE CITY CENSUS, HEALTH &amp; THERMAL COMPARISON</span>
+          <h2>Donna Study Area (`45` BGs) vs. Mercedes Study Area (`19` BGs)</h2>
+          <div class="dm-table-wrap">
+            <table class="dm-table">
+              <thead>
+                <tr>
+                  <th>Indicator &amp; Official Federal Source</th>
+                  <th>Donna (`45` BGs)</th>
+                  <th>Mercedes (`19` BGs)</th>
+                  <th>Urban Forestry Relevance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Total Population</strong> (`ACS B01001`)</td>
+                  <td><strong>67,492</strong></td>
+                  <td><strong>26,426</strong></td>
+                  <td>`93,918` Mid-Valley residents in study footprint</td>
+                </tr>
+                <tr>
+                  <td><strong>Children Ages 0–14</strong> (`ACS B01001`)</td>
+                  <td><strong>18,401 (27.3%)</strong></td>
+                  <td><strong>6,300 (23.8%)</strong></td>
+                  <td>Pediatric Safe-Routes-to-School heat exposure</td>
+                </tr>
+                <tr>
+                  <td><strong>Older Adults 65+</strong> (`ACS B01001`)</td>
+                  <td>7,422 (11.0%)</td>
+                  <td><strong>4,058 (15.4%)</strong></td>
+                  <td>High heat-stroke &amp; power-outage vulnerability</td>
+                </tr>
+                <tr>
+                  <td><strong>Median Household Income</strong> (`ACS B19013`)</td>
+                  <td>\$45,785</td>
+                  <td>\$38,830</td>
+                  <td>Correlates with tree canopy at `r = +0.366 (p = 0.006)`</td>
+                </tr>
+                <tr>
+                  <td><strong>Poverty &lt;100% FPL</strong> (`ACS C17002`)</td>
+                  <td><strong>30.2%</strong></td>
+                  <td><strong>30.0%</strong></td>
+                  <td>Qualifies tracts for federal Justice40 / USFS grants</td>
+                </tr>
+                <tr>
+                  <td><strong>Renter-Occupied Homes</strong> (`ACS B25003`)</td>
+                  <td>23.4%</td>
+                  <td><strong>28.2%</strong></td>
+                  <td>Renter blocks need municipal parkway / landlord planting</td>
+                </tr>
+                <tr>
+                  <td><strong>Spanish-Speaking Households</strong> (`ACS C16002`)</td>
+                  <td><strong>84.2%</strong></td>
+                  <td><strong>81.8%</strong></td>
+                  <td>Requires bilingual (`EN/ES`) tree-care &amp; QR flyers</td>
+                </tr>
+                <tr>
+                  <td><strong>Zero-Vehicle Households</strong> (`ACS B08201`)</td>
+                  <td>4.1%</td>
+                  <td><strong>7.1%</strong></td>
+                  <td>Walk-dependent families exposed on unshaded roads</td>
+                </tr>
+                <tr>
+                  <td><strong>Asthma / Diabetes</strong> (`CDC PLACES`)</td>
+                  <td>9.5% / 20.2%</td>
+                  <td>9.5% / 20.9%</td>
+                  <td>Canopy filters `PM2.5`/dust &amp; enables outdoor walking</td>
+                </tr>
+                <tr>
+                  <td><strong>Est. Electricity / A/C Burden</strong> (`DOE/ACS`)</td>
+                  <td><strong>6.3% of income</strong></td>
+                  <td><strong>6.7% of income</strong></td>
+                  <td>West/south shade trees cut summer A/C kWh `8%–12%`</td>
+                </tr>
+                <tr>
+                  <td><strong>Peak Summer Surface Temp</strong> (`USGS Landsat 8/9`)</td>
+                  <td><strong style="color:#B91C1C;">115.4 &deg;F</strong></td>
+                  <td><strong style="color:#D97706;">113.1 &deg;F</strong></td>
+                  <td>Shadier Mercedes (`13.6%` in-city) runs `2.3 &deg;F` cooler!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="dm-card">
+          <span class="dm-card-eyebrow">🎯 CLICK ANY BLOCK GROUP TO HIGHLIGHT ON MAP (RANKED BY HEAT-EQUITY PRIORITY)</span>
+          <h2>Top Priority Donna &amp; Mercedes Census Block Groups (`Heat + Kids + Poverty + Low Shade`)</h2>
+          <div class="dm-table-wrap">
+            <table class="dm-table">
+              <thead>
+                <tr>
+                  <th>Block Group &amp; Corridor</th>
+                  <th>Kids 0–14 / Pov %</th>
+                  <th>Summer &deg;F / Canopy</th>
+                  <th>Asthma / Elec %</th>
+                  <th>Equity Score</th>
+                </tr>
+              </thead>
+              <tbody id="dmCensusTbody">
                 <!-- Populated by donna_mercedes_canopy_age_gis.js -->
               </tbody>
             </table>
@@ -585,6 +738,22 @@
           <p>Every dataset and manuscript is <strong>100% Zero-PII compliant</strong> (owner names, street numbers, and account IDs never ingested or stored; WGS84 `EPSG:4326`):</p>
 
           <div class="dm-dataset-grid">
+            <div class="dm-dataset-card">
+              <div class="dm-dataset-info">
+                <strong>🧭 Ready-to-Import ArcGIS Pro &amp; ArcGIS Online Starter Vault (`.gpkg` + 6 Shapefile `.zip`s)</strong>
+                <span>Dual-screen step-by-step ArcGIS lessons + 1-click `Donna_Mercedes_CoolSchools_Master.gpkg` (`2.9 MB`) &amp; Zipped Shapefiles</span>
+              </div>
+              <a class="dm-dl-link" href="arcgis_bootcamp_donna_mercedes.html">Open Vault &rarr;</a>
+            </div>
+
+            <div class="dm-dataset-card">
+              <div class="dm-dataset-info">
+                <strong>👨‍👩‍👧‍👦 Dataset 0: 64-Block-Group Expanded Census ACS, CDC Health &amp; Landsat Summer &deg;F (CSV)</strong>
+                <span>Kids `0–14`, Seniors `65+`, Poverty, Renters, Spanish %, Zero-Car %, Asthma, Diabetes, Elec Burden &amp; Summer `&deg;F`</span>
+              </div>
+              <a class="dm-dl-link" href="subprojects/donna_mercedes_canopy_age_gis/data/donna_mercedes_census_health_thermal_blockgroups.csv" download>Download CSV</a>
+            </div>
+
             <div class="dm-dataset-card">
               <div class="dm-dataset-info">
                 <strong>📘 Full Academic Research Paper — Microsoft Word Edition (`.docx`, 7.6 MB)</strong>

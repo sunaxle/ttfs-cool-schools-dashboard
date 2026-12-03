@@ -1,0 +1,55 @@
+{
+  "studyBoundsSwNe": [
+    [
+      26.075,
+      -98.125
+    ],
+    [
+      26.265,
+      -97.855
+    ]
+  ],
+  "landsatOverlay": "subprojects/donna_mercedes_canopy_age_gis/data/overlays/donna_mercedes_landsat_summer_lst.png",
+  "correlations": {
+    "gridCanopyVsSummerLstF_PearsonR": -0.1562,
+    "gridCanopyVsSummerLstF_PValue": 9.280990970977077e-05,
+    "bgPovertyVsCanopy_PearsonR": -0.2472,
+    "bgPovertyVsCanopy_PValue": 0.048958521932579255,
+    "bgRenterVsCanopy_PearsonR": -0.0969,
+    "bgRenterVsCanopy_PValue": 0.4460602555404908
+  },
+  "cityDemographics": {
+    "Donna": {
+      "blockGroups": 45,
+      "totalPopulation": 67492,
+      "children0to14": 18401,
+      "children0to14Pct": 27.3,
+      "seniors65Plus": 7422,
+      "seniors65PlusPct": 11.0,
+      "meanPovertyPct": 30.2,
+      "meanRenterPct": 23.4,
+      "meanSpanishHhPct": 84.2,
+      "meanZeroVehicleHhPct": 4.1,
+      "meanAsthmaPct": 9.5,
+      "meanDiabetesPct": 20.2,
+      "meanElectricityBurdenPct": 6.3,
+      "meanSummerLstF": 115.4
+    },
+    "Mercedes": {
+      "blockGroups": 19,
+      "totalPopulation": 26426,
+      "children0to14": 6300,
+      "children0to14Pct": 23.8,
+      "seniors65Plus": 4058,
+      "seniors65PlusPct": 15.4,
+      "meanPovertyPct": 30.0,
+      "meanRenterPct": 28.2,
+      "meanSpanishHhPct": 81.8,
+      "meanZeroVehicleHhPct": 7.1,
+      "meanAsthmaPct": 9.5,
+      "meanDiabetesPct": 20.9,
+      "meanElectricityBurdenPct": 6.7,
+      "meanSummerLstF": 113.1
+    }
+  }
+}
