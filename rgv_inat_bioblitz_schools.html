@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="assets/utrgv-agroecology.png" />
+  <title>RGV BioBlitz, Nature Centers &amp; 610-School K–12 iNaturalist Leaderboard | Project Cool Schools</title>
+  <meta name="description" content="4-County Rio Grande Valley (Hidalgo, Cameron, Starr, Willacy) iNaturalist & BioBlitz Explorer ranking all 610 Elementary, Middle, and High School campuses alongside 31 RGV Nature Centers and 40 BioBlitz projects." />
+  <meta name="author" content="UTRGV Agroecology &amp; Texas Trees Foundation" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="rgv_inat_bioblitz_schools.css" />
+  <link rel="stylesheet" href="site_feedback.css" />
+</head>
+
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="inat-header">
+    <div class="inat-brand">
+      <img src="assets/texas-trees-foundation.png" alt="Texas Trees Foundation" />
+      <img src="assets/utrgv-agroecology.png" alt="UTRGV Agroecology" />
+      <div>
+        <span class="inat-kicker">4-COUNTY RIO GRANDE VALLEY CITIZEN SCIENCE &amp; SCHOOLYARD CENSUS (ZERO-PII)</span>
+        <h1>RGV Nature Centers, BioBlitzes &amp; K–12 School iNaturalist Leaderboard</h1>
+      </div>
+    </div>
+
+    <div class="inat-header-actions">
+      <a class="hdr-btn" href="index.html">&larr; Hub</a>
+      <a class="hdr-btn" href="biodiversity.html">🦋 Live Campus Feed</a>
+      <a class="hdr-btn" href="rgv_nature_resources.html">🧭 Family Park Guide</a>
+      <a class="hdr-btn" href="campus_photo_kit_sourcing.html">📸 iPad Photo Kit</a>
+      <a class="hdr-btn solid" href="docs/RGV_BioBlitz_and_K12_Schools_iNaturalist_Report.docx" download>📄 Word Report (.docx)</a>
+      <button type="button" class="hdr-btn" id="btnExportSchoolsCsv">📥 610-School CSV</button>
+      <button type="button" class="hdr-btn orange" id="btnPrintLeaderboard">🖨️ Print</button>
+    </div>
+  </header>
+
+  <!-- 6-TILE KPI SUMMARY RIBBON -->
+  <section class="kpi-ribbon" aria-label="RGV iNaturalist Summary Metrics">
+    <div class="kpi-tile">
+      <span>RGV K–12 Schools Audited</span>
+      <strong id="kpiTotalSchools">610</strong>
+      <small id="kpiSchoolsSub">380 Elem • 96 Mid • 102 High • 47 Other</small>
+    </div>
+    <div class="kpi-tile orange">
+      <span>Schools With On-Campus Obs</span>
+      <strong id="kpiActiveSchools">--</strong>
+      <small id="kpiActiveSchoolsPct">Within 220m pinpoint schoolyard</small>
+    </div>
+    <div class="kpi-tile amber">
+      <span>Active Classroom / BioBlitz Hubs</span>
+      <strong id="kpiHubSchools">--</strong>
+      <small id="kpiTotalSchoolObs">25+ obs or single-day class BioBlitz</small>
+    </div>
+    <div class="kpi-tile sky">
+      <span>RGV Parks &amp; Nature Centers</span>
+      <strong id="kpiParksCount">--</strong>
+      <small id="kpiParksObs">World Birding Centers, NWRs &amp; Parks</small>
+    </div>
+    <div class="kpi-tile">
+      <span>RGV BioBlitz &amp; Club Projects</span>
+      <strong id="kpiProjectsCount">--</strong>
+      <small id="kpiProjectsSub">CNC LRGV, HS Clubs &amp; UTRGV</small>
+    </div>
+    <div class="kpi-tile orange">
+      <span>14 Cool Schools Baseline</span>
+      <strong id="kpiCoolSchoolsObs">--</strong>
+      <small>Donna &amp; Mercedes ISD opportunity</small>
+    </div>
+  </section>
+
+  <!-- SPLIT-SCREEN WORKSPACE -->
+  <main class="split-workspace">
+
+    <!-- LEFT STICKY RAIL: 4-COUNTY LEAFLET MAP + SELECTED CAMPUS / PARK DOSSIER -->
+    <aside class="map-dossier-rail" aria-label="Interactive RGV Map and Selected Site Dossier">
+
+      <div class="panel-card">
+        <div class="map-toolbar">
+          <strong>🗺️ 4-County RGV Schoolyards &amp; BioBlitz Hotspots</strong>
+          <div class="layer-toggles">
+            <button type="button" class="layer-chip active" id="btnToggleParks">🌲 Parks &amp; WBCs</button>
+            <button type="button" class="layer-chip active" id="btnToggleActiveSch">🏫 Active Schools</button>
+            <button type="button" class="layer-chip" id="btnToggleZeroSch">⚪ 0-Obs Schools</button>
+            <button type="button" class="layer-chip" id="btnToggleSatellite">🛰️ Aerial</button>
+          </div>
+        </div>
+
+        <div id="rgvInatMap" role="application" aria-label="Interactive map of Rio Grande Valley nature centers and K-12 schools"></div>
+
+        <div class="map-legend">
+          <span><i class="leg-dot" style="background:#047857;"></i>Nature Center / Park</span>
+          <span><i class="leg-dot" style="background:#EA580C;"></i>BioBlitz Hub School (25+)</span>
+          <span><i class="leg-dot" style="background:#16A34A;"></i>Emerging School (5–24)</span>
+          <span><i class="leg-dot" style="background:#0284C7;"></i>Early (1–4)</span>
+          <span><i class="leg-dot" style="background:#FACC15; border:2px solid #B91C1C;"></i>14 Cool Schools</span>
+        </div>
+      </div>
+
+      <!-- SELECTED SCHOOL OR PARK DOSSIER -->
+      <section class="panel-card dossier-box" aria-live="polite" id="selectedDossierCard">
+        <div class="dossier-top">
+          <div>
+            <span class="dossier-badge" id="dosBadge">SELECT ANY SCHOOL OR NATURE CENTER</span>
+            <h2 id="dosTitle">Loading RGV Biodiversity Census...</h2>
+            <p class="dossier-sub" id="dosSubtitle">Click any row in the leaderboard or pin on the map to inspect its pinpoint iNaturalist record.</p>
+          </div>
+        </div>
+
+        <div class="dossier-metrics">
+          <div class="d-stat">
+            <strong id="dosObs">--</strong>
+            <span id="dosObsLbl">Campus Obs</span>
+          </div>
+          <div class="d-stat">
+            <strong id="dosSpecies">--</strong>
+            <span>Species</span>
+          </div>
+          <div class="d-stat">
+            <strong id="dosRgPct">--</strong>
+            <span>Research Grade</span>
+          </div>
+          <div class="d-stat">
+            <strong id="dosExtra">--</strong>
+            <span id="dosExtraLbl">Observers</span>
+          </div>
+        </div>
+
+        <div style="font-size:12px; color:#334155;" id="dosSignalNote"></div>
+        <div class="dossier-species-list" id="dosSpeciesPills"></div>
+
+        <div class="dossier-links" id="dosLinksRow"></div>
+      </section>
+
+    </aside>
+
+    <!-- RIGHT SCROLLABLE WORKBENCH -->
+    <section class="workbench-panel" aria-label="Leaderboards and BioBlitz Explorer">
+
+      <div class="tab-bar" role="tablist" aria-label="RGV Explorer Views">
+        <button type="button" class="wb-tab active" data-tab="schools" role="tab" aria-selected="true">🏆 K–12 School Rankings (610)</button>
+        <button type="button" class="wb-tab" data-tab="parks" role="tab" aria-selected="false">🦜 RGV Parks &amp; WBCs (31)</button>
+        <button type="button" class="wb-tab" data-tab="projects" role="tab" aria-selected="false">⚡ BioBlitz &amp; Club Projects (40)</button>
+        <button type="button" class="wb-tab" data-tab="districts" role="tab" aria-selected="false">🌱 District Rollup &amp; Playbook</button>
+      </div>
+
+      <!-- TAB 1: ALL 625 K-12 SCHOOLS LEADERBOARD -->
+      <div class="tab-pane active" id="pane-schools" role="tabpanel">
+
+        <!-- TOP #1 HIGH, #1 MIDDLE, #1 ELEMENTARY PODIUM -->
+        <div class="podium-grid" id="schoolPodiumGrid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- FILTER CONTROLS -->
+        <div class="filter-bar">
+          <div class="level-pills" role="group" aria-label="Filter by School Grade Level">
+            <button type="button" class="lvl-pill active" data-level="ALL">All Schools</button>
+            <button type="button" class="lvl-pill" data-level="Elementary">Elementary</button>
+            <button type="button" class="lvl-pill" data-level="Middle">Middle / Int.</button>
+            <button type="button" class="lvl-pill" data-level="High">High Schools</button>
+            <button type="button" class="lvl-pill" data-level="COOL">⭐ 14 Cool Schools</button>
+          </div>
+
+          <input type="search" id="schoolSearchInput" placeholder="Search school name, city, or species..." aria-label="Search schools" />
+
+          <select id="countyFilterSelect" aria-label="Filter by County">
+            <option value="ALL">All 4 RGV Counties</option>
+            <option value="Hidalgo">Hidalgo County</option>
+            <option value="Cameron">Cameron County</option>
+            <option value="Starr">Starr County</option>
+            <option value="Willacy">Willacy County</option>
+          </select>
+
+          <select id="districtFilterSelect" aria-label="Filter by School District">
+            <option value="ALL">All School Districts</option>
+          </select>
+
+          <select id="tierFilterSelect" aria-label="Filter by Activity Tier">
+            <option value="ALL">All Activity Tiers</option>
+            <option value="ACTIVE_ONLY">Has Observations (1+)</option>
+            <option value="Active Classroom / BioBlitz Hub">BioBlitz Hubs (25+ / Burst)</option>
+            <option value="Emerging Campus Usage">Emerging Usage (5–24)</option>
+            <option value="Zero Observations (Untapped)">Untapped (0 Obs)</option>
+          </select>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:#475569; margin-bottom:6px; font-weight:700;">
+          <span id="schoolFilterCountLabel">Showing schools...</span>
+          <span>Strict pinpoint radius &le;220 m (obscured pins excluded) • Zero-PII</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="rank-table">
+            <thead>
+              <tr>
+                <th style="width:7%;">Rank</th>
+                <th style="width:31%;">School Campus &amp; District</th>
+                <th style="width:12%;">Level</th>
+                <th style="width:11%;">On-Campus</th>
+                <th style="width:10%;">350m Edge</th>
+                <th style="width:9%;">Species</th>
+                <th style="width:20%;">Usage Signal &amp; Tier</th>
+              </tr>
+            </thead>
+            <tbody id="schoolsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: RGV NATURE CENTERS & PARKS -->
+      <div class="tab-pane" id="pane-parks" role="tabpanel">
+        <div class="filter-bar">
+          <input type="search" id="parkSearchInput" placeholder="Search nature center, state park, city, or species..." aria-label="Search parks" />
+          <select id="parkCountyFilter" aria-label="Filter Parks by County">
+            <option value="ALL">All 4 RGV Counties</option>
+            <option value="Hidalgo">Hidalgo County</option>
+            <option value="Cameron">Cameron County</option>
+            <option value="Willacy">Willacy County</option>
+            <option value="Starr">Starr County</option>
+          </select>
+        </div>
+        <div class="cards-grid" id="parksCardsGrid"></div>
+      </div>
+
+      <!-- TAB 3: BIOBLITZ & CITIZEN SCIENCE PROJECTS -->
+      <div class="tab-pane" id="pane-projects" role="tabpanel">
+        <div class="playbook-callout">
+          <h3>⚡ How RGV BioBlitzes &amp; School Science Clubs Already Use iNaturalist</h3>
+          <p style="margin:0;">From the annual <strong>City Nature Challenge: Lower Rio Grande Valley</strong> to <strong>Harlingen High School South AP Science Club&rsquo;s</strong> park field-trip projects and <strong>UTRGV&rsquo;s Citizen Science &amp; Environmental Awareness Clubs</strong>, every project below is live on iNaturalist and open for public exploration.</p>
+        </div>
+        <div class="cards-grid" id="projectsCardsGrid"></div>
+      </div>
+
+      <!-- TAB 4: DISTRICT ROLLUP & COOL SCHOOLS BIOBLITZ PLAYBOOK -->
+      <div class="tab-pane" id="pane-districts" role="tabpanel">
+        <div class="playbook-callout" id="playbookSummaryBox">
+          <h3>🌱 What the 625-School Census Reveals — &amp; How Donna &amp; Mercedes ISD Can Lead the Mid-Valley</h3>
+          <p style="margin:0;" id="playbookInsightParagraph">Loading district comparisons...</p>
+        </div>
+
+        <h3 style="margin:12px 0 8px 0; font-size:14px; color:#0C2340;">RGV School District iNaturalist Adoption Leaderboard</h3>
+        <div class="table-wrap" style="max-height:420px;">
+          <table class="rank-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>School District / Network</th>
+                <th>Total Campuses</th>
+                <th>Active Campuses (1+ Obs)</th>
+                <th>BioBlitz Hubs</th>
+                <th>Total Campus Obs</th>
+                <th>Top Campus in District</th>
+              </tr>
+            </thead>
+            <tbody id="districtsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="subprojects/rgv_inat_bioblitz_schools/data/rgv_inat_bioblitz_bundle.js"></script>
+  <script src="rgv_inat_bioblitz_schools.js"></script>
+  <script src="site_feedback.js"></script>
+  <script src="sw-register.js"></script>
+</body>
+
+</html>

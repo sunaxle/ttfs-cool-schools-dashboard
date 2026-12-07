@@ -1,0 +1,1907 @@
+{
+  "metadata": {
+    "title": "Rio Grande Valley (4-County) iNaturalist BioBlitz, Citizen Science & School Projects Directory",
+    "generated_at_utc": "2026-12-07T06:08:36Z",
+    "region": "4-County Lower Rio Grande Valley, Texas (Hidalgo, Cameron, Willacy, Starr)",
+    "zero_pii_compliance": {
+      "coppa_ferpa_compliant": true,
+      "individual_usernames_stored": false,
+      "admins_and_members_stripped_in_memory": true,
+      "participant_metric": "Aggregate integer total_results from /v1/observations/observers?per_page=1 only"
+    },
+    "total_projects": 40,
+    "category_counts": {
+      "Taxon / Freeze / Ecological Study": 4,
+      "Nature Center / Park BioBlitz": 9,
+      "K-12 School / Science Club": 11,
+      "City Nature Challenge": 9,
+      "University / UTRGV": 7
+    },
+    "aggregate_observations_sum": 802482,
+    "max_single_project_species": 5048
+  },
+  "projects": [
+    {
+      "project_id": 69387,
+      "slug": "butterflies-of-the-lrgv",
+      "title": "Butterflies of the LRGV",
+      "category": "Taxon / Freeze / Ecological Study",
+      "project_type": "collection",
+      "description_clean": "The Lower Rio Grand Valley is home to the highest species concentration of butterflies in the US including the Mexican Bluewing, Red-bordered Pixie, and other rarities like the Ruby-spotted Swallowtail and more.",
+      "total_observations": 145700,
+      "total_species": 295,
+      "anonymous_participant_count": 4114,
+      "top_species": [
+        {
+          "common_name": "Queen",
+          "scientific_name": "Danaus gilippus",
+          "count": 4839,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/163708904/medium.jpeg"
+        },
+        {
+          "common_name": "White Peacock",
+          "scientific_name": "Anartia jatrophae",
+          "count": 3346,
+          "photo_url": "https://static.inaturalist.org/photos/99559750/medium.jpeg"
+        },
+        {
+          "common_name": "Tropical Checkered-Skipper",
+          "scientific_name": "Burnsius oileus",
+          "count": 3096,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/93331444/medium.jpeg"
+        },
+        {
+          "common_name": "Mallow Scrub-Hairstreak",
+          "scientific_name": "Strymon istapa",
+          "count": 2934,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/480565/medium.jpg"
+        },
+        {
+          "common_name": "Laviana White-Skipper",
+          "scientific_name": "Heliopetes laviana",
+          "count": 2867,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/329777553/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/butterflies-of-the-lrgv",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 17273,
+      "slug": "plants-of-the-lower-rio-grande-valley",
+      "title": "Plants of the Lower Rio Grande Valley",
+      "category": "Taxon / Freeze / Ecological Study",
+      "project_type": "collection",
+      "description_clean": "To highlight the plants found native and naturally growing in the Lower Rio Grande Valley region for conservation.",
+      "total_observations": 119244,
+      "total_species": 1451,
+      "anonymous_participant_count": 5806,
+      "top_species": [
+        {
+          "common_name": "Anacahuita",
+          "scientific_name": "Cordia boissieri",
+          "count": 2704,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7101933/medium.jpeg"
+        },
+        {
+          "common_name": "honey mesquite",
+          "scientific_name": "Neltuma glandulosa",
+          "count": 1840,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263622625/medium.jpg"
+        },
+        {
+          "common_name": "Turk's cap",
+          "scientific_name": "Malvaviscus arboreus",
+          "count": 1785,
+          "photo_url": "https://static.inaturalist.org/photos/57441599/medium.jpeg"
+        },
+        {
+          "common_name": "Texas Ebony",
+          "scientific_name": "Ebenopsis ebano",
+          "count": 1738,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/57175721/medium.jpeg"
+        },
+        {
+          "common_name": "Mexican palo verde",
+          "scientific_name": "Parkinsonia aculeata",
+          "count": 1707,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/175632736/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/plants-of-the-lower-rio-grande-valley",
+      "latitude": 26.335501,
+      "longitude": -98.0083,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 249001,
+      "slug": "2025-texas-pollinator-bioblitz",
+      "title": "2025 Texas Pollinator Bioblitz",
+      "category": "Nature Center / Park BioBlitz",
+      "project_type": "collection",
+      "description_clean": "Pollinators and the plants they rely on are a critical foundation for our native ecosystems and food supply. From October 10-26, 2025 we're celebrating the bees, wasps, butterflies, moths, beetles, flies, hummingbirds, nectar--feeding bats, and other animals that serve as pollinators. Your...",
+      "total_observations": 116005,
+      "total_species": 5048,
+      "anonymous_participant_count": 8574,
+      "top_species": [
+        {
+          "common_name": "Monarch",
+          "scientific_name": "Danaus plexippus",
+          "count": 2911,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/227923335/medium.jpeg"
+        },
+        {
+          "common_name": "Gulf Fritillary",
+          "scientific_name": "Dione vanillae",
+          "count": 1732,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2937112/medium.jpg"
+        },
+        {
+          "common_name": "Queen",
+          "scientific_name": "Danaus gilippus",
+          "count": 1327,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/163708904/medium.jpeg"
+        },
+        {
+          "common_name": "Western Honey Bee",
+          "scientific_name": "Apis mellifera",
+          "count": 1299,
+          "photo_url": "https://static.inaturalist.org/photos/2369526/medium.jpg"
+        },
+        {
+          "common_name": "Fiery Skipper",
+          "scientific_name": "Hylephila phyleus",
+          "count": 1095,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2611412/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/2025-texas-pollinator-bioblitz",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 45829,
+      "slug": "bentsen-rio-grande-valley-state-park-tpwd",
+      "title": "Bentsen - Rio Grande Valley State Park, TPWD",
+      "category": "Nature Center / Park BioBlitz",
+      "project_type": "collection",
+      "description_clean": "Documenting the biodiversity of Bentsen - Rio Grande Valley State Park.",
+      "total_observations": 48932,
+      "total_species": 2955,
+      "anonymous_participant_count": 1856,
+      "top_species": [
+        {
+          "common_name": "Plain Chachalaca",
+          "scientific_name": "Ortalis vetula",
+          "count": 877,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/61287530/medium.jpg"
+        },
+        {
+          "common_name": "Altamira Oriole",
+          "scientific_name": "Icterus gularis",
+          "count": 763,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/225780/medium.jpg"
+        },
+        {
+          "common_name": "Green Jay",
+          "scientific_name": "Cyanocorax yncas",
+          "count": 683,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/186227042/medium.jpg"
+        },
+        {
+          "common_name": "Wild Turkey",
+          "scientific_name": "Meleagris gallopavo",
+          "count": 663,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31353610/medium.jpg"
+        },
+        {
+          "common_name": "Great Kiskadee",
+          "scientific_name": "Pitangus sulphuratus",
+          "count": 553,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1766279/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/bentsen-rio-grande-valley-state-park-tpwd",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 46145,
+      "slug": "estero-llano-grande-state-park-tpwd",
+      "title": "Estero LLano Grande State Park, TPWD",
+      "category": "Nature Center / Park BioBlitz",
+      "project_type": "collection",
+      "description_clean": "Documenting the biodiversity of Estero LLano Grande State Park.",
+      "total_observations": 47797,
+      "total_species": 2442,
+      "anonymous_participant_count": 2021,
+      "top_species": [
+        {
+          "common_name": "Common Pauraque",
+          "scientific_name": "Nyctidromus albicollis",
+          "count": 905,
+          "photo_url": "https://static.inaturalist.org/photos/352431299/medium.jpg"
+        },
+        {
+          "common_name": "American Alligator",
+          "scientific_name": "Alligator mississippiensis",
+          "count": 646,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/446571555/medium.jpg"
+        },
+        {
+          "common_name": "Yellow-crowned Night Heron",
+          "scientific_name": "Nyctanassa violacea",
+          "count": 548,
+          "photo_url": "https://static.inaturalist.org/photos/208281514/medium.jpeg"
+        },
+        {
+          "common_name": "Black-bellied Whistling-Duck",
+          "scientific_name": "Dendrocygna autumnalis",
+          "count": 450,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/411123026/medium.jpg"
+        },
+        {
+          "common_name": "Great Kiskadee",
+          "scientific_name": "Pitangus sulphuratus",
+          "count": 415,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1766279/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/estero-llano-grande-state-park-tpwd",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 8432,
+      "slug": "south-padre-island-birding-and-nature-center",
+      "title": "South Padre Island Birding and Nature Center",
+      "category": "Nature Center / Park BioBlitz",
+      "project_type": "collection",
+      "description_clean": "To better understand the species diversity that utilizes the South Padre Island Birding & Nature Center grounds and habitat, and to encourage visitors to discover nature through citizen science.",
+      "total_observations": 27138,
+      "total_species": 1082,
+      "anonymous_participant_count": 1740,
+      "top_species": [
+        {
+          "common_name": "Tricolored Heron",
+          "scientific_name": "Egretta tricolor",
+          "count": 1149,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/149734404/medium.jpeg"
+        },
+        {
+          "common_name": "Great Blue Heron",
+          "scientific_name": "Ardea herodias",
+          "count": 869,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/65060931/medium.jpg"
+        },
+        {
+          "common_name": "Common Gallinule",
+          "scientific_name": "Gallinula galeata",
+          "count": 863,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30905992/medium.jpg"
+        },
+        {
+          "common_name": "Green Heron",
+          "scientific_name": "Butorides virescens",
+          "count": 819,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/175041644/medium.jpeg"
+        },
+        {
+          "common_name": "Mottled Duck",
+          "scientific_name": "Anas fulvigula",
+          "count": 738,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/174399837/medium.jpeg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/south-padre-island-birding-and-nature-center",
+      "latitude": 26.137502,
+      "longitude": -97.174278,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 33544,
+      "slug": "santa-ana-national-wildlife-refuge",
+      "title": "Santa Ana National Wildlife Refuge",
+      "category": "Nature Center / Park BioBlitz",
+      "project_type": "collection",
+      "description_clean": "Discover and track the organisms living on the Santa Ana National Wildlife Refuge.",
+      "total_observations": 25955,
+      "total_species": 1744,
+      "anonymous_participant_count": 1663,
+      "top_species": [
+        {
+          "common_name": "Northern Rose-bellied Lizard",
+          "scientific_name": "Sceloporus marmoratus",
+          "count": 1084,
+          "photo_url": "https://static.inaturalist.org/photos/1149663/medium.jpg"
+        },
+        {
+          "common_name": "Roseate Skimmer",
+          "scientific_name": "Orthemis ferruginea",
+          "count": 388,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/25056/medium.jpg"
+        },
+        {
+          "common_name": "Common Spotted Whiptail",
+          "scientific_name": "Aspidoscelis gularis",
+          "count": 336,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/89188615/medium.jpeg"
+        },
+        {
+          "common_name": "Spanish moss",
+          "scientific_name": "Tillandsia usneoides",
+          "count": 318,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/562066261/medium.jpg"
+        },
+        {
+          "common_name": "Least Grebe",
+          "scientific_name": "Tachybaptus dominicus",
+          "count": 298,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/236046/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/santa-ana-national-wildlife-refuge",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 46144,
+      "slug": "resaca-de-la-palma-state-park-tpwd",
+      "title": "Resaca de la Palma State Park, TPWD",
+      "category": "Nature Center / Park BioBlitz",
+      "project_type": "collection",
+      "description_clean": "Documenting the biodiversity of Resaca de la Palma State Park.",
+      "total_observations": 23311,
+      "total_species": 2117,
+      "anonymous_participant_count": 1158,
+      "top_species": [
+        {
+          "common_name": "Blue Metalmark",
+          "scientific_name": "Lasaia peninsularis",
+          "count": 594,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/448717977/medium.jpg"
+        },
+        {
+          "common_name": "Mexican Bluewing",
+          "scientific_name": "Myscelia ethusa",
+          "count": 495,
+          "photo_url": "https://static.inaturalist.org/photos/97567174/medium.jpg"
+        },
+        {
+          "common_name": "Sickle-winged Skipper",
+          "scientific_name": "Eantis tamenund",
+          "count": 428,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/29136091/medium.jpeg"
+        },
+        {
+          "common_name": "Green Jay",
+          "scientific_name": "Cyanocorax yncas",
+          "count": 315,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/186227042/medium.jpg"
+        },
+        {
+          "common_name": "Cloudless Sulphur",
+          "scientific_name": "Phoebis sennae",
+          "count": 304,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/158767272/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/resaca-de-la-palma-state-park-tpwd",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 81145,
+      "slug": "laguna-atascosa-national-wildlife-refuge",
+      "title": "Laguna Atascosa National Wildlife Refuge",
+      "category": "Nature Center / Park BioBlitz",
+      "project_type": "collection",
+      "description_clean": "Observations at Laguna Atascosa National Wildlife Refuge",
+      "total_observations": 19063,
+      "total_species": 1752,
+      "anonymous_participant_count": 1695,
+      "top_species": [
+        {
+          "common_name": "Green Jay",
+          "scientific_name": "Cyanocorax yncas",
+          "count": 649,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/186227042/medium.jpg"
+        },
+        {
+          "common_name": "Long-billed Thrasher",
+          "scientific_name": "Toxostoma longirostre",
+          "count": 326,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/5682/medium.jpg"
+        },
+        {
+          "common_name": "American Alligator",
+          "scientific_name": "Alligator mississippiensis",
+          "count": 321,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/446571555/medium.jpg"
+        },
+        {
+          "common_name": "Spanish dagger",
+          "scientific_name": "Yucca treculiana",
+          "count": 277,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/17621904/medium.jpg"
+        },
+        {
+          "common_name": "Plain Chachalaca",
+          "scientific_name": "Ortalis vetula",
+          "count": 256,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/61287530/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/laguna-atascosa-national-wildlife-refuge",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 121069,
+      "slug": "the-los-fresnos-nature-club",
+      "title": "The Los Fresnos Nature Club",
+      "category": "K-12 School / Science Club",
+      "project_type": "collection",
+      "description_clean": "The students of the Los Fresnos Nature Club identify species in and around Los Fresnos Texas in Cameron County.",
+      "total_observations": 17062,
+      "total_species": 1806,
+      "anonymous_participant_count": 2280,
+      "top_species": [
+        {
+          "common_name": "Texas Tortoise",
+          "scientific_name": "Gopherus berlandieri",
+          "count": 608,
+          "photo_url": "https://static.inaturalist.org/photos/544349/medium.jpg"
+        },
+        {
+          "common_name": "Dusky-blue Groundstreak",
+          "scientific_name": "Calycopis isobeon",
+          "count": 285,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/182153342/medium.jpg"
+        },
+        {
+          "common_name": "Roseate Spoonbill",
+          "scientific_name": "Platalea ajaja",
+          "count": 266,
+          "photo_url": "https://static.inaturalist.org/photos/32776247/medium.jpg"
+        },
+        {
+          "common_name": "Thornbush Dasher",
+          "scientific_name": "Micrathyria hagenii",
+          "count": 248,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4747393/medium.jpeg"
+        },
+        {
+          "common_name": "Northern Cardinal",
+          "scientific_name": "Cardinalis cardinalis",
+          "count": 213,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/189434971/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/the-los-fresnos-nature-club",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 23335,
+      "slug": "quinta-mazatlan-wildlife",
+      "title": "Quinta Mazatlan Wildlife",
+      "category": "Nature Center / Park BioBlitz",
+      "project_type": "umbrella",
+      "description_clean": "The Quinta Mazatlán Wildlife project is meant to celebrate and share the biodiversity of our urban sanctuary. We believe the future of the Rio Grande Valley is green, and that sharing the spaces we live, work, and play with plants and animals is an important part of having a healthy ecosystem. As...",
+      "total_observations": 17059,
+      "total_species": 1711,
+      "anonymous_participant_count": 755,
+      "top_species": [
+        {
+          "common_name": "Plain Chachalaca",
+          "scientific_name": "Ortalis vetula",
+          "count": 244,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/61287530/medium.jpg"
+        },
+        {
+          "common_name": "Clay-colored Thrush",
+          "scientific_name": "Turdus grayi",
+          "count": 209,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/3772811/medium.jpg"
+        },
+        {
+          "common_name": "Great Kiskadee",
+          "scientific_name": "Pitangus sulphuratus",
+          "count": 165,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1766279/medium.jpg"
+        },
+        {
+          "common_name": "Inca Dove",
+          "scientific_name": "Columbina inca",
+          "count": 152,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1442236/medium.jpg"
+        },
+        {
+          "common_name": "Coral Vine",
+          "scientific_name": "Antigonon leptopus",
+          "count": 146,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/25523058/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/quinta-mazatlan-wildlife",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 41982,
+      "slug": "mchi-aquadogs-8c419367-44b4-46f7-9af4-2e6321e25385",
+      "title": "Mchi Aquadogs",
+      "category": "K-12 School / Science Club",
+      "project_type": "umbrella",
+      "description_clean": "McAllen High School Aquatic Science Club is dedicated to exploring various aquatic locations around the Lower RioGrande for student learning and comprehension of the vast biodiversity in the area. We intend to study Micro/Macro-invertebrate, insect, bird, amphibian, fish, mammal, and reptile...",
+      "total_observations": 16121,
+      "total_species": 1196,
+      "anonymous_participant_count": 1262,
+      "top_species": [
+        {
+          "common_name": "Plain Chachalaca",
+          "scientific_name": "Ortalis vetula",
+          "count": 339,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/61287530/medium.jpg"
+        },
+        {
+          "common_name": "Turk's cap",
+          "scientific_name": "Malvaviscus arboreus",
+          "count": 247,
+          "photo_url": "https://static.inaturalist.org/photos/57441599/medium.jpeg"
+        },
+        {
+          "common_name": "Brown Longtail",
+          "scientific_name": "Spicauda procne",
+          "count": 189,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/61904738/medium.jpg"
+        },
+        {
+          "common_name": "Inca Dove",
+          "scientific_name": "Columbina inca",
+          "count": 183,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1442236/medium.jpg"
+        },
+        {
+          "common_name": "White Peacock",
+          "scientific_name": "Anartia jatrophae",
+          "count": 180,
+          "photo_url": "https://static.inaturalist.org/photos/99559750/medium.jpeg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/mchi-aquadogs-8c419367-44b4-46f7-9af4-2e6321e25385",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 152253,
+      "slug": "mission-seagles",
+      "title": "Mission SEAGLES",
+      "category": "K-12 School / Science Club",
+      "project_type": "umbrella",
+      "description_clean": "Mission High School Aquatic Science Club is dedicated to exploring various aquatic locations around the Lower RioGrande for student learning and comprehension of the vast biodiversity in the area. We intend to study Micro/Macro-invertebrate, insect, bird, amphibian, fish, mammal, and reptile...",
+      "total_observations": 16121,
+      "total_species": 1196,
+      "anonymous_participant_count": 1262,
+      "top_species": [
+        {
+          "common_name": "Plain Chachalaca",
+          "scientific_name": "Ortalis vetula",
+          "count": 339,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/61287530/medium.jpg"
+        },
+        {
+          "common_name": "Turk's cap",
+          "scientific_name": "Malvaviscus arboreus",
+          "count": 247,
+          "photo_url": "https://static.inaturalist.org/photos/57441599/medium.jpeg"
+        },
+        {
+          "common_name": "Brown Longtail",
+          "scientific_name": "Spicauda procne",
+          "count": 189,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/61904738/medium.jpg"
+        },
+        {
+          "common_name": "Inca Dove",
+          "scientific_name": "Columbina inca",
+          "count": 183,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1442236/medium.jpg"
+        },
+        {
+          "common_name": "White Peacock",
+          "scientific_name": "Anartia jatrophae",
+          "count": 180,
+          "photo_url": "https://static.inaturalist.org/photos/99559750/medium.jpeg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/mission-seagles",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 36394,
+      "slug": "invasives-of-the-lower-rio-grande-valley",
+      "title": "Invasives of the Lower Rio Grande Valley",
+      "category": "Taxon / Freeze / Ecological Study",
+      "project_type": "collection",
+      "description_clean": "Quinta Mazatlan would like to introduce the iNaturalist project called “Invasives of the lower Rio Grande Valley”. This project’s purpose to record observations of invasive species of deep South Texas to fulfill a requirement of the Bird City Texas application for the city of McAllen...",
+      "total_observations": 15441,
+      "total_species": 42,
+      "anonymous_participant_count": 3387,
+      "top_species": [
+        {
+          "common_name": "Brown Anole",
+          "scientific_name": "Anolis sagrei",
+          "count": 3467,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/22869683/medium.jpg"
+        },
+        {
+          "common_name": "Mediterranean House Gecko",
+          "scientific_name": "Hemidactylus turcicus",
+          "count": 1583,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/171801218/medium.jpg"
+        },
+        {
+          "common_name": "Eastern Fox Squirrel",
+          "scientific_name": "Sciurus niger",
+          "count": 1519,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/337444041/medium.jpeg"
+        },
+        {
+          "common_name": "House Sparrow",
+          "scientific_name": "Passer domesticus",
+          "count": 1195,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4608133/medium.jpg"
+        },
+        {
+          "common_name": "Brazilian pepper",
+          "scientific_name": "Schinus terebinthifolia",
+          "count": 711,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/57240422/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/invasives-of-the-lower-rio-grande-valley",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 41984,
+      "slug": "edinburg-wetlands-municipal-ponds",
+      "title": "Edinburg Wetlands/ Municipal ponds",
+      "category": "K-12 School / Science Club",
+      "project_type": "collection",
+      "description_clean": "McHi Aquatic Science Club is dedicated to observing, recording, and gathering data for research regarding all the biodiversity at the Edinburg Municipal Ponds. We test 8 different factors contributing to water quality. We document all life we see: Insects of all kinds, fish, plants, birds...",
+      "total_observations": 15142,
+      "total_species": 1130,
+      "anonymous_participant_count": 1180,
+      "top_species": [
+        {
+          "common_name": "Plain Chachalaca",
+          "scientific_name": "Ortalis vetula",
+          "count": 336,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/61287530/medium.jpg"
+        },
+        {
+          "common_name": "Turk's cap",
+          "scientific_name": "Malvaviscus arboreus",
+          "count": 242,
+          "photo_url": "https://static.inaturalist.org/photos/57441599/medium.jpeg"
+        },
+        {
+          "common_name": "Inca Dove",
+          "scientific_name": "Columbina inca",
+          "count": 180,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1442236/medium.jpg"
+        },
+        {
+          "common_name": "Brown Longtail",
+          "scientific_name": "Spicauda procne",
+          "count": 178,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/61904738/medium.jpg"
+        },
+        {
+          "common_name": "White Peacock",
+          "scientific_name": "Anartia jatrophae",
+          "count": 171,
+          "photo_url": "https://static.inaturalist.org/photos/99559750/medium.jpeg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/edinburg-wetlands-municipal-ponds",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 150873,
+      "slug": "city-nature-challenge-2023-lower-rio-grande-valley",
+      "title": "City Nature Challenge 2023: Lower Rio Grande Valley",
+      "category": "City Nature Challenge",
+      "project_type": "collection",
+      "description_clean": "Join the Rio Grande Valley World Birding Centers, the Texas Master Naturalists, Texas Parks and Wildlife, the Nature Conservancy, the Audubon Society, and many others in a fun challenge to see which city can document the most species during April 28-May 1, 2023. It is easy to participate by...",
+      "total_observations": 11915,
+      "total_species": 2082,
+      "anonymous_participant_count": 217,
+      "top_species": [
+        {
+          "common_name": "Anacahuita",
+          "scientific_name": "Cordia boissieri",
+          "count": 69,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7101933/medium.jpeg"
+        },
+        {
+          "common_name": "Indigo Bunting",
+          "scientific_name": "Passerina cyanea",
+          "count": 61,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/168808461/medium.jpeg"
+        },
+        {
+          "common_name": "Texas lantana",
+          "scientific_name": "Lantana urticoides",
+          "count": 61,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/11766296/medium.jpg"
+        },
+        {
+          "common_name": "Turk's cap",
+          "scientific_name": "Malvaviscus arboreus",
+          "count": 59,
+          "photo_url": "https://static.inaturalist.org/photos/57441599/medium.jpeg"
+        },
+        {
+          "common_name": "Baltimore Oriole",
+          "scientific_name": "Icterus galbula",
+          "count": 56,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/155708903/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/city-nature-challenge-2023-lower-rio-grande-valley",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 269087,
+      "slug": "city-nature-challenge-2026-lower-rio-grande-valley",
+      "title": "City Nature Challenge 2026: Lower Rio Grande Valley",
+      "category": "City Nature Challenge",
+      "project_type": "collection",
+      "description_clean": "Join the Rio Grande Valley World Birding Centers, the Texas Master Naturalists, Texas Parks and Wildlife, the Nature Conservancy, the Audubon Society, and many others in a fun challenge to see which city can document the most species during the City Nature Challenge from April 24 - April 27, 2026...",
+      "total_observations": 11812,
+      "total_species": 2023,
+      "anonymous_participant_count": 289,
+      "top_species": [
+        {
+          "common_name": "Brown Anole",
+          "scientific_name": "Anolis sagrei",
+          "count": 79,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/22869683/medium.jpg"
+        },
+        {
+          "common_name": "Common Spotted Whiptail",
+          "scientific_name": "Aspidoscelis gularis",
+          "count": 71,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/89188615/medium.jpeg"
+        },
+        {
+          "common_name": "Ceraunus Blue",
+          "scientific_name": "Hemiargus ceraunus",
+          "count": 67,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/3069808/medium.JPG"
+        },
+        {
+          "common_name": "silverleaf nightshade",
+          "scientific_name": "Solanum elaeagnifolium",
+          "count": 59,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/202995530/medium.jpeg"
+        },
+        {
+          "common_name": "Anacahuita",
+          "scientific_name": "Cordia boissieri",
+          "count": 58,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7101933/medium.jpeg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/city-nature-challenge-2026-lower-rio-grande-valley",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 122831,
+      "slug": "city-nature-challenge-2022-lower-rio-grande-valley",
+      "title": "City Nature Challenge 2022: Lower Rio Grande Valley",
+      "category": "City Nature Challenge",
+      "project_type": "collection",
+      "description_clean": "Join the Rio Grande Valley World Birding Centers, the Texas Master Naturalists, Texas Parks and Wildlife, the Nature Conservancy, the Audubon Society, and many others in a fun challenge to see which city can document the most species during April 29-May 2, 2022. It is easy to participate by...",
+      "total_observations": 11718,
+      "total_species": 2084,
+      "anonymous_participant_count": 209,
+      "top_species": [
+        {
+          "common_name": "Common Spotted Whiptail",
+          "scientific_name": "Aspidoscelis gularis",
+          "count": 58,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/89188615/medium.jpeg"
+        },
+        {
+          "common_name": "Berlandier's Fiddlewood",
+          "scientific_name": "Citharexylum berlandieri",
+          "count": 56,
+          "photo_url": "https://static.inaturalist.org/photos/2530747/medium.JPG"
+        },
+        {
+          "common_name": "Common Sunflower",
+          "scientific_name": "Helianthus annuus",
+          "count": 52,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/323768714/medium.jpg"
+        },
+        {
+          "common_name": "White-winged Dove",
+          "scientific_name": "Zenaida asiatica",
+          "count": 51,
+          "photo_url": "https://static.inaturalist.org/photos/57871916/medium.jpg"
+        },
+        {
+          "common_name": "Anacahuita",
+          "scientific_name": "Cordia boissieri",
+          "count": 50,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7101933/medium.jpeg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/city-nature-challenge-2022-lower-rio-grande-valley",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 98759,
+      "slug": "rgv-freeze-2021-plant-damage-and-recovery",
+      "title": "RGV Freeze 2021 Plant Damage and Recovery",
+      "category": "Taxon / Freeze / Ecological Study",
+      "project_type": "collection",
+      "description_clean": "The winter storm Uri brought temperature in the 20s to the Rio Grande Valley starting February 14, 2021. This was something most of us have not experienced. The effect on wildlife and humans was significant. Many people covered what plants we could and hoped our natives would survive. It is...",
+      "total_observations": 10334,
+      "total_species": 1119,
+      "anonymous_participant_count": 642,
+      "top_species": [
+        {
+          "common_name": "Anacahuita",
+          "scientific_name": "Cordia boissieri",
+          "count": 137,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7101933/medium.jpeg"
+        },
+        {
+          "common_name": "Anacua",
+          "scientific_name": "Ehretia anacua",
+          "count": 132,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/541444/medium.jpg"
+        },
+        {
+          "common_name": "honey mesquite",
+          "scientific_name": "Neltuma glandulosa",
+          "count": 131,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263622625/medium.jpg"
+        },
+        {
+          "common_name": "Mexican palo verde",
+          "scientific_name": "Parkinsonia aculeata",
+          "count": 119,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/175632736/medium.jpg"
+        },
+        {
+          "common_name": "silverleaf nightshade",
+          "scientific_name": "Solanum elaeagnifolium",
+          "count": 90,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/202995530/medium.jpeg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/rgv-freeze-2021-plant-damage-and-recovery",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 189887,
+      "slug": "city-nature-challenge-2024-lower-rio-grande-valley",
+      "title": "City Nature Challenge 2024: Lower Rio Grande Valley",
+      "category": "City Nature Challenge",
+      "project_type": "collection",
+      "description_clean": "Join the Rio Grande Valley World Birding Centers, the Texas Master Naturalists, Texas Parks and Wildlife, the Nature Conservancy, the Audubon Society, and many others in a fun challenge to see which city can document the most species during April 26 - 29, 2024. It is easy to participate by...",
+      "total_observations": 10160,
+      "total_species": 2062,
+      "anonymous_participant_count": 246,
+      "top_species": [
+        {
+          "common_name": "Berlandier's Fiddlewood",
+          "scientific_name": "Citharexylum berlandieri",
+          "count": 53,
+          "photo_url": "https://static.inaturalist.org/photos/2530747/medium.JPG"
+        },
+        {
+          "common_name": "cenizo",
+          "scientific_name": "Leucophyllum frutescens",
+          "count": 49,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/153156324/medium.jpg"
+        },
+        {
+          "common_name": "Mallow Scrub-Hairstreak",
+          "scientific_name": "Strymon istapa",
+          "count": 47,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/480565/medium.jpg"
+        },
+        {
+          "common_name": "Anacahuita",
+          "scientific_name": "Cordia boissieri",
+          "count": 46,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7101933/medium.jpeg"
+        },
+        {
+          "common_name": "Anacua",
+          "scientific_name": "Ehretia anacua",
+          "count": 46,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/541444/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/city-nature-challenge-2024-lower-rio-grande-valley",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 232498,
+      "slug": "city-nature-challenge-2025-lower-rio-grande-valley",
+      "title": "City Nature Challenge 2025: Lower Rio Grande Valley",
+      "category": "City Nature Challenge",
+      "project_type": "collection",
+      "description_clean": "Join the Rio Grande Valley World Birding Centers, the Texas Master Naturalists, Texas Parks and Wildlife, the Nature Conservancy, the Audubon Society, and many others in a fun challenge to see which city can document the most species during April 25 - 28, 2025. It is easy to participate by...",
+      "total_observations": 9276,
+      "total_species": 1916,
+      "anonymous_participant_count": 256,
+      "top_species": [
+        {
+          "common_name": "Anacahuita",
+          "scientific_name": "Cordia boissieri",
+          "count": 62,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7101933/medium.jpeg"
+        },
+        {
+          "common_name": "silverleaf nightshade",
+          "scientific_name": "Solanum elaeagnifolium",
+          "count": 50,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/202995530/medium.jpeg"
+        },
+        {
+          "common_name": "Texas Ebony",
+          "scientific_name": "Ebenopsis ebano",
+          "count": 50,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/57175721/medium.jpeg"
+        },
+        {
+          "common_name": "Common Sunflower",
+          "scientific_name": "Helianthus annuus",
+          "count": 48,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/323768714/medium.jpg"
+        },
+        {
+          "common_name": "Great-tailed Grackle",
+          "scientific_name": "Quiscalus mexicanus",
+          "count": 45,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/191985938/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/city-nature-challenge-2025-lower-rio-grande-valley",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 31370,
+      "slug": "city-nature-challenge-2019-lower-rio-grande-valley",
+      "title": "City Nature Challenge 2019: Lower Rio Grande Valley",
+      "category": "City Nature Challenge",
+      "project_type": "collection",
+      "description_clean": "Join Texas Parks and Wildlife, Texas Master Naturalists, the Audubon Society, and many others in a fun challenge to see which city can document the most species during April 26 - 29. It is easy to participate by joining an event or making observations on your own using the iNaturalist app. With...",
+      "total_observations": 9037,
+      "total_species": 1859,
+      "anonymous_participant_count": 139,
+      "top_species": [
+        {
+          "common_name": "Anacahuita",
+          "scientific_name": "Cordia boissieri",
+          "count": 51,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7101933/medium.jpeg"
+        },
+        {
+          "common_name": "Great-tailed Grackle",
+          "scientific_name": "Quiscalus mexicanus",
+          "count": 46,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/191985938/medium.jpg"
+        },
+        {
+          "common_name": "Turk's cap",
+          "scientific_name": "Malvaviscus arboreus",
+          "count": 42,
+          "photo_url": "https://static.inaturalist.org/photos/57441599/medium.jpeg"
+        },
+        {
+          "common_name": "cenizo",
+          "scientific_name": "Leucophyllum frutescens",
+          "count": 42,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/153156324/medium.jpg"
+        },
+        {
+          "common_name": "Mexican palo verde",
+          "scientific_name": "Parkinsonia aculeata",
+          "count": 41,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/175632736/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/city-nature-challenge-2019-lower-rio-grande-valley",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 19832,
+      "slug": "mcallen-nature-center-0190339e-ede5-4ac5-8c57-a7294fad2346",
+      "title": "McAllen Nature Center",
+      "category": "Nature Center / Park BioBlitz",
+      "project_type": "collection",
+      "description_clean": "To keep track of the flora and fauna observed at this 33-acre preserve.",
+      "total_observations": 8752,
+      "total_species": 1350,
+      "anonymous_participant_count": 279,
+      "top_species": [
+        {
+          "common_name": "Anacahuita",
+          "scientific_name": "Cordia boissieri",
+          "count": 73,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7101933/medium.jpeg"
+        },
+        {
+          "common_name": "Queen",
+          "scientific_name": "Danaus gilippus",
+          "count": 69,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/163708904/medium.jpeg"
+        },
+        {
+          "common_name": "Triangle cactus",
+          "scientific_name": "Acanthocereus tetragonus",
+          "count": 56,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4853738/medium.jpeg"
+        },
+        {
+          "common_name": "Silver Garden Orbweaver",
+          "scientific_name": "Argiope argentata",
+          "count": 53,
+          "photo_url": "https://static.inaturalist.org/photos/4163887/medium.jpg"
+        },
+        {
+          "common_name": "Curve-billed Thrasher",
+          "scientific_name": "Toxostoma curvirostre",
+          "count": 48,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/235837/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/mcallen-nature-center-0190339e-ede5-4ac5-8c57-a7294fad2346",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 95248,
+      "slug": "city-nature-challenge-2021-lower-rio-grande-valley",
+      "title": "City Nature Challenge 2021: Lower Rio Grande Valley",
+      "category": "City Nature Challenge",
+      "project_type": "collection",
+      "description_clean": "Join the Rio Grande Valley World Birding Centers, the Texas Master Naturalists, Texas Parks and Wildlife, the Nature Conservancy, the Audubon Society, and many others in a fun challenge to see which city can document the most species during April 30-May 3, 2021. It is easy to participate by...",
+      "total_observations": 8224,
+      "total_species": 1729,
+      "anonymous_participant_count": 169,
+      "top_species": [
+        {
+          "common_name": "Great-tailed Grackle",
+          "scientific_name": "Quiscalus mexicanus",
+          "count": 47,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/191985938/medium.jpg"
+        },
+        {
+          "common_name": "Mexican palo verde",
+          "scientific_name": "Parkinsonia aculeata",
+          "count": 45,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/175632736/medium.jpg"
+        },
+        {
+          "common_name": "Anacahuita",
+          "scientific_name": "Cordia boissieri",
+          "count": 44,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7101933/medium.jpeg"
+        },
+        {
+          "common_name": "honey mesquite",
+          "scientific_name": "Neltuma glandulosa",
+          "count": 44,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263622625/medium.jpg"
+        },
+        {
+          "common_name": "Common Sunflower",
+          "scientific_name": "Helianthus annuus",
+          "count": 39,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/323768714/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/city-nature-challenge-2021-lower-rio-grande-valley",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 179877,
+      "slug": "harlingen-south-gear-up-science-club-south-padre-island-field-trips",
+      "title": "Harlingen South Gear Up & Science Club South Padre Island Field Trips",
+      "category": "K-12 School / Science Club",
+      "project_type": "collection",
+      "description_clean": "The Rio Grande Valley is situated in deep South Texas. It is a treasure trove of opportunity for any naturalist. Our goal is to gain a deeper understanding of the natural features that exist in our backyard through a scientific lens. Documenting the flora and fauna in our region will put a...",
+      "total_observations": 8008,
+      "total_species": 850,
+      "anonymous_participant_count": 508,
+      "top_species": [
+        {
+          "common_name": "Great Blue Heron",
+          "scientific_name": "Ardea herodias",
+          "count": 188,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/65060931/medium.jpg"
+        },
+        {
+          "common_name": "Laughing Gull",
+          "scientific_name": "Leucophaeus atricilla",
+          "count": 185,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4196757/medium.jpg"
+        },
+        {
+          "common_name": "Tricolored Heron",
+          "scientific_name": "Egretta tricolor",
+          "count": 168,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/149734404/medium.jpeg"
+        },
+        {
+          "common_name": "Mottled Duck",
+          "scientific_name": "Anas fulvigula",
+          "count": 160,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/174399837/medium.jpeg"
+        },
+        {
+          "common_name": "Common Gallinule",
+          "scientific_name": "Gallinula galeata",
+          "count": 148,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30905992/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/harlingen-south-gear-up-science-club-south-padre-island-field-trips",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 62481,
+      "slug": "city-nature-challenge-2020-lower-rio-grande-valley",
+      "title": "City Nature Challenge 2020: Lower Rio Grande Valley",
+      "category": "City Nature Challenge",
+      "project_type": "collection",
+      "description_clean": "Join Texas Parks and Wildlife, Texas Master Naturalists, the RGV World Birding Centers, the Nature Conservancy, the Audubon Society, and many others in a fun challenge to see which city can document the most species during April 24 - 27. It is easy to participate by joining an event or making...",
+      "total_observations": 7506,
+      "total_species": 1643,
+      "anonymous_participant_count": 162,
+      "top_species": [
+        {
+          "common_name": "Great-tailed Grackle",
+          "scientific_name": "Quiscalus mexicanus",
+          "count": 58,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/191985938/medium.jpg"
+        },
+        {
+          "common_name": "Black-bellied Whistling-Duck",
+          "scientific_name": "Dendrocygna autumnalis",
+          "count": 40,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/411123026/medium.jpg"
+        },
+        {
+          "common_name": "Tropical sage",
+          "scientific_name": "Salvia coccinea",
+          "count": 37,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/14351934/medium.jpg"
+        },
+        {
+          "common_name": "Anacahuita",
+          "scientific_name": "Cordia boissieri",
+          "count": 37,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7101933/medium.jpeg"
+        },
+        {
+          "common_name": "Northern Mockingbird",
+          "scientific_name": "Mimus polyglottos",
+          "count": 36,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/142697277/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/city-nature-challenge-2020-lower-rio-grande-valley",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 147111,
+      "slug": "harlingen-south-ap-science-club-south-padre-island-field-trips",
+      "title": "Harlingen South AP Science Club South Padre Island Field Trips",
+      "category": "K-12 School / Science Club",
+      "project_type": "collection",
+      "description_clean": "The Rio Grande Valley is situated in deep South Texas. It is a treasure trove of opportunity for any naturalist. Our goal is to gain a deeper understanding of the natural features that exist in our backyard through a scientific lens. Documenting the flora and fauna in our region will put a...",
+      "total_observations": 6973,
+      "total_species": 798,
+      "anonymous_participant_count": 483,
+      "top_species": [
+        {
+          "common_name": "Tricolored Heron",
+          "scientific_name": "Egretta tricolor",
+          "count": 136,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/149734404/medium.jpeg"
+        },
+        {
+          "common_name": "Laughing Gull",
+          "scientific_name": "Leucophaeus atricilla",
+          "count": 121,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4196757/medium.jpg"
+        },
+        {
+          "common_name": "Common Gallinule",
+          "scientific_name": "Gallinula galeata",
+          "count": 111,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30905992/medium.jpg"
+        },
+        {
+          "common_name": "Great Blue Heron",
+          "scientific_name": "Ardea herodias",
+          "count": 110,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/65060931/medium.jpg"
+        },
+        {
+          "common_name": "Indigo Bunting",
+          "scientific_name": "Passerina cyanea",
+          "count": 109,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/168808461/medium.jpeg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/harlingen-south-ap-science-club-south-padre-island-field-trips",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 262365,
+      "slug": "environmental-awareness-club-at-utrgv-brownsville-campus",
+      "title": "Environmental Awareness Club at UTRGV Brownsville Campus",
+      "category": "University / UTRGV",
+      "project_type": "collection",
+      "description_clean": "Tracking biodiversity at the UTRGV Brownsville campus!",
+      "total_observations": 5907,
+      "total_species": 852,
+      "anonymous_participant_count": 701,
+      "top_species": [
+        {
+          "common_name": "Anhinga",
+          "scientific_name": "Anhinga anhinga",
+          "count": 147,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/195512943/medium.jpg"
+        },
+        {
+          "common_name": "Tropical Checkered-Skipper",
+          "scientific_name": "Burnsius oileus",
+          "count": 136,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/93331444/medium.jpeg"
+        },
+        {
+          "common_name": "Queen",
+          "scientific_name": "Danaus gilippus",
+          "count": 126,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/163708904/medium.jpeg"
+        },
+        {
+          "common_name": "Social Flycatcher",
+          "scientific_name": "Myiozetetes similis",
+          "count": 110,
+          "photo_url": "https://static.inaturalist.org/photos/671056/medium.jpg"
+        },
+        {
+          "common_name": "Brown Anole",
+          "scientific_name": "Anolis sagrei",
+          "count": 108,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/22869683/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/environmental-awareness-club-at-utrgv-brownsville-campus",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 238741,
+      "slug": "environmental-awareness-club-at-utrgv-edinburg-campus",
+      "title": "Environmental Awareness Club at UTRGV Edinburg Campus",
+      "category": "University / UTRGV",
+      "project_type": "collection",
+      "description_clean": "Tracking biodiversity at the UTRGV Edinburg campus!",
+      "total_observations": 3263,
+      "total_species": 746,
+      "anonymous_participant_count": 411,
+      "top_species": [
+        {
+          "common_name": "Queen",
+          "scientific_name": "Danaus gilippus",
+          "count": 114,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/163708904/medium.jpeg"
+        },
+        {
+          "common_name": "Eastern Fox Squirrel",
+          "scientific_name": "Sciurus niger",
+          "count": 101,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/337444041/medium.jpeg"
+        },
+        {
+          "common_name": "Great-tailed Grackle",
+          "scientific_name": "Quiscalus mexicanus",
+          "count": 85,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/191985938/medium.jpg"
+        },
+        {
+          "common_name": "Brown Anole",
+          "scientific_name": "Anolis sagrei",
+          "count": 78,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/22869683/medium.jpg"
+        },
+        {
+          "common_name": "Monarch",
+          "scientific_name": "Danaus plexippus",
+          "count": 64,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/227923335/medium.jpeg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/environmental-awareness-club-at-utrgv-edinburg-campus",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 287144,
+      "slug": "utrgv-edinburg-envr-1402",
+      "title": "UTRGV- Edinburg ENVR 1402",
+      "category": "University / UTRGV",
+      "project_type": "collection",
+      "description_clean": "Discover and track the flora and fauna at the Edinburg UTRGV campus!",
+      "total_observations": 2614,
+      "total_species": 607,
+      "anonymous_participant_count": 345,
+      "top_species": [
+        {
+          "common_name": "Queen",
+          "scientific_name": "Danaus gilippus",
+          "count": 112,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/163708904/medium.jpeg"
+        },
+        {
+          "common_name": "Eastern Fox Squirrel",
+          "scientific_name": "Sciurus niger",
+          "count": 101,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/337444041/medium.jpeg"
+        },
+        {
+          "common_name": "Great-tailed Grackle",
+          "scientific_name": "Quiscalus mexicanus",
+          "count": 85,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/191985938/medium.jpg"
+        },
+        {
+          "common_name": "Brown Anole",
+          "scientific_name": "Anolis sagrei",
+          "count": 76,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/22869683/medium.jpg"
+        },
+        {
+          "common_name": "Monarch",
+          "scientific_name": "Danaus plexippus",
+          "count": 64,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/227923335/medium.jpeg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/utrgv-edinburg-envr-1402",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 168210,
+      "slug": "harlingen-south-ap-science-club-sal-del-rey-field-trip",
+      "title": "Harlingen South AP Science Club Sal del Rey Field Trip",
+      "category": "K-12 School / Science Club",
+      "project_type": "collection",
+      "description_clean": "The Rio Grande Valley is situated in deep South Texas. It is a treasure trove of opportunity for any naturalist. Our goal is to gain a deeper understanding of the natural features that exist in our backyard through a scientific lens. Documenting the flora and fauna in our region will put a...",
+      "total_observations": 1478,
+      "total_species": 670,
+      "anonymous_participant_count": 116,
+      "top_species": [
+        {
+          "common_name": "Groove-billed Ani",
+          "scientific_name": "Crotophaga sulcirostris",
+          "count": 14,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/32407763/medium.jpg"
+        },
+        {
+          "common_name": "Texas Tortoise",
+          "scientific_name": "Gopherus berlandieri",
+          "count": 13,
+          "photo_url": "https://static.inaturalist.org/photos/544349/medium.jpg"
+        },
+        {
+          "common_name": "Common Spotted Whiptail",
+          "scientific_name": "Aspidoscelis gularis",
+          "count": 11,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/89188615/medium.jpeg"
+        },
+        {
+          "common_name": "Western Spotted Orbweaver",
+          "scientific_name": "Neoscona oaxacensis",
+          "count": 11,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1309300/medium.jpg"
+        },
+        {
+          "common_name": "White-winged Dove",
+          "scientific_name": "Zenaida asiatica",
+          "count": 10,
+          "photo_url": "https://static.inaturalist.org/photos/57871916/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/harlingen-south-ap-science-club-sal-del-rey-field-trip",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 315207,
+      "slug": "utrgv-native-plant-lab-fieldwork-observations",
+      "title": "UTRGV Native Plant Lab Fieldwork Observations",
+      "category": "University / UTRGV",
+      "project_type": "collection",
+      "description_clean": "Observations within field study sites by members of the UTRGV Native Plant Ecophysiology Lab. Included are four high dryland Tamaulipan thornscrub sites: SDR93 (Sal Del Rey, reforested in 1993), SDR95 (Sal Del Rey, reforested in 1995), Schaleben Tract (Old growth reference site), Teniente Tract...",
+      "total_observations": 1252,
+      "total_species": 375,
+      "anonymous_participant_count": 6,
+      "top_species": [
+        {
+          "common_name": "Texas Ebony",
+          "scientific_name": "Ebenopsis ebano",
+          "count": 75,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/57175721/medium.jpeg"
+        },
+        {
+          "common_name": "Texas lignum-vitae",
+          "scientific_name": "Guaiacum angustifolium",
+          "count": 68,
+          "photo_url": "https://static.inaturalist.org/photos/270350/medium.jpg"
+        },
+        {
+          "common_name": "honey mesquite",
+          "scientific_name": "Neltuma glandulosa",
+          "count": 62,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263622625/medium.jpg"
+        },
+        {
+          "common_name": "Coyotillo",
+          "scientific_name": "Karwinskia humboldtiana",
+          "count": 35,
+          "photo_url": "https://static.inaturalist.org/photos/3153529/medium.jpg"
+        },
+        {
+          "common_name": "cenizo",
+          "scientific_name": "Leucophyllum frutescens",
+          "count": 25,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/153156324/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/utrgv-native-plant-lab-fieldwork-observations",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 147711,
+      "slug": "harlingen-south-ap-science-quinta-mazatlan-field-trips",
+      "title": "Harlingen South AP Science Quinta Mazatlan Field Trips",
+      "category": "K-12 School / Science Club",
+      "project_type": "collection",
+      "description_clean": "The Rio Grande Valley is situated in deep South Texas. It is a treasure trove of opportunity for any naturalist. Our goal is to gain a deeper understanding of the natural features that exist in our backyard through a scientific lens. Documenting the flora and fauna in our region will put a...",
+      "total_observations": 1113,
+      "total_species": 314,
+      "anonymous_participant_count": 72,
+      "top_species": [
+        {
+          "common_name": "Green Jay",
+          "scientific_name": "Cyanocorax yncas",
+          "count": 18,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/186227042/medium.jpg"
+        },
+        {
+          "common_name": "Turk's cap",
+          "scientific_name": "Malvaviscus arboreus",
+          "count": 17,
+          "photo_url": "https://static.inaturalist.org/photos/57441599/medium.jpeg"
+        },
+        {
+          "common_name": "Clay-colored Thrush",
+          "scientific_name": "Turdus grayi",
+          "count": 14,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/3772811/medium.jpg"
+        },
+        {
+          "common_name": "pigeonberry",
+          "scientific_name": "Rivina humilis",
+          "count": 14,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/5454569/medium.jpg"
+        },
+        {
+          "common_name": "Plain Chachalaca",
+          "scientific_name": "Ortalis vetula",
+          "count": 13,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/61287530/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/harlingen-south-ap-science-quinta-mazatlan-field-trips",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 214758,
+      "slug": "stc-environmental-biology-fall-2024",
+      "title": "STC Environmental Biology Fall 2024",
+      "category": "University / UTRGV",
+      "project_type": "collection",
+      "description_clean": "A collection Project for sections of Environmental Biology at STC",
+      "total_observations": 773,
+      "total_species": 376,
+      "anonymous_participant_count": 22,
+      "top_species": [
+        {
+          "common_name": "Anacahuita",
+          "scientific_name": "Cordia boissieri",
+          "count": 15,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7101933/medium.jpeg"
+        },
+        {
+          "common_name": "Great-tailed Grackle",
+          "scientific_name": "Quiscalus mexicanus",
+          "count": 14,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/191985938/medium.jpg"
+        },
+        {
+          "common_name": "Plain Chachalaca",
+          "scientific_name": "Ortalis vetula",
+          "count": 13,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/61287530/medium.jpg"
+        },
+        {
+          "common_name": "Northern Mockingbird",
+          "scientific_name": "Mimus polyglottos",
+          "count": 13,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/142697277/medium.jpg"
+        },
+        {
+          "common_name": "Eastern Fox Squirrel",
+          "scientific_name": "Sciurus niger",
+          "count": 11,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/337444041/medium.jpeg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/stc-environmental-biology-fall-2024",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 29118,
+      "slug": "pollinator-cantina-utrgv",
+      "title": "Pollinator Cantina UTRGV",
+      "category": "University / UTRGV",
+      "project_type": "collection",
+      "description_clean": "Please submit all observations of organisms found at the Pollinator Cantina garden UTRGV Brownsville 1407-AA submit your pictures of each observation of different pollinators (per species).",
+      "total_observations": 764,
+      "total_species": 176,
+      "anonymous_participant_count": 152,
+      "top_species": [
+        {
+          "common_name": "Queen",
+          "scientific_name": "Danaus gilippus",
+          "count": 42,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/163708904/medium.jpeg"
+        },
+        {
+          "common_name": "Tropical Checkered-Skipper",
+          "scientific_name": "Burnsius oileus",
+          "count": 37,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/93331444/medium.jpeg"
+        },
+        {
+          "common_name": "Western Honey Bee",
+          "scientific_name": "Apis mellifera",
+          "count": 31,
+          "photo_url": "https://static.inaturalist.org/photos/2369526/medium.jpg"
+        },
+        {
+          "common_name": "Phaon Crescent",
+          "scientific_name": "Phyciodes phaon",
+          "count": 31,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4874141/medium.jpg"
+        },
+        {
+          "common_name": "Fiery Skipper",
+          "scientific_name": "Hylephila phyleus",
+          "count": 26,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2611412/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/pollinator-cantina-utrgv",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 158046,
+      "slug": "harlingen-south-ap-science-edinburg-world-birding-center-field-trip",
+      "title": "Harlingen South AP Science Edinburg World Birding Center Field Trip",
+      "category": "K-12 School / Science Club",
+      "project_type": "collection",
+      "description_clean": "The Rio Grande Valley is situated in deep South Texas. It is a treasure trove of opportunity for any naturalist. Our goal is to gain a deeper understanding of the natural features that exist in our backyard through a scientific lens. Documenting the flora and fauna in our region will put a...",
+      "total_observations": 746,
+      "total_species": 196,
+      "anonymous_participant_count": 88,
+      "top_species": [
+        {
+          "common_name": "Turk's cap",
+          "scientific_name": "Malvaviscus arboreus",
+          "count": 23,
+          "photo_url": "https://static.inaturalist.org/photos/57441599/medium.jpeg"
+        },
+        {
+          "common_name": "Purple Martin",
+          "scientific_name": "Progne subis",
+          "count": 18,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4079605/medium.jpg"
+        },
+        {
+          "common_name": "Plain Chachalaca",
+          "scientific_name": "Ortalis vetula",
+          "count": 17,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/61287530/medium.jpg"
+        },
+        {
+          "common_name": "Spiny Softshell",
+          "scientific_name": "Apalone spinifera",
+          "count": 16,
+          "photo_url": "https://static.inaturalist.org/photos/452419/medium.jpg"
+        },
+        {
+          "common_name": "Inca Dove",
+          "scientific_name": "Columbina inca",
+          "count": 15,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1442236/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/harlingen-south-ap-science-edinburg-world-birding-center-field-trip",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 18107,
+      "slug": "city-of-edinburg-bioblitz-city-nature-challenge-bioblitz",
+      "title": "City of Edinburg BioBlitz-City Nature Challenge BioBlitz",
+      "category": "City Nature Challenge",
+      "project_type": "traditional",
+      "description_clean": "To record as many sightings for the City of Edinburg for the City Nature BioBlitz Challenge.",
+      "total_observations": 333,
+      "total_species": 229,
+      "anonymous_participant_count": 10,
+      "top_species": [
+        {
+          "common_name": "rhododendrons and azaleas",
+          "scientific_name": "Rhododendron",
+          "count": 3,
+          "photo_url": "https://static.inaturalist.org/photos/132769155/medium.jpg"
+        },
+        {
+          "common_name": "citrus",
+          "scientific_name": "Citrus",
+          "count": 3,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/78189/medium.jpg"
+        },
+        {
+          "common_name": "pomegranate",
+          "scientific_name": "Punica granatum",
+          "count": 3,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4956594/medium.jpeg"
+        },
+        {
+          "common_name": "scarlet spiderling",
+          "scientific_name": "Boerhavia coccinea",
+          "count": 3,
+          "photo_url": "https://static.inaturalist.org/photos/40597860/medium.jpeg"
+        },
+        {
+          "common_name": "straggler daisy",
+          "scientific_name": "Calyptocarpus vialis",
+          "count": 3,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/65071471/medium.jpeg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/city-of-edinburg-bioblitz-city-nature-challenge-bioblitz",
+      "latitude": 26.301737,
+      "longitude": -98.163343,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 33481,
+      "slug": "psja-high-schools-biobliz",
+      "title": "PSJA High Schools' BioBliz",
+      "category": "K-12 School / Science Club",
+      "project_type": "collection",
+      "description_clean": "Students will capture and identify examples of different plants and animals observed.",
+      "total_observations": 290,
+      "total_species": 197,
+      "anonymous_participant_count": 37,
+      "top_species": [
+        {
+          "common_name": "Orange-crowned Warbler",
+          "scientific_name": "Leiothlypis celata",
+          "count": 6,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/601117741/medium.jpg"
+        },
+        {
+          "common_name": "Least Grebe",
+          "scientific_name": "Tachybaptus dominicus",
+          "count": 5,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/236046/medium.jpg"
+        },
+        {
+          "common_name": "Snowy Egret",
+          "scientific_name": "Egretta thula",
+          "count": 5,
+          "photo_url": "https://static.inaturalist.org/photos/107527504/medium.jpeg"
+        },
+        {
+          "common_name": "Green-winged Teal",
+          "scientific_name": "Anas crecca",
+          "count": 5,
+          "photo_url": "https://static.inaturalist.org/photos/112626129/medium.jpg"
+        },
+        {
+          "common_name": "Black-crowned Night Heron",
+          "scientific_name": "Nycticorax nycticorax",
+          "count": 4,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/49357930/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/psja-high-schools-biobliz",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": [
+        "Hidalgo County, TX"
+      ]
+    },
+    {
+      "project_id": 100701,
+      "slug": "advanced-biology-2021-in-south-padre-island",
+      "title": "Advanced Biology 2021 in South Padre Island",
+      "category": "K-12 School / Science Club",
+      "project_type": "collection",
+      "description_clean": "Discover and describe the South Padre Island ecology! From sand dunes, to birds, to the seashore, we will collaboratively build a digital collection of the species typical to the area.",
+      "total_observations": 72,
+      "total_species": 48,
+      "anonymous_participant_count": 9,
+      "top_species": [
+        {
+          "common_name": "Roseate Spoonbill",
+          "scientific_name": "Platalea ajaja",
+          "count": 4,
+          "photo_url": "https://static.inaturalist.org/photos/32776247/medium.jpg"
+        },
+        {
+          "common_name": "Laughing Gull",
+          "scientific_name": "Leucophaeus atricilla",
+          "count": 4,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4196757/medium.jpg"
+        },
+        {
+          "common_name": "Great Blue Heron",
+          "scientific_name": "Ardea herodias",
+          "count": 3,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/65060931/medium.jpg"
+        },
+        {
+          "common_name": "Green Heron",
+          "scientific_name": "Butorides virescens",
+          "count": 3,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/175041644/medium.jpeg"
+        },
+        {
+          "common_name": "Ruby-throated Hummingbird",
+          "scientific_name": "Archilochus colubris",
+          "count": 3,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/221352761/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/advanced-biology-2021-in-south-padre-island",
+      "latitude": null,
+      "longitude": null,
+      "rgv_county_places": []
+    },
+    {
+      "project_id": 102485,
+      "slug": "utrgv-agroecology-garden",
+      "title": "UTRGV Agroecology Garden",
+      "category": "University / UTRGV",
+      "project_type": "traditional",
+      "description_clean": "A place to ID crops, companions, wild edibles, and pests in the agroecology garden!",
+      "total_observations": 71,
+      "total_species": 49,
+      "anonymous_participant_count": 5,
+      "top_species": [
+        {
+          "common_name": "Red Imported Fire Ant",
+          "scientific_name": "Solenopsis invicta",
+          "count": 2,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/105103282/medium.jpg"
+        },
+        {
+          "common_name": "Diamondback Moth",
+          "scientific_name": "Plutella xylostella",
+          "count": 2,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/188729381/medium.jpeg"
+        },
+        {
+          "common_name": "Asyndetus",
+          "scientific_name": "Asyndetus",
+          "count": 2,
+          "photo_url": "https://static.inaturalist.org/photos/86849262/medium.jpg"
+        },
+        {
+          "common_name": "Pigweed Flea Beetle",
+          "scientific_name": "Disonycha glabrata",
+          "count": 2,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/260334647/medium.jpg"
+        },
+        {
+          "common_name": "Great-tailed Grackle",
+          "scientific_name": "Quiscalus mexicanus",
+          "count": 1,
+          "photo_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/191985938/medium.jpg"
+        }
+      ],
+      "project_url": "https://www.inaturalist.org/projects/utrgv-agroecology-garden",
+      "latitude": 26.307897,
+      "longitude": -98.170035,
+      "rgv_county_places": []
+    }
+  ]
+}

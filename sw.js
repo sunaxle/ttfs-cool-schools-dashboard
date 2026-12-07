@@ -8,7 +8,7 @@
 
 'use strict';
 
-const CACHE_VERSION = 'ttfs-cool-schools-v3.6.2-20261203';
+const CACHE_VERSION = 'ttfs-cool-schools-v3.7.0-20261207';
 const RUNTIME_CACHE = `ttfs-runtime-${CACHE_VERSION}`;
 
 const PRECACHED_ASSETS = [
@@ -55,7 +55,11 @@ const PRECACHED_ASSETS = [
   'print_media/campus_photo_kit.js',
   'campus_photo_kit_sourcing.html',
   'campus_photo_kit_sourcing.css',
-  'campus_photo_kit_sourcing.js'
+  'campus_photo_kit_sourcing.js',
+  'rgv_inat_bioblitz_schools.html',
+  'rgv_inat_bioblitz_schools.css',
+  'rgv_inat_bioblitz_schools.js',
+  'subprojects/rgv_inat_bioblitz_schools/data/rgv_inat_bioblitz_bundle.js'
 ];
 
 self.addEventListener('install', (event) => {
