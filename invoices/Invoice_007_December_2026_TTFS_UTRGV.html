@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTRGV Milestone Invoice #7 (UTRGV-TTFS-INV-007) — Texas Trees Foundation</title>
+  <meta name="description" content="Formal fixed-price milestone invoice #7 (UTRGV-TTFS-INV-007) for December 2026 deliverables ($3,851.00) under the Texas Trees Foundation and UTRGV Project Cool Schools Agreement.">
+  <meta name="author" content="The University of Texas Rio Grande Valley">
+  <style>
+    @page {
+      size: letter portrait;
+      margin: 0.5in;
+    }
+    :root {
+      --utrgv-navy: #0C2340;
+      --utrgv-orange: #F05023;
+      --forest-green: #1B4D3E;
+      --card-border: #DDE2E5;
+      --white: #FFFFFF;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f8;
+      color: #2B2D42;
+      font-size: 10pt;
+      line-height: 1.38;
+    }
+    .invoice-container {
+      width: 8.5in;
+      min-height: 11in;
+      margin: 20px auto;
+      background: white;
+      padding: 0.55in 0.6in;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    .invoice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 3px solid var(--utrgv-navy);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .logo-text h1 {
+      margin: 0 0 4px;
+      font-size: 17.5pt;
+      color: var(--utrgv-navy);
+      font-weight: 800;
+    }
+    .logo-text p {
+      margin: 0;
+      font-size: 8.8pt;
+      color: #555;
+    }
+    .invoice-meta {
+      text-align: right;
+    }
+    .invoice-meta h2 {
+      margin: 0 0 4px;
+      font-size: 17.5pt;
+      color: var(--utrgv-orange);
+      font-weight: 800;
+    }
+    .invoice-meta p {
+      margin: 2px 0;
+      font-size: 8.8pt;
+    }
+    .parties-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+      font-size: 8.8pt;
+    }
+    .party-card {
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 11px 13px;
+      background: #fafbfc;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .party-card h3 {
+      margin: 0 0 5px;
+      font-size: 9.5pt;
+      color: var(--utrgv-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    table.invoice-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 8px;
+      font-size: 8.8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table.invoice-table th, table.invoice-table td {
+      border: 1px solid var(--card-border);
+      padding: 7px 9px;
+      text-align: left;
+    }
+    table.invoice-table th {
+      background: #f1f5f9;
+      color: var(--utrgv-navy);
+      font-weight: 700;
+    }
+    table.invoice-table tr.total-row td {
+      background: #f8fafc;
+      font-weight: 800;
+      font-size: 9.8pt;
+    }
+    .amount-col {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .table-footnote {
+      font-size: 7.8pt;
+      color: #555;
+      margin: 0 0 16px 0;
+      line-height: 1.35;
+    }
+    .due-box {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .due-card {
+      background: #fff8e1;
+      border: 2px solid var(--utrgv-orange);
+      border-radius: 8px;
+      padding: 10px 22px;
+      text-align: right;
+    }
+    .due-card span {
+      display: block;
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #666;
+    }
+    .due-card strong {
+      font-size: 19pt;
+      color: var(--utrgv-navy);
+    }
+    .remit-instructions {
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 10px 13px;
+      background: #fafbfc;
+      font-size: 8.4pt;
+      margin-bottom: 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .remit-instructions h4 {
+      margin: 0 0 4px;
+      color: var(--utrgv-navy);
+    }
+    .signature-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 22px;
+      font-size: 8.5pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .sig-line {
+      border-top: 1px solid #333;
+      padding-top: 4px;
+      margin-top: 28px;
+    }
+    .no-print {
+      text-align: center;
+      padding: 10px 12px;
+      background: var(--utrgv-navy);
+      color: white;
+      font-size: 9.5pt;
+    }
+    .no-print a {
+      color: #fff;
+      margin-left: 12px;
+      text-decoration: underline;
+    }
+
+    @media print {
+      body { background: white; }
+      .no-print { display: none; }
+      .invoice-container { margin: 0; box-shadow: none; width: 100%; min-height: auto; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <span>🖨️ <strong>Official UTRGV Milestone Invoice #7 (UTRGV-TTFS-INV-007):</strong> Calibrated for 8.5" × 11" Letter Portrait</span>
+    <button type="button" onclick="window.print()" style="margin-left: 12px; padding: 6px 14px; background: var(--utrgv-orange); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 700;">Print Invoice</button>
+    <a href="../doc_viewer.html?doc=docs/Description_of_deliverables_December_2026.md">View December Descriptions</a>
+    <a href="../doc_viewer.html?doc=docs/Month_7_Progress_Report.md">View Month 7 Report</a>
+  </div>
+
+  <div class="invoice-container">
+    <header class="invoice-header">
+      <div class="logo-text">
+        <h1>The University of Texas Rio Grande Valley</h1>
+        <p>Division of Research, Graduate Studies &amp; New Program Development<br>Office of Grants &amp; Contracts • 1201 W. University Dr., Edinburg, TX 78539</p>
+      </div>
+      <div class="invoice-meta">
+        <h2>INVOICE #7</h2>
+        <p><strong>Invoice No.:</strong> UTRGV-TTFS-INV-007</p>
+        <p><strong>Invoice Date:</strong> January 2, 2027</p>
+        <p><strong>Billing Period:</strong> December 1 – December 31, 2026</p>
+        <p><strong>Contract Agreement:</strong> TTF_UTRGV_FINAL_05252026</p>
+      </div>
+    </header>
+
+    <div class="parties-grid">
+      <div class="party-card">
+        <h3>Billed To (Client / Sponsor):</h3>
+        <strong>Texas Trees Foundation</strong><br>
+        Attn: Beth Edwards, Chief Financial Officer<br>
+        3000 Pegasus Park Drive, Dallas, TX 75247<br>
+        Email: beth@texastrees.org | accounting@texastrees.org<br>
+        CC: iesha@texastrees.org | anabel@texastrees.org
+      </div>
+      <div class="party-card">
+        <h3>Project / Grant Information:</h3>
+        <strong>Project:</strong> Environmental Impact Evaluation &amp; Dashboard<br>
+        <strong>Grant:</strong> TFS Community Forestry #25065 (14 Campuses)<br>
+        <strong>Principal Investigator:</strong> Dr. Alexis Racelis, Ph.D. (alexis.racelis@utrgv.edu)<br>
+        <strong>Account #:</strong> UTRGV-AG-2026-TTFS<br>
+        <strong>Terms:</strong> Fixed-Price Milestone (MSA Exhibit D)
+      </div>
+    </div>
+
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>Deliverable SOW Description (MSA Exhibit D — Month 7 / Dec 2026)</th>
+          <th class="amount-col">Exhibit D Total</th>
+          <th class="amount-col">Prior Billed</th>
+          <th class="amount-col">Current Invoice #7</th>
+          <th class="amount-col">Cumulative Total</th>
+          <th class="amount-col">% Earned</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>Deliverable A:</strong> Environmental Baseline Data Summary<br>
+            <span style="font-size: 7.9pt; color: #555;">Prepared the 2026 Year-End Integration Memo summarizing completed baseline datasets, campus maps, and documentation status across all 14 Donna ISD and Mercedes ISD schools, and set January 2027 reporting targets and Q1 review priorities.</span>
+          </td>
+          <td class="amount-col">$56,494.00</td>
+          <td class="amount-col">$52,642.00</td>
+          <td class="amount-col"><strong>$2,157.00</strong></td>
+          <td class="amount-col">$54,799.00</td>
+          <td class="amount-col">97.0%</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Deliverable B:</strong> Environmental Monitoring Documentation Package<br>
+            <span style="font-size: 7.9pt; color: #555;">Completed final slide formatting for Online Training Session #1 ahead of January 2027 delivery (no December milestone billing allocation).</span>
+          </td>
+          <td class="amount-col">$26,117.00</td>
+          <td class="amount-col">$21,710.00</td>
+          <td class="amount-col"><strong>$0.00</strong></td>
+          <td class="amount-col">$21,710.00</td>
+          <td class="amount-col">83.1%</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Deliverable C:</strong> Forecasting &amp; Digital Dashboard Support Materials<br>
+            <span style="font-size: 7.9pt; color: #555;">Reviewed year-end Dashboard v2 stability across consolidated shade, canopy, temperature, curriculum, and public campus pages for January training, and added campus field photography kit specs and regional school biodiversity reference materials.</span>
+          </td>
+          <td class="amount-col">$37,216.00*</td>
+          <td class="amount-col">$30,483.00</td>
+          <td class="amount-col"><strong>$1,694.00</strong></td>
+          <td class="amount-col">$32,177.00</td>
+          <td class="amount-col">86.5%</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Deliverable D:</strong> Environmental Data Collection Training &amp; TA<br>
+            <span style="font-size: 7.9pt; color: #555;">Finalized the 14-slide Online Training Session #1 presentation deck and coordinated January 2027 scheduling with Texas Trees Foundation (no December milestone billing allocation; 2027 target).</span>
+          </td>
+          <td class="amount-col">$37,798.00</td>
+          <td class="amount-col">$0.00</td>
+          <td class="amount-col"><strong>$0.00</strong></td>
+          <td class="amount-col">$0.00</td>
+          <td class="amount-col">0.0%</td>
+        </tr>
+        <tr class="total-row">
+          <td>TOTAL CONTRACT BILLING MILESTONES</td>
+          <td class="amount-col">$157,625.00</td>
+          <td class="amount-col">$104,835.00</td>
+          <td class="amount-col" style="color: var(--utrgv-orange); font-size: 10.8pt;">$3,851.00</td>
+          <td class="amount-col" style="color: var(--forest-green);">$108,686.00</td>
+          <td class="amount-col">69.0%</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="table-footnote">
+      *Note: Rounded whole-dollar monthly rows in MSA Exhibit D sum to $37,217.00 for Deliverable C ($157,626.00 across all 19 rows); final closeout in 27-Nov observes the $1.00 rounding cap so cumulative billing does not exceed the $157,625.00 fixed-price contract ceiling ($108,686.00 billed through Dec 2026 + $48,939.00 remaining for 2027).
+    </p>
+
+    <div class="due-box">
+      <div class="due-card">
+        <span>Total Amount Due This Invoice (#7 — UTRGV-TTFS-INV-007):</span>
+        <strong>$3,851.00</strong>
+      </div>
+    </div>
+
+    <div class="remit-instructions">
+      <h4>Remittance Instructions:</h4>
+      <p style="margin: 2px 0;">
+        Please make checks payable to: <strong>The University of Texas Rio Grande Valley</strong><br>
+        Remit to: Office of Grants &amp; Contracts, 1201 W. University Dr., Edinburg, TX 78539<br>
+        Direct ACH Wire Information available via Grants Accounting (grantsandcontracts@utrgv.edu | suelema.gonzalez@utrgv.edu | xin.yu@utrgv.edu).
+      </p>
+    </div>
+
+    <div class="signature-row">
+      <div>
+        <div class="sig-line">
+          <strong>Dr. Alexis Racelis, Ph.D.</strong><br>
+          Principal Investigator, UTRGV Agroecology Lab<br>
+          Date: January 2, 2027
+        </div>
+      </div>
+      <div>
+        <div class="sig-line">
+          <strong>Suelema Gonzalez / Xin Yu</strong><br>
+          Office of Grants &amp; Contracts, UTRGV<br>
+          Date: January 2, 2027
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

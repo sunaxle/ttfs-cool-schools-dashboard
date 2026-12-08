@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="assets/utrgv-agroecology.png" />
+  <title>Work Computer Document &amp; Copy-Text Vault | Cool Schools</title>
+  <style>
+    :root {
+      --forest: #173f30;
+      --navy: #0C2340;
+      --orange: #F05023;
+      --paper: #F6F4EC;
+      --card: #FFFFFF;
+      --border: #CFC9B8;
+      --ink: #181816;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.48;
+    }
+
+    .vault-header {
+      background: var(--forest);
+      color: #ffffff;
+      padding: 16px 24px;
+      border-bottom: 3.5px solid var(--orange);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .vault-header h1 {
+      margin: 2px 0 0 0;
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-size: 1.35rem;
+    }
+
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fde68a;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hdr-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 6px;
+    }
+
+    .vault-split {
+      max-width: 1360px;
+      margin: 20px auto 48px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .vault-col-title {
+      margin: 0 0 12px 0;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--forest);
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 6px;
+    }
+
+    .v-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 17px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .v-card h3 {
+      margin: 0 0 4px 0;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .v-card p {
+      margin: 0 0 10px 0;
+      font-size: 12.8px;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dl-btn,
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid var(--forest);
+      background: var(--forest);
+      color: #ffffff;
+    }
+
+    .dl-btn.secondary {
+      background: #ffffff;
+      color: var(--forest);
+    }
+
+    .dl-btn.orange,
+    .copy-btn {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #ffffff;
+    }
+
+    pre.copy-preview {
+      margin: 8px 0 10px 0;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12.2px;
+      white-space: pre-wrap;
+      color: #1e293b;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .toast-msg {
+      display: none;
+      font-size: 12px;
+      font-weight: 800;
+      color: #15803d;
+      margin-left: 8px;
+    }
+
+    @media (max-width: 920px) {
+      .vault-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .vault-header a,
+      .btn-row {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="vault-header">
+    <div>
+      <span class="kicker">ZERO-LOGIN WORK COMPUTER PICKUP PAGE • BOOKMARK ON YOUR WORK PC</span>
+      <h1>Cool Schools — Work Computer Document &amp; Copy-Text Vault</h1>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="hdr-link" href="index.html">&larr; Main Dashboard</a>
+      <a class="hdr-link" href="arcgis_bootcamp_donna_mercedes.html">🗺️ ArcGIS Data Vault</a>
+    </div>
+  </header>
+
+  <main class="vault-split">
+
+    <!-- LEFT COLUMN: 1-CLICK FILE & PDF DOWNLOADS -->
+    <section aria-label="One-Click Document Downloads">
+      <h2 class="vault-col-title">📥 1. Download Word (.docx), PowerPoint (.pptx) &amp; Print-to-PDF Files</h2>
+
+      <article class="v-card">
+        <h3>November 2026 Invoice #6 Packet ($7,500.00)</h3>
+        <p>Plain-language 1-page November descriptions (formatted identically to October) + printable 8.5&times;11 sheet &amp; Invoice #6.</p>
+        <div class="btn-row">
+          <a class="dl-btn" href="docs/Description_of_deliverables_November_2026.docx" download>📥 November DESCRIPTIONS (.docx)</a>
+          <a class="dl-btn secondary" href="print_media/November_2026_Deliverables_One_Pager.html" target="_blank" rel="noopener">🖨️ 1-Pager (Print / Save PDF)</a>
+          <a class="dl-btn secondary" href="invoices/Invoice_006_November_2026_TTFS_UTRGV.html" target="_blank" rel="noopener">🧾 Invoice #6 (Save PDF)</a>
+        </div>
+      </article>
+
+      <article class="v-card">
+        <h3>Online Training Session #1 Slide Deck (January 2027 — 14 Slides)</h3>
+        <p>Editable 16:9 PowerPoint presentation with presenter notes on every slide (Admin Track + Teacher TEKS Track).</p>
+        <div class="btn-row">
+          <a class="dl-btn orange" href="docs/TTFS_UTRGV_Online_Training_Session_1_Jan2027.pptx" download>📊 Download Training #1 Slides (.pptx)</a>
+          <a class="dl-btn secondary" href="docs/iNaturalist_Campus_Activation_One_Pager.docx" download>📥 Seek / iNat 1-Pager (.docx)</a>
+          <a class="dl-btn secondary" href="print_media/iNaturalist_Campus_Activation_One_Pager.html" target="_blank" rel="noopener">🖨️ Seek / iNat (Save PDF)</a>
+        </div>
+      </article>
+
+      <article class="v-card">
+        <h3>December 2026 Year-End Integration Memo &amp; Invoice #7 ($3,851.00)</h3>
+        <p>Satisfies all 3 MSA Exhibit D December bullets: Year-End Memo, January 2027 Targets, and plain-language December DESCRIPTIONS.</p>
+        <div class="btn-row">
+          <a class="dl-btn" href="docs/2026_Year_End_Integration_Memo_and_Jan2027_Targets.docx" download>📥 2026 Year-End Memo (.docx)</a>
+          <a class="dl-btn" href="docs/Description_of_deliverables_December_2026.docx" download>📥 December DESCRIPTIONS (.docx)</a>
+          <a class="dl-btn secondary" href="invoices/Invoice_007_December_2026_TTFS_UTRGV.html" target="_blank" rel="noopener">🧾 Invoice #7 (Save PDF)</a>
+        </div>
+      </article>
+
+      <article class="v-card">
+        <h3>Campus iPad/Phone Photo Kit &amp; 4-County RGV School iNaturalist Study</h3>
+        <p>Ready-to-share purchasing guides for Jorge + the 610-school RGV iNaturalist rankings and GIS datasets.</p>
+        <div class="btn-row">
+          <a class="dl-btn" href="docs/Campus_iPad_Phone_Biodiversity_Photo_Kit_TTFS.docx" download>📥 Campus Photo Kit (.docx)</a>
+          <a class="dl-btn secondary" href="campus_photo_kit_sourcing.html">🛒 Kit Purchase Links</a>
+          <a class="dl-btn" href="docs/RGV_BioBlitz_and_K12_Schools_iNaturalist_Report.docx" download>📥 RGV 610-School Report (.docx)</a>
+          <a class="dl-btn secondary" href="rgv_inat_bioblitz_schools.html">🏆 Live 610-School Explorer</a>
+        </div>
+      </article>
+
+      <article class="v-card">
+        <h3>Work Computer ArcGIS Starter Files (Donna &amp; Mercedes)</h3>
+        <p>GeoPackage (.gpkg), 6 Zipped Shapefiles, and Dual-Screen Step-by-Step ArcGIS Lessons for your work workstation.</p>
+        <div class="btn-row">
+          <a class="dl-btn" href="subprojects/arcgis_starter_pack/downloads/Donna_Mercedes_CoolSchools_Master.gpkg" download>📥 Master GeoPackage (.gpkg)</a>
+          <a class="dl-btn secondary" href="arcgis_bootcamp_donna_mercedes.html">🎓 Open ArcGIS Lessons &amp; Shapefiles</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- RIGHT COLUMN: 1-CLICK COPY EXACT LANGUAGE TO WORK PC CLIPBOARD -->
+    <section aria-label="One-Click Copy Text Blocks">
+      <h2 class="vault-col-title">📋 2. One-Click Copy Text (Paste Directly Into Work Outlook / Word)</h2>
+
+      <article class="v-card">
+        <h3>November DESCRIPTIONS (Exact Approved Plain-Language Text)</h3>
+        <pre class="copy-preview" id="txtNovDesc">November DESCRIPTIONS
+
+A. Environmental Baseline Data Summary
+- Built the Master Figure Index organizing campus baseline maps, shade and temperature charts, and standard captions across the 14 participating schools in Donna ISD and Mercedes ISD.
+- Held initial 2027 planning discussions with Texas Trees Foundation and added a shared feedback board across the dashboard pages to gather ongoing partner feedback.
+
+B. Environmental Monitoring Documentation Package
+- Updated the monitoring field forms, data dictionary, and printable schoolyard lab sheets, and organized the 60-minute session outline for Online Training Session #1 around Texas Trees Foundation’s finalized K–12 lessons.
+- Prepared the one-page campus biodiversity setup guide (using the student-safe Seek app paired with one adult educator account per school) and discussed school IT and training logistics with Texas Trees Foundation.
+
+C. Forecasting &amp; Digital Dashboard Support Materials
+- Consolidated the tree-growth, shade, and cooling models across Dashboard v2 and updated page summaries, labels, and tables so the written text matches the visuals.
+- Connected public campus biodiversity tracking across all 14 participating schools and added Texas Trees Foundation’s finalized Tracking Tree Health and RGV Birding and Biodiversity lesson packets to the curriculum pages.
+
+D. Environmental Data Collection Training &amp; Technical Assistance
+- Discussed upcoming Q1 2027 training readiness and campus field kit options with Texas Trees Foundation ahead of Online Training Session #1.
+- No November milestone allocation for this reporting period.
+
+November Coordination &amp; Team Meetings:
+Standing team check-ins conducted throughout November. Ongoing coordination on model consolidation, figure indexing, Online Training Session #1 preparation, campus biodiversity setup, and initial 2027 planning discussions with Texas Trees Foundation and the UTRGV evaluation team.</pre>
+        <div class="btn-row">
+          <button type="button" class="copy-btn" data-copy-target="txtNovDesc">📋 Copy November DESCRIPTIONS</button>
+          <span class="toast-msg">✅ Copied!</span>
+        </div>
+      </article>
+
+      <article class="v-card">
+        <h3>Quick Email to Jorge — January Training Session #1 Dates</h3>
+        <pre class="copy-preview" id="txtJorgeJan">Subject: Online Training Session #1 slides ready — best January week for Donna &amp; Mercedes ISD?
+
+Hi Jorge,
+
+Hope your December is off to a great start as we wrap up the fall semester. Our Online Training Session #1 slide deck and 60-minute session materials are now ready for January 2027. As planned, the session covers a quick campus heat-safety overview for school administrators along with a walkthrough of the outdoor tree-health, temperature, and biodiversity activities for teachers. Could you let us know which week in January works best for Donna ISD and Mercedes ISD administrators and teachers so we can get the date on everyone’s calendar? Happy to send over the slides ahead of time or hop on a quick call if you want to look through anything together before the break.
+
+Thanks,</pre>
+        <div class="btn-row">
+          <button type="button" class="copy-btn" data-copy-target="txtJorgeJan">📋 Copy Email to Jorge</button>
+          <span class="toast-msg">✅ Copied!</span>
+        </div>
+      </article>
+
+      <article class="v-card">
+        <h3>December DESCRIPTIONS (Pre-Built for Jan 1–5 Invoice #7 Submission)</h3>
+        <pre class="copy-preview" id="txtDecDesc">December DESCRIPTIONS
+
+A. Environmental Baseline Data Summary
+- Prepared the 2026 Year-End Integration Memo summarizing completed baseline datasets, campus maps, and documentation status across all 14 participating schools in Donna ISD and Mercedes ISD.
+- Set the January 2027 reporting targets and Q1 review priorities for entering the 2027 training and implementation year.
+
+B. Environmental Monitoring Documentation Package
+- Completed final slide formatting for Online Training Session #1 ahead of January 2027 delivery.
+- No December milestone allocation for this reporting period.
+
+C. Forecasting &amp; Digital Dashboard Support Materials
+- Reviewed year-end Dashboard v2 status for the Year-End Integration Memo, confirming all consolidated shade, canopy, temperature, curriculum, and public campus pages are stable for January educator training.
+- Added campus field photography kit specifications and regional school biodiversity reference materials to support upcoming schoolyard activities.
+
+D. Environmental Data Collection Training &amp; Technical Assistance
+- Finalized the 14-slide Online Training Session #1 presentation deck and coordinated January 2027 scheduling with Texas Trees Foundation.
+- No December milestone allocation for this reporting period.
+
+December Coordination &amp; Team Meetings:
+Standing team check-ins conducted in December to review the 2026 Year-End Integration Memo, confirm January 2027 targets, and coordinate January scheduling for Online Training Session #1 between Texas Trees Foundation and the UTRGV evaluation team.</pre>
+        <div class="btn-row">
+          <button type="button" class="copy-btn" data-copy-target="txtDecDesc">📋 Copy December DESCRIPTIONS</button>
+          <span class="toast-msg">✅ Copied!</span>
+        </div>
+      </article>
+
+    </section>
+
+  </main>
+
+  <script src="work_handoff_vault.js"></script>
+</body>
+
+</html>
